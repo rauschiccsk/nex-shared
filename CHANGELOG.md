@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.41.1
+- `[oprava]` **Výber na telefóne nepresahuje obrazovku.** Výber je taký široký ako jeho najdlhšia možnosť a pod ňu sa
+  nezúži; od v0.41.0 tak výber s dlhými možnosťami siahal na telefóne za okraj obrazovky (kontrola rozloženia kokpitu na
+  šírke 375 px, 26.11.2026). Teraz ho na telefóne obmedzí jeho miesto a od šírky tabletu rozumný stĺpec. Šírka, ktorú
+  aplikácia dá poľu len pre väčšiu obrazovku (`sm:w-64`), tiež platí a kit vtedy svoju nepridá (DEV-518).
+
 ## v0.41.0
 - `[vzhľad]` **Pole a výber majú šírku podľa údaja, nie celú obrazovku.** `Input` a `Select` už nemajú v základe
   `w-full`: čas je úzky, dátum, číslo a telefón o niečo širšie, bežné pole vyplní svoj stĺpec najviac do rozumnej šírky

@@ -1179,7 +1179,8 @@ var CLASSES = {
   md: "w-full max-w-xs",
   lg: "w-full max-w-md",
   full: "w-full",
-  auto: "w-auto max-w-md"
+  // A select never shrinks below its longest option — on a phone its place caps it.
+  auto: "w-auto max-w-full sm:max-w-md"
 };
 var BY_TYPE = {
   time: "xs",
@@ -1191,7 +1192,7 @@ var BY_TYPE = {
   tel: "sm",
   "datetime-local": "md"
 };
-var OWN_WIDTH = /(^|\s)(min-|max-)?w-/;
+var OWN_WIDTH = /(^|\s)([a-z0-9-]+:)*(min-|max-)?w-/;
 function fieldWidthClass(className, width) {
   return OWN_WIDTH.test(className) ? "" : CLASSES[width];
 }

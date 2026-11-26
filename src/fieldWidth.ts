@@ -12,7 +12,8 @@ const CLASSES: Record<FieldWidth, string> = {
   md: "w-full max-w-xs",
   lg: "w-full max-w-md",
   full: "w-full",
-  auto: "w-auto max-w-md",
+  // A select never shrinks below its longest option — on a phone its place caps it.
+  auto: "w-auto max-w-full sm:max-w-md",
 };
 
 /** The width an input of this type gets when the app names none. */
@@ -27,8 +28,9 @@ const BY_TYPE: Record<string, FieldWidth> = {
   "datetime-local": "md",
 };
 
-/** A width the app gives in its own classes wins: the kit then adds none. */
-const OWN_WIDTH = /(^|\s)(min-|max-)?w-/;
+/** A width the app gives in its own classes wins, also one for a larger screen only (`sm:w-64`): the kit then adds
+ *  none. */
+const OWN_WIDTH = /(^|\s)([a-z0-9-]+:)*(min-|max-)?w-/;
 
 export function fieldWidthClass(className: string, width: FieldWidth): string {
   return OWN_WIDTH.test(className) ? "" : CLASSES[width];

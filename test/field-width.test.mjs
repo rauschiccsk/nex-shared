@@ -31,9 +31,11 @@ test("an ordinary field fills its column up to a reasonable width", () => {
   assert.ok(got.includes("w-full") && got.includes("max-w-md"), got.join(" "));
 });
 
-test("a select is as wide as its options, up to a reasonable width", () => {
+test("a select is as wide as its options, never wider than its place on a phone, up to a reasonable width", () => {
+  // A select never shrinks below its longest option: without a cap by its place it ran past a 375 px phone
+  // (the cockpit's e2e layout check, 26.11.2026 — „Vyber priečinok…“ 37–429 px).
   const got = select({});
-  assert.ok(got.includes("w-auto") && got.includes("max-w-md") && !got.includes("w-full"), got.join(" "));
+  assert.deepEqual(got.filter((c) => /(^|:)(min-|max-)?w-/.test(c)), ["w-auto", "max-w-full", "sm:max-w-md"]);
 });
 
 test("the app may ask for another width — full for a long text", () => {
@@ -44,6 +46,10 @@ test("the app may ask for another width — full for a long text", () => {
 test("a width the app gives in its classes wins — the kit adds none of its own", () => {
   const got = input({ type: "time", className: "w-64" });
   assert.deepEqual(got.filter((c) => /^(max-|min-)?w-/.test(c)), ["w-64"]);
+});
+
+test("a width the app gives for a larger screen only wins too", () => {
+  assert.deepEqual(select({ className: "sm:w-64" }).filter((c) => /(^|:)(min-|max-)?w-/.test(c)), ["sm:w-64"]);
 });
 
 test("the width prop never reaches the element as an attribute", () => {
