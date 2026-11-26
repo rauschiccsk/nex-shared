@@ -611,10 +611,14 @@ var current = () => shown;
 function SavedNotice() {
   const t = useT();
   const notice = useSyncExternalStore(subscribe, current, current);
-  return /* @__PURE__ */ jsx3("div", { role: "status", "aria-live": "polite", className: "pointer-events-none fixed top-4 right-4 z-50", children: notice && /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 rounded-lg border border-[var(--color-status-success)] bg-[var(--color-state-success-bg)] px-4 py-2 text-sm font-medium text-[var(--color-state-success-fg)] shadow-lg", children: [
-    /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: "\u2713" }),
-    /* @__PURE__ */ jsx3("span", { children: notice.text ?? t("common.saved") })
-  ] }) });
+  return (
+    // A live region that is always there, so a screen reader hears the notice — but with no role: an app's own
+    // „status“ stays the only one (nex-app-kit 0.22.0: its tests found two).
+    /* @__PURE__ */ jsx3("div", { "aria-live": "polite", "aria-atomic": "true", className: "pointer-events-none fixed top-4 right-4 z-50", children: notice && /* @__PURE__ */ jsxs("div", { className: "flex items-center gap-2 rounded-lg border border-[var(--color-status-success)] bg-[var(--color-state-success-bg)] px-4 py-2 text-sm font-medium text-[var(--color-state-success-fg)] shadow-lg", children: [
+      /* @__PURE__ */ jsx3("span", { "aria-hidden": "true", children: "\u2713" }),
+      /* @__PURE__ */ jsx3("span", { children: notice.text ?? t("common.saved") })
+    ] }) })
+  );
 }
 
 // src/ShellContext.ts

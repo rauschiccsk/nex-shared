@@ -42,7 +42,9 @@ export function SavedNotice() {
   const t = useT();
   const notice = useSyncExternalStore(subscribe, current, current);
   return (
-    <div role="status" aria-live="polite" className="pointer-events-none fixed top-4 right-4 z-50">
+    // A live region that is always there, so a screen reader hears the notice — but with no role: an app's own
+    // „status“ stays the only one (nex-app-kit 0.22.0: its tests found two).
+    <div aria-live="polite" aria-atomic="true" className="pointer-events-none fixed top-4 right-4 z-50">
       {notice && (
         <div className="flex items-center gap-2 rounded-lg border border-[var(--color-status-success)] bg-[var(--color-state-success-bg)] px-4 py-2 text-sm font-medium text-[var(--color-state-success-fg)] shadow-lg">
           <span aria-hidden="true">✓</span>

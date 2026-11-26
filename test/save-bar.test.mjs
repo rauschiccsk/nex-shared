@@ -70,6 +70,10 @@ test("„✓ Uložené“ shows green at the top right and is gone by itself", (
   try {
     const quiet = renderToStaticMarkup(createElement(SavedNotice));
     assert.ok(!quiet.includes("Uložené"));
+    // A screen reader hears it (a polite live region that is always there), but it takes no role: an app's own
+    // „status“ stays the only one its tests find (nex-app-kit 0.22.0 — „Found multiple elements with the role status“).
+    assert.match(quiet, /aria-live="polite"/);
+    assert.ok(!quiet.includes('role="status"'));
     announceSaved();
     const shown = renderToStaticMarkup(createElement(SavedNotice));
     assert.match(shown, /class="[^"]*fixed[^"]*top-4[^"]*right-4/);
@@ -88,7 +92,7 @@ test("every app on AppShell has the place for it", () => {
   try {
     announceSaved();
     const html = renderToStaticMarkup(createElement(AppShell, { sidebar: null, header: null }, "obsah"));
-    assert.match(html, /role="status"[^>]*>.*✓<\/span><span>Uložené<\/span>/s);
+    assert.match(html, /aria-live="polite"[^>]*>.*✓<\/span><span>Uložené<\/span>/s);
   } finally {
     mock.timers.reset();
   }

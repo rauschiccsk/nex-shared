@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.42.1
+- `[oprava]` **Potvrdenie „✓ Uložené“ neberie aplikácii jej „status“.** Miesto pre potvrdenie vpravo hore bolo na
+  stránke stále, s rolou „status“, a skúšky aplikácie, ktoré hľadajú svoj jediný „status“ (napríklad pruh skúšobnej
+  inštalácie), našli dva — chytili to skúšky šablóny nex-app-kit pri povýšení. Miesto ostáva, aby potvrdenie počula
+  čítačka obrazovky, ale už bez roly (DEV-520).
+
 ## v0.42.0
 - `[nové]` **Každý formulár ukladá rovnako: `SaveBar`, `announceSaved`, `hasChanges`.** `SaveBar` je riadok pod
   formulárom: Zrušiť a Uložiť, obe aktívne len vtedy, keď sa vo formulári niečo zmenilo (`hasChanges(uložené,
