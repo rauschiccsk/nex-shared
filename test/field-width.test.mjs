@@ -32,10 +32,11 @@ test("an ordinary field fills its column up to a reasonable width", () => {
 });
 
 test("a select is as wide as its options, never wider than its place on a phone, up to a reasonable width", () => {
-  // A select never shrinks below its longest option: without a cap by its place it ran past a 375 px phone
-  // (the cockpit's e2e layout check, 26.11.2026 — „Vyber priečinok…“ 37–429 px).
+  // A select never shrinks below its longest option: as wide as its options it ran past a 375 px phone (the cockpit's
+  // e2e layout check, 26.11.2026 — „Vyber priečinok…“ 37–429 px), and in a table cell only a width in per cent lets
+  // it shrink (max-w-full did not). On a phone it fills its place, as before v0.41.0.
   const got = select({});
-  assert.deepEqual(got.filter((c) => /(^|:)(min-|max-)?w-/.test(c)), ["w-auto", "max-w-full", "sm:max-w-md"]);
+  assert.deepEqual(got.filter((c) => /(^|:)(min-|max-)?w-/.test(c)), ["w-full", "sm:w-auto", "sm:max-w-md"]);
 });
 
 test("the app may ask for another width — full for a long text", () => {

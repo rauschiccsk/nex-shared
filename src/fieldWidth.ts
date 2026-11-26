@@ -12,8 +12,9 @@ const CLASSES: Record<FieldWidth, string> = {
   md: "w-full max-w-xs",
   lg: "w-full max-w-md",
   full: "w-full",
-  // A select never shrinks below its longest option — on a phone its place caps it.
-  auto: "w-auto max-w-full sm:max-w-md",
+  // A select never shrinks below its longest option, and in a table cell only a width in per cent lets it shrink —
+  // on a phone it fills its place, from a tablet up it is as wide as its options.
+  auto: "w-full sm:w-auto sm:max-w-md",
 };
 
 /** The width an input of this type gets when the app names none. */

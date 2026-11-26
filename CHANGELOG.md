@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.41.2
+- `[oprava]` **Výber na telefóne nepresahuje obrazovku ani v tabuľke.** Strop podľa miesta z v0.41.1 v bunke tabuľky
+  nezaberie — výber sa tam zúži, len keď má šírku v percentách (kontrola rozloženia kokpitu na šírke 375 px,
+  26.11.2026: tabuľka s výberom siahala do 497 px). Výber preto na telefóne vyplní svoje miesto ako pred v0.41.0 a od
+  šírky tabletu je široký ako jeho možnosti, najviac rozumný stĺpec (DEV-518).
+
 ## v0.41.1
 - `[oprava]` **Výber na telefóne nepresahuje obrazovku.** Výber je taký široký ako jeho najdlhšia možnosť a pod ňu sa
   nezúži; od v0.41.0 tak výber s dlhými možnosťami siahal na telefóne za okraj obrazovky (kontrola rozloženia kokpitu na
