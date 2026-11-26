@@ -96,6 +96,7 @@ export const hu: Record<MessageKey, Message> = {
   "settings.tab.sessions": "Munkamenetek",
   "settings.tab.system": "Rendszer",
   "settings.tab.users": "Felhasználók",
+  "settings.tab.web": "Webes fiókok",
   "settings.title": "Beállítások",
 
   "sidebar.closeMenu": "Menü bezárása",

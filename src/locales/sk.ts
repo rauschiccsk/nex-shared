@@ -102,6 +102,7 @@ export const sk = {
   "settings.tab.sessions": "Relácie",
   "settings.tab.system": "Systém",
   "settings.tab.users": "Používatelia",
+  "settings.tab.web": "Kontá webu",
   "settings.title": "Nastavenia",
 
   "sidebar.closeMenu": "Zavrieť ponuku",

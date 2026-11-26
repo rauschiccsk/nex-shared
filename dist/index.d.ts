@@ -824,7 +824,8 @@ declare function LoginForm({ fieldLabel, onSubmit, loading, error, onChange, aut
  */
 /** The canonical settings tabs. An app enables a subset via `SettingsKitConfig.tabs`. `konto` (v0.15.1) is
  *  the self-service "Moje konto" tab (every user edits their OWN account — the self-scoped Users tab). */
-type SettingsTabId = "system" | "agents" | "users" | "sessions" | "konto";
+/** DEV-523: `web` — the accounts of the app's web (requests the admin decides), in an app with a web. */
+type SettingsTabId = "system" | "agents" | "users" | "sessions" | "konto" | "web";
 /**
  * Serialised user row. `role` is an opaque string (role-agnostic kit) — the app
  * supplies `roleOptions` + a `roleClass` predicate for display, never a literal.
@@ -1116,6 +1117,7 @@ declare const sk: {
     "settings.tab.sessions": string;
     "settings.tab.system": string;
     "settings.tab.users": string;
+    "settings.tab.web": string;
     "settings.title": string;
     "sidebar.closeMenu": string;
     "sidebar.collapse": string;

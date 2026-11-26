@@ -10,7 +10,8 @@
 
 /** The canonical settings tabs. An app enables a subset via `SettingsKitConfig.tabs`. `konto` (v0.15.1) is
  *  the self-service "Moje konto" tab (every user edits their OWN account — the self-scoped Users tab). */
-export type SettingsTabId = "system" | "agents" | "users" | "sessions" | "konto";
+/** DEV-523: `web` — the accounts of the app's web (requests the admin decides), in an app with a web. */
+export type SettingsTabId = "system" | "agents" | "users" | "sessions" | "konto" | "web";
 
 /**
  * Serialised user row. `role` is an opaque string (role-agnostic kit) — the app

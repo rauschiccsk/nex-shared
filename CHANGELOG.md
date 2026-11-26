@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.43.0
+- `[nové]` **Záložka „Kontá webu“ v Nastaveniach.** `SettingsShell` pozná záložku `web` — kontá webu aplikácie
+  (žiadosti o registráciu, ktoré schvaľuje správca, a kontá vypnuté či zapnuté). Názov je kitu, v jazyku človeka:
+  „Kontá webu“, „Webes fiókok“, „Web accounts“; aplikácia ho môže pomenovať po svojom. Obsah záložky dáva šablóna
+  aplikácií nex-app-kit pre aplikáciu s webom (DEV-523).
+
 ## v0.42.1
 - `[oprava]` **Potvrdenie „✓ Uložené“ neberie aplikácii jej „status“.** Miesto pre potvrdenie vpravo hore bolo na
   stránke stále, s rolou „status“, a skúšky aplikácie, ktoré hľadajú svoj jediný „status“ (napríklad pruh skúšobnej
