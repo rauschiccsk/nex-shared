@@ -172,3 +172,5 @@ export type {
   MessageParams,
   Translate,
 } from "./i18n";
+export { fieldWidthClass, inputWidth } from "./fieldWidth";
+export type { FieldWidth } from "./fieldWidth";

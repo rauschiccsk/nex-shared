@@ -347,11 +347,20 @@ interface NavIconProps {
  */
 declare function NavIcon({ glyph }: NavIconProps): react.JSX.Element;
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+/** `xs` a time, `sm` a date, a number or a phone, `md` a short text, `lg` an ordinary field, `full` a long text,
+ *  `auto` as wide as its content (a select's options). */
+type FieldWidth = "xs" | "sm" | "md" | "lg" | "full" | "auto";
+declare function fieldWidthClass(className: string, width: FieldWidth): string;
+declare function inputWidth(type: string | undefined, width: FieldWidth | undefined): FieldWidth;
+
+interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "width"> {
     /** Mark the field invalid → red border + `aria-invalid`. */
     invalid?: boolean;
+    /** How wide the field is (DEV-518) — by default by its type: a time narrow, a date or a number a little wider, an
+     *  ordinary field up to a reasonable column; `full` for a long text. A width in `className` wins. */
+    width?: FieldWidth;
 }
-declare function Input({ invalid, className, ...rest }: InputProps): react.JSX.Element;
+declare function Input({ invalid, width, className, ...rest }: InputProps): react.JSX.Element;
 
 interface PasswordInputProps extends Omit<InputProps, "type"> {
     /** Offer the eye that shows the typed password. */
@@ -361,13 +370,16 @@ interface PasswordInputProps extends Omit<InputProps, "type"> {
 }
 declare function PasswordInput({ reveal, revealLabel, className, autoComplete, ...rest }: PasswordInputProps): react.JSX.Element;
 
-interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "width"> {
     /** Mark the field invalid → red border + `aria-invalid`. */
     invalid?: boolean;
+    /** How wide the select is (DEV-518) — by default as wide as its options, up to a reasonable column. A width in
+     *  `className` wins. */
+    width?: FieldWidth;
     /** `<option>` children. */
     children?: ReactNode;
 }
-declare function Select({ invalid, className, children, ...rest }: SelectProps): react.JSX.Element;
+declare function Select({ invalid, width, className, children, ...rest }: SelectProps): react.JSX.Element;
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
     children?: ReactNode;
@@ -1462,4 +1474,4 @@ declare function rememberLaunchWindow(win?: LaunchWindow, storage?: PlacementSto
 /** A placement that fits on the screen the window is on now — a screen may be smaller than the one it was left on. */
 declare function fitToScreen(placement: WindowPlacement, screen: LaunchWindow["screen"]): WindowPlacement;
 
-export { type AgentDraft, AgentsPanel, type AgentsPanelProps, type ApiClient, type ApiClientConfig, ApiError, type ApiErrorEnvelope, type AppMessages, AppShell, type AppShellProps, type AuthConfig, type AuthMode, type AuthModule, Badge, type BadgeProps, type BadgeVariant, Brand, type BrandProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, CodeBlock, type CodeBlockProps, CompactRowsContext, DEFAULT_LANGUAGE, DataTable, type DataTableAlign, type DataTableColumn, type DataTableProps, DensityContext, FormActions, type FormActionsProps, FormField, type FormFieldProps, FormGrid, type FormGridProps, Header, type HeaderProps, type HttpMethod, I18nProvider, type I18nProviderProps, IconButton, type IconButtonProps, Input, type InputProps, LANGUAGES, LAUNCH_WINDOW_PREFIX, LAUNCH_WINDOW_SAVE_DELAY_MS, LAUNCH_WINDOW_STORAGE_KEY, type Language, type LaunchWindow, type LoginAuthModule, type LoginAuthState, type LoginCreds, LoginForm, type LoginFormProps, type Message, type MessageKey, type MessageParams, MyAccountPanel, type MyAccountPanelProps, type MyAccountUser, NavIcon, type NavIconProps, NavItem, type NavItemProps, Page, type PageProps, type PageWidth, PasswordInput, type PasswordInputProps, type PlacementStorage, ProtectedRoute, type ProtectedRouteProps, type ReleaseNote, ReleaseNotes, type ReleaseNotesProps, type RequestOptions, ResizeHandle, type ResizeHandleProps, SIDEBAR_DEFAULT_WIDTH, SIDEBAR_WIDTH_KEY_PREFIX, SectionDivider, SectionLabel, type SectionLabelProps, Select, type SelectProps, type ServerChange, SessionsPanel, type SessionsPanelProps, type SettingChoice, type SettingsCategory, type SettingsKitConfig, SettingsShell, type SettingsShellProps, type SettingsTabId, ShellContext, type ShellState, Sidebar, type SidebarProps, StatusBadge, type StatusBadgeProps, type StatusBadgeStatus, type SystemSettingRead, type SystemSettingValueType, SystemSettingsPanel, type SystemSettingsPanelProps, ThemeToggle, type ThemeToggleProps, type TokenLaunchAuthModule, type TokenLaunchAuthState, type Translate, UserCard, type UserCardProps, type UserFieldSchema, UserForm, type UserFormData, type UserFormProps, type UserRead, type UserSessionRead, UsersPanel, type UsersPanelProps, WIDE_SCREEN_QUERY, type WindowPlacement, accountRefusal, createApiClient, createAuthStore, createTranslator, currentLanguage, currentTranslator, fitToScreen, formatDateTime, isLanguage, languageToReport, localeOf, onServerChange, passwordRefusal, personLanguage, readRememberedWidth, refusalSentence, registerAuthCallback, rememberLaunchWindow, rememberWidth, useCompactRows, useDense, useLanguage, useRememberedSidebarWidth, useShell, useT, useWideScreen };
+export { type AgentDraft, AgentsPanel, type AgentsPanelProps, type ApiClient, type ApiClientConfig, ApiError, type ApiErrorEnvelope, type AppMessages, AppShell, type AppShellProps, type AuthConfig, type AuthMode, type AuthModule, Badge, type BadgeProps, type BadgeVariant, Brand, type BrandProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, CodeBlock, type CodeBlockProps, CompactRowsContext, DEFAULT_LANGUAGE, DataTable, type DataTableAlign, type DataTableColumn, type DataTableProps, DensityContext, type FieldWidth, FormActions, type FormActionsProps, FormField, type FormFieldProps, FormGrid, type FormGridProps, Header, type HeaderProps, type HttpMethod, I18nProvider, type I18nProviderProps, IconButton, type IconButtonProps, Input, type InputProps, LANGUAGES, LAUNCH_WINDOW_PREFIX, LAUNCH_WINDOW_SAVE_DELAY_MS, LAUNCH_WINDOW_STORAGE_KEY, type Language, type LaunchWindow, type LoginAuthModule, type LoginAuthState, type LoginCreds, LoginForm, type LoginFormProps, type Message, type MessageKey, type MessageParams, MyAccountPanel, type MyAccountPanelProps, type MyAccountUser, NavIcon, type NavIconProps, NavItem, type NavItemProps, Page, type PageProps, type PageWidth, PasswordInput, type PasswordInputProps, type PlacementStorage, ProtectedRoute, type ProtectedRouteProps, type ReleaseNote, ReleaseNotes, type ReleaseNotesProps, type RequestOptions, ResizeHandle, type ResizeHandleProps, SIDEBAR_DEFAULT_WIDTH, SIDEBAR_WIDTH_KEY_PREFIX, SectionDivider, SectionLabel, type SectionLabelProps, Select, type SelectProps, type ServerChange, SessionsPanel, type SessionsPanelProps, type SettingChoice, type SettingsCategory, type SettingsKitConfig, SettingsShell, type SettingsShellProps, type SettingsTabId, ShellContext, type ShellState, Sidebar, type SidebarProps, StatusBadge, type StatusBadgeProps, type StatusBadgeStatus, type SystemSettingRead, type SystemSettingValueType, SystemSettingsPanel, type SystemSettingsPanelProps, ThemeToggle, type ThemeToggleProps, type TokenLaunchAuthModule, type TokenLaunchAuthState, type Translate, UserCard, type UserCardProps, type UserFieldSchema, UserForm, type UserFormData, type UserFormProps, type UserRead, type UserSessionRead, UsersPanel, type UsersPanelProps, WIDE_SCREEN_QUERY, type WindowPlacement, accountRefusal, createApiClient, createAuthStore, createTranslator, currentLanguage, currentTranslator, fieldWidthClass, fitToScreen, formatDateTime, inputWidth, isLanguage, languageToReport, localeOf, onServerChange, passwordRefusal, personLanguage, readRememberedWidth, refusalSentence, registerAuthCallback, rememberLaunchWindow, rememberWidth, useCompactRows, useDense, useLanguage, useRememberedSidebarWidth, useShell, useT, useWideScreen };

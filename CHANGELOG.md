@@ -18,6 +18,15 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.41.0
+- `[vzhľad]` **Pole a výber majú šírku podľa údaja, nie celú obrazovku.** `Input` a `Select` už nemajú v základe
+  `w-full`: čas je úzky, dátum, číslo a telefón o niečo širšie, bežné pole vyplní svoj stĺpec najviac do rozumnej šírky
+  a výber je taký široký ako jeho možnosti. Vlastnosť `width` (`xs`, `sm`, `md`, `lg`, `full`, `auto`) dá poľu inú
+  šírku — `full` pre dlhý text; šírka v `className` aplikácie platí a kit vtedy svoju nepridá. Doteraz sa každé pole
+  roztiahlo na celé svoje miesto — v NEX HelpDesk 26.11.2026 siahal čas „08:00“ cez celú obrazovku a druhý čas bol za
+  jej okrajom (DEV-518). Po povýšení treba pozrieť formuláre aplikácie vo Vizuáli: pole, ktoré má byť široké (dlhý
+  text, adresa), dostane `width="full"`.
+
 ## v0.40.0
 - `[nové]` **`PasswordInput` — pole hesla, ktoré prehliadač sám nevyplní, voliteľne s okom.** Oko ukáže práve písané
   heslo a znovu ho skryje; uložené heslo sa zobraziť nedá, preto tam, kde sa nič písať nemá, oko nie je (DEV-439).

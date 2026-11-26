@@ -1172,15 +1172,43 @@ function NavIcon({ glyph }) {
   );
 }
 
+// src/fieldWidth.ts
+var CLASSES = {
+  xs: "w-28",
+  sm: "w-40",
+  md: "w-full max-w-xs",
+  lg: "w-full max-w-md",
+  full: "w-full",
+  auto: "w-auto max-w-md"
+};
+var BY_TYPE = {
+  time: "xs",
+  color: "xs",
+  date: "sm",
+  month: "sm",
+  week: "sm",
+  number: "sm",
+  tel: "sm",
+  "datetime-local": "md"
+};
+var OWN_WIDTH = /(^|\s)(min-|max-)?w-/;
+function fieldWidthClass(className, width) {
+  return OWN_WIDTH.test(className) ? "" : CLASSES[width];
+}
+function inputWidth(type, width) {
+  return width ?? BY_TYPE[type ?? ""] ?? "lg";
+}
+
 // src/Input.tsx
 import { jsx as jsx15 } from "react/jsx-runtime";
-var BASE2 = "w-full bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
-function Input({ invalid, className = "", ...rest }) {
+var BASE2 = "bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
+function Input({ invalid, width, className = "", ...rest }) {
   const border = invalid ? "border-red-500" : "border-[var(--color-border-default)]";
+  const sized = fieldWidthClass(className, inputWidth(rest.type, width));
   return /* @__PURE__ */ jsx15(
     "input",
     {
-      className: `${BASE2} ${border} ${className}`.trim(),
+      className: `${BASE2} ${sized} ${border} ${className}`.replace(/\s+/g, " ").trim(),
       "aria-invalid": invalid || void 0,
       ...rest
     }
@@ -1233,13 +1261,14 @@ function PasswordInput({ reveal = false, revealLabel, className = "", autoComple
 
 // src/Select.tsx
 import { jsx as jsx17 } from "react/jsx-runtime";
-var BASE3 = "w-full bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
-function Select({ invalid, className = "", children, ...rest }) {
+var BASE3 = "bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
+function Select({ invalid, width = "auto", className = "", children, ...rest }) {
   const border = invalid ? "border-red-500" : "border-[var(--color-border-default)]";
+  const sized = fieldWidthClass(className, width);
   return /* @__PURE__ */ jsx17(
     "select",
     {
-      className: `${BASE3} ${border} ${className}`.trim(),
+      className: `${BASE3} ${sized} ${border} ${className}`.replace(/\s+/g, " ").trim(),
       "aria-invalid": invalid || void 0,
       ...rest,
       children
@@ -3485,8 +3514,10 @@ export {
   createTranslator,
   currentLanguage,
   currentTranslator,
+  fieldWidthClass,
   fitToScreen,
   formatDateTime,
+  inputWidth,
   isLanguage,
   languageToReport,
   localeOf,
