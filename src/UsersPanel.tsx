@@ -14,6 +14,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { personLanguage, UserForm, type UserFormData } from "./UserForm";
 import type { UserFieldSchema, UserRead } from "./settings-types";
 import { LANGUAGES, useT, type Language } from "./i18n";
+import { announceSaved } from "./savedNotice";
 
 export interface UsersPanelProps {
   users: UserRead[];
@@ -118,6 +119,7 @@ export function UsersPanel({
     try {
       await onCreate(data);
       setShowNewForm(false);
+      announceSaved();
     } catch (e) {
       const msg =
         e instanceof Error && e.message
@@ -141,6 +143,7 @@ export function UsersPanel({
         await onChangePassword(editingUser.id, data.password);
       }
       setEditingUser(null);
+      announceSaved();
     } catch (e) {
       const msg =
         e instanceof Error && e.message

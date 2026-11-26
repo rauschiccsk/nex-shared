@@ -36,7 +36,10 @@ const emailLabel = (html) => html.match(/<label for="uf-email"[^>]*>([^<]*)<\/la
 test("a person without an e-mail is saved without one, and the field does not say it is required", () => {
   const html = form("edit", person(null));
 
-  assert.equal(saveDisabled(html), false);
+  // Since DEV-520 (the Director 26.11.2026: „tlačidlo uložiť je aktívny len vtedy ak sa niečo zmenilo“) Uložiť waits
+  // for a change, so the form just opened has it inactive. That the e-mail is not required is the one rule
+  // (emailRequired) behind both the label without „*“ and the Save condition.
+  assert.equal(saveDisabled(html), true);
   assert.equal(emailLabel(html), "Email");
 });
 

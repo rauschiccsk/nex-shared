@@ -14,6 +14,9 @@ import { useEffect, useState } from "react";
 import { Input } from "./Input";
 import { PasswordInput } from "./PasswordInput";
 import { Card } from "./Card";
+import { hasChanges } from "./formChanges";
+import { SaveBar } from "./SaveBar";
+import { announceSaved } from "./savedNotice";
 import { refusalSentence } from "./api-client";
 import { createTranslator, DEFAULT_LANGUAGE, LANGUAGES, useLanguage, useT, type Language, type Translate } from "./i18n";
 
@@ -123,7 +126,23 @@ export function MyAccountPanel({
   }, [user.first_name, user.last_name, user.email, user.telegram_chat_id]);
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileError, setProfileError] = useState("");
-  const [profileSaved, setProfileSaved] = useState(false);
+  // DEV-520: what is saved — Uložiť and Zrušiť are active only when the details differ from it.
+  const [savedProfile, setSavedProfile] = useState(() => ({
+    email: user.email ?? "",
+    first_name: user.first_name ?? "",
+    last_name: user.last_name ?? "",
+    telegram_chat_id: user.telegram_chat_id ?? "",
+  }));
+  const typedProfile = { email, first_name: firstName, last_name: lastName, telegram_chat_id: telegram };
+  const profileDirty = hasChanges(savedProfile, typedProfile);
+
+  function dropProfileChanges() {
+    setFirstName(savedProfile.first_name);
+    setLastName(savedProfile.last_name);
+    setEmail(savedProfile.email);
+    setTelegram(savedProfile.telegram_chat_id);
+    setProfileError("");
+  }
   // Telegram "Poslať test" (v0.15.2).
   const [testBusy, setTestBusy] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; detail: string } | null>(null);
@@ -151,20 +170,17 @@ export function MyAccountPanel({
 
   async function saveProfile() {
     setProfileError("");
-    setProfileSaved(false);
     if (!email.trim()) {
       setProfileError(t("account.emailRequired"));
       return;
     }
     setSavingProfile(true);
     try {
-      await onSaveProfile({
-        email: email.trim(),
-        first_name: firstName,
-        last_name: lastName,
-        telegram_chat_id: telegram,
-      });
-      setProfileSaved(true);
+      const sent = { email: email.trim(), first_name: firstName, last_name: lastName, telegram_chat_id: telegram };
+      await onSaveProfile(sent);
+      setEmail(sent.email);
+      setSavedProfile(sent);
+      announceSaved(t("account.saved"));
     } catch (err) {
       setProfileError(accountRefusal(err, t));
     } finally {
@@ -222,11 +238,6 @@ export function MyAccountPanel({
         {profileError && (
           <div className="mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2">
             {profileError}
-          </div>
-        )}
-        {profileSaved && !profileError && (
-          <div className="mb-3 text-xs text-[var(--color-text-primary)] rounded bg-[var(--color-state-success-bg)] px-3 py-2">
-            {t("account.saved")}
           </div>
         )}
         <div className="grid grid-cols-2 gap-3 mb-3">
@@ -290,11 +301,7 @@ export function MyAccountPanel({
             </div>
           </div>
         )}
-        <div className="flex justify-end">
-          <button type="button" onClick={saveProfile} disabled={savingProfile} className={BTN}>
-            {savingProfile ? t("common.saving") : t("common.save")}
-          </button>
-        </div>
+        <SaveBar dirty={profileDirty} saving={savingProfile} onSave={() => void saveProfile()} onCancel={dropProfileChanges} />
       </Card>
 
       {/* ── DEV-393: the language the app speaks to this person ──────────────── */}

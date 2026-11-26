@@ -9,7 +9,9 @@
  */
 
 import { useEffect, useState } from "react";
+import { hasChanges } from "./formChanges";
 import { useT, type MessageKey } from "./i18n";
+import { announceSaved } from "./savedNotice";
 
 // Human labels for the known Claude reasoning-effort levels, in the person's language (DEV-393) — a non-expert
 // should read „Nízka“/„Maximálna“, not the raw "low"/"xhigh"/"max" jargon. The option VALUE stays the raw level (what
@@ -81,13 +83,15 @@ export function AgentsPanel({
   const t = useT();
   const [edit, setEdit] = useState<Record<string, AgentDraft>>(() => seedState(roles, drafts));
   const [savingRole, setSavingRole] = useState<string | null>(null);
-  const [flashRole, setFlashRole] = useState<string | null>(null);
+  // DEV-520: what is saved per role — Uložiť and Zrušiť are active only when the row differs from it.
+  const [saved, setSaved] = useState<Record<string, AgentDraft>>(() => seedState(roles, drafts));
   const showHelperModel = (roleId: string) =>
     Boolean(helperModels && helperModels.length > 0 && helperModelRoleIds.includes(roleId));
 
   // Re-seed when the app finishes loading (drafts/roles become available).
   useEffect(() => {
     setEdit(seedState(roles, drafts));
+    setSaved(seedState(roles, drafts));
   }, [roles, drafts]);
 
   async function handleSave(roleId: string) {
@@ -95,8 +99,8 @@ export function AgentsPanel({
     setSavingRole(roleId);
     try {
       await onSave(roleId, draft);
-      setFlashRole(roleId);
-      setTimeout(() => setFlashRole((r) => (r === roleId ? null : r)), 2000);
+      setSaved((prev) => ({ ...prev, [roleId]: draft }));
+      announceSaved();
     } catch {
       // The app surfaces the message via the `saveErrors` prop.
     } finally {
@@ -127,19 +131,30 @@ export function AgentsPanel({
           {roles.map((r) => {
             const draft = edit[r.id] ?? { model: "", effort: "", helperModel: "" };
             const saving = savingRole === r.id;
+            const dirty = hasChanges(saved[r.id], draft);
             const err = saveErrors[r.id];
             return (
               <div key={r.id} className="p-4">
                 <div className="flex items-start justify-between gap-4 mb-2">
                   <div className="text-sm font-medium text-[var(--color-text-primary)]">{r.label}</div>
-                  <button
-                    type="button"
-                    onClick={() => handleSave(r.id)}
-                    disabled={saving}
-                    className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
-                  >
-                    {saving ? t("common.saving") : t("common.save")}
-                  </button>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEdit((prev) => ({ ...prev, [r.id]: saved[r.id] }))}
+                      disabled={saving || !dirty}
+                      className="shrink-0 px-3 py-1.5 text-xs font-medium rounded border border-[var(--color-border-default)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface)] disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                      {t("common.cancel")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSave(r.id)}
+                      disabled={saving || !dirty}
+                      className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
+                    >
+                      {saving ? t("common.saving") : t("common.save")}
+                    </button>
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
@@ -202,7 +217,6 @@ export function AgentsPanel({
                   </label>
                 )}
                 <div className="mt-2 text-[11px] flex items-center gap-2">
-                  {flashRole === r.id && <span className="text-[var(--color-status-success)]">✓ {t("common.saved")}</span>}
                   {err && <span className="text-[var(--color-status-error)]">{err}</span>}
                 </div>
               </div>

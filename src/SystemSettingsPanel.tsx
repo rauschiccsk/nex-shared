@@ -12,6 +12,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { SettingsCategory, SystemSettingRead, SystemSettingValueType } from "./settings-types";
 import { formatDateTime, useLanguage, useT } from "./i18n";
+import { announceSaved } from "./savedNotice";
 
 export interface SystemSettingsPanelProps {
   settings: SystemSettingRead[];
@@ -55,11 +56,13 @@ export function SystemSettingsPanel({
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [savingKey, setSavingKey] = useState<string | null>(null);
   const [saveErrors, setSaveErrors] = useState<Record<string, string>>({});
-  const [flashKey, setFlashKey] = useState<string | null>(null);
+  // DEV-520: what was saved here, until the app hands over new settings — Uložiť and Zrušiť go quiet at once.
+  const [savedNow, setSavedNow] = useState<Record<string, string>>({});
 
   // Seed a draft for every key we haven't seen yet — without clobbering an
   // in-progress edit on another row when `settings` updates after a save.
   useEffect(() => {
+    setSavedNow({});
     setDrafts((prev) => {
       const next = { ...prev };
       for (const s of settings) if (!(s.key in next)) next[s.key] = s.value;
@@ -96,8 +99,8 @@ export function SystemSettingsPanel({
     try {
       const updated = await onSave(key, draft);
       setDrafts((prev) => ({ ...prev, [key]: updated.value }));
-      setFlashKey(key);
-      setTimeout(() => setFlashKey((k) => (k === key ? null : k)), 2000);
+      setSavedNow((prev) => ({ ...prev, [key]: updated.value }));
+      announceSaved();
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : t("system.unknownError");
       setSaveErrors((prev) => ({ ...prev, [key]: msg }));
@@ -136,7 +139,7 @@ export function SystemSettingsPanel({
                 <div className="rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]">
                   {rows.map((s) => {
                     const draft = drafts[s.key] ?? s.value;
-                    const dirty = draft !== s.value;
+                    const dirty = draft !== (savedNow[s.key] ?? s.value);
                     const inputType = inputTypeFor(s.value_type);
                     const saving = savingKey === s.key;
                     const err = saveErrors[s.key];
@@ -153,14 +156,24 @@ export function SystemSettingsPanel({
                             <div className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest mt-0.5">{s.value_type}</div>
                           </div>
                           {canEdit && (
-                            <button
-                              type="button"
-                              onClick={() => handleSaveSetting(s.key)}
-                              disabled={saving || !dirty || s.choices?.length === 0}
-                              className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
-                            >
-                              {saving ? t("common.saving") : dirty ? t("common.save") : t("common.saved")}
-                            </button>
+                            <div className="flex shrink-0 items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => setDrafts((prev) => ({ ...prev, [s.key]: savedNow[s.key] ?? s.value }))}
+                                disabled={saving || !dirty}
+                                className="shrink-0 px-3 py-1.5 text-xs font-medium rounded border border-[var(--color-border-default)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface)] disabled:opacity-40 disabled:cursor-not-allowed"
+                              >
+                                {t("common.cancel")}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleSaveSetting(s.key)}
+                                disabled={saving || !dirty || s.choices?.length === 0}
+                                className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
+                              >
+                                {saving ? t("common.saving") : t("common.save")}
+                              </button>
+                            </div>
                           )}
                         </div>
                         {s.description && (
@@ -233,7 +246,6 @@ export function SystemSettingsPanel({
                               )}
                             </span>
                           )}
-                          {flashKey === s.key && <span className="text-[var(--color-status-success)]">✓ {t("common.saved")}</span>}
                           {err && <span className="text-[var(--color-status-error)]">{err}</span>}
                         </div>
                       </div>

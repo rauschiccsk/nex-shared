@@ -21,6 +21,7 @@ import { Input } from "./Input";
 import { PasswordInput } from "./PasswordInput";
 import { Select } from "./Select";
 import { Card } from "./Card";
+import { hasChanges } from "./formChanges";
 import type { UserRead, UserFieldSchema } from "./settings-types";
 import { DEFAULT_LANGUAGE, LANGUAGES, useT, type Language } from "./i18n";
 
@@ -121,6 +122,8 @@ export function UserForm({
   const [data, setData] = useState<UserFormData>(() =>
     initialFromUser(initial, roleOptions),
   );
+  // DEV-520: a person's details are saved only when something changed.
+  const [startData] = useState<UserFormData>(() => initialFromUser(initial, roleOptions));
   // DEV-415: the person's language — offered when the app speaks more than one.
   const startLanguage = personLanguage(initial, languages, defaultLanguage);
   const [language, setLanguage] = useState<Language>(startLanguage);
@@ -143,6 +146,7 @@ export function UserForm({
   const usernameRequired = !isEdit && fieldSchema.username;
   const submitDisabled =
     submitting ||
+    (isEdit && !hasChanges(startData, data) && language === startLanguage) ||
     (emailRequired && !data.email) ||
     (usernameRequired && !data.username) ||
     (!isEdit && !data.password) ||

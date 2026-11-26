@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { SavedNotice } from "./savedNotice";
 import { ShellContext, useWideScreen } from "./ShellContext";
 
 export interface AppShellProps {
@@ -118,6 +119,7 @@ export function AppShell({
           <main className="relative flex-1 overflow-y-auto">{children}</main>
         </div>
       </div>
+      <SavedNotice />
     </ShellContext.Provider>
   );
 }

@@ -174,3 +174,7 @@ export type {
 } from "./i18n";
 export { fieldWidthClass, inputWidth } from "./fieldWidth";
 export type { FieldWidth } from "./fieldWidth";
+export { SaveBar } from "./SaveBar";
+export type { SaveBarProps } from "./SaveBar";
+export { SAVED_NOTICE_MS, SavedNotice, announceSaved } from "./savedNotice";
+export { hasChanges } from "./formChanges";

@@ -18,6 +18,20 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.42.0
+- `[nové]` **Každý formulár ukladá rovnako: `SaveBar`, `announceSaved`, `hasChanges`.** `SaveBar` je riadok pod
+  formulárom: Zrušiť a Uložiť, obe aktívne len vtedy, keď sa vo formulári niečo zmenilo (`hasChanges(uložené,
+  rozpísané)`); Zrušiť zahodí zmeny a formulár ukáže, čo je uložené — v okne ho zavrie (`inDialog`, vtedy je aktívne
+  vždy). Pri tlačidle sa „Uložené“ už nepíše: `announceSaved()` ukáže „✓ Uložené“ zelenou vpravo hore a samo zmizne
+  (`SAVED_NOTICE_MS`, 3 s); `AppShell` mu dáva miesto, takže ho má každá aplikácia na ráme. Doteraz si každá aplikácia
+  stavala lištu sama — NEX HelpDesk 26.11.2026 ukazoval „Uložené.“ pri tlačidle aj po zmene, ktorá uložená nebola
+  (DEV-520).
+- `[vzhľad]` **Formuláre kitu po novom.** Systémové nastavenia a Agenti majú pri každom riadku Zrušiť a Uložiť len pri
+  zmene a tlačidlo už nikdy nehovorí „Uložené“; Moje konto má `SaveBar` namiesto zeleného pruhu „Údaje boli uložené.“;
+  úprava človeka v Používateľoch sa uloží, len keď sa niečo zmenilo. Uloženie ohlási „✓ Uložené“ vpravo hore. Po
+  povýšení treba pozrieť formuláre aplikácie vo Vizuáli: vlastnú lištu formulára nahradí `SaveBar` a vlastný text
+  „Uložené“ `announceSaved()`.
+
 ## v0.41.2
 - `[oprava]` **Výber na telefóne nepresahuje obrazovku ani v tabuľke.** Strop podľa miesta z v0.41.1 v bunke tabuľky
   nezaberie — výber sa tam zúži, len keď má šírku v percentách (kontrola rozloženia kokpitu na šírke 375 px,
