@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.44.1
+- `[oprava]` **Pamäť okna sa zapne raz, aj keď ju zapnú dvaja.** `rememberLaunchWindow` v tom istom okne
+  druhýkrát nič nezapína: vráti to isté zastavenie, okno nepresúva znova a nepočúva dvakrát. Rám šablóny aplikácií
+  (nex-app-kit) ju odteraz zapína každej aplikácii spúšťanej z NEX Managera a aplikácia ju môže volať aj sama
+  (NEX Inbox) — DEV-341.
+
 ## v0.44.0
 - `[nové]` **Záložka Nastavení „Sprievodca“** (`SettingsTabId` `guide`): správca v nej vidí, ako funguje Sprievodca
   aplikácie — koľko cieľov ľudia dokončili, kde vedenie prerušili, čo chýba v katalógu krokov, ich hodnotenia a

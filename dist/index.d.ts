@@ -1473,6 +1473,10 @@ interface PlacementStorage {
  * Put a window NEX Manager launched where it was left, and from now on remember where it is left.
  * Returns the function that stops remembering. Never throws: a browser that refuses to move the window, or storage
  * that cannot be read (a private window), only means the window stays as NEX Manager opened it.
+ *
+ * Once per window: the frame of the app template turns it on for every app (nex-app-kit, DEV-341) and an app may call
+ * it itself too (NEX Inbox, DEV-142) — a second call returns the same stop and neither moves the window nor listens
+ * twice.
  */
 declare function rememberLaunchWindow(win?: LaunchWindow, storage?: PlacementStorage | null): () => void;
 /** A placement that fits on the screen the window is on now — a screen may be smaller than the one it was left on. */

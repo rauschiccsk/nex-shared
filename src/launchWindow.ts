@@ -47,16 +47,25 @@ export interface PlacementStorage {
   setItem(key: string, value: string): void;
 }
 
+/** The windows being remembered now and how each one stops — a second call changes nothing (DEV-341). */
+const remembering = new WeakMap<LaunchWindow, () => void>();
+
 /**
  * Put a window NEX Manager launched where it was left, and from now on remember where it is left.
  * Returns the function that stops remembering. Never throws: a browser that refuses to move the window, or storage
  * that cannot be read (a private window), only means the window stays as NEX Manager opened it.
+ *
+ * Once per window: the frame of the app template turns it on for every app (nex-app-kit, DEV-341) and an app may call
+ * it itself too (NEX Inbox, DEV-142) — a second call returns the same stop and neither moves the window nor listens
+ * twice.
  */
 export function rememberLaunchWindow(
   win: LaunchWindow = window as unknown as LaunchWindow,
   storage: PlacementStorage | null = browserStorage(),
 ): () => void {
   if (!win.name.startsWith(LAUNCH_WINDOW_PREFIX) || storage === null) return () => {};
+  const already = remembering.get(win);
+  if (already) return already;
 
   const stored = readPlacement(storage);
   if (stored) {
@@ -89,11 +98,14 @@ export function rememberLaunchWindow(
   // Browsers report no "moved" event: a move without a resize is written when the window is closed.
   win.addEventListener("resize", saveLater);
   win.addEventListener("pagehide", save);
-  return () => {
+  const stop = () => {
     win.clearTimeout(pending);
     win.removeEventListener("resize", saveLater);
     win.removeEventListener("pagehide", save);
+    remembering.delete(win);
   };
+  remembering.set(win, stop);
+  return stop;
 }
 
 /** A placement that fits on the screen the window is on now — a screen may be smaller than the one it was left on. */

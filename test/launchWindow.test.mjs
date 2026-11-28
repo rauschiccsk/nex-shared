@@ -168,3 +168,22 @@ test("stopping removes the listeners and the pending save", () => {
   assert.equal(win.listeners.pagehide.size, 0);
   assert.equal(win.timers.size, 0);
 });
+
+test("a second call — the app's own beside the frame's (DEV-341) — remembers once: one move, one listener each", () => {
+  const win = fakeWindow();
+  const storage = fakeStorage(placement(0, 0, 1920, 1040));
+  const first = rememberLaunchWindow(win, storage);
+  const second = rememberLaunchWindow(win, storage);
+  assert.equal(second, first, "the same remembering, not a second one");
+  assert.deepEqual(win.calls, ["moveTo 0 0", "resizeTo 1920 1040"]);
+  assert.equal(win.listeners.resize.size, 1);
+  assert.equal(win.listeners.pagehide.size, 1);
+  win.fire("resize");
+  assert.equal(win.timers.size, 1);
+
+  second();
+  assert.equal(win.listeners.resize.size, 0);
+  const again = rememberLaunchWindow(win, storage);
+  assert.notEqual(again, first, "after stopping, a call remembers anew");
+  assert.equal(win.listeners.resize.size, 1);
+});

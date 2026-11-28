@@ -3502,9 +3502,12 @@ function SessionsPanel({
 var LAUNCH_WINDOW_PREFIX = "nexlaunch_";
 var LAUNCH_WINDOW_STORAGE_KEY = "nex-shared:launch-window";
 var LAUNCH_WINDOW_SAVE_DELAY_MS = 500;
+var remembering = /* @__PURE__ */ new WeakMap();
 function rememberLaunchWindow(win = window, storage2 = browserStorage()) {
   if (!win.name.startsWith(LAUNCH_WINDOW_PREFIX) || storage2 === null) return () => {
   };
+  const already = remembering.get(win);
+  if (already) return already;
   const stored = readPlacement(storage2);
   if (stored) {
     const placement = fitToScreen(stored, win.screen);
@@ -3532,11 +3535,14 @@ function rememberLaunchWindow(win = window, storage2 = browserStorage()) {
   };
   win.addEventListener("resize", saveLater);
   win.addEventListener("pagehide", save);
-  return () => {
+  const stop = () => {
     win.clearTimeout(pending);
     win.removeEventListener("resize", saveLater);
     win.removeEventListener("pagehide", save);
+    remembering.delete(win);
   };
+  remembering.set(win, stop);
+  return stop;
 }
 function fitToScreen(placement, screen) {
   const minLeft = screen.availLeft ?? 0;
