@@ -20,6 +20,7 @@ const TAB_KEYS: Record<SettingsTabId, MessageKey> = {
   sessions: "settings.tab.sessions",
   konto: "settings.tab.account",
   web: "settings.tab.web",
+  guide: "settings.tab.guide",
 };
 
 export interface SettingsShellProps {

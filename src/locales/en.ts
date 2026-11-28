@@ -103,6 +103,7 @@ export const en: Record<MessageKey, Message> = {
   "settings.tab.system": "System",
   "settings.tab.users": "Users",
   "settings.tab.web": "Web accounts",
+  "settings.tab.guide": "Guide",
   "settings.title": "Settings",
 
   "sidebar.closeMenu": "Close menu",

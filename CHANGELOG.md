@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.44.0
+- `[nové]` **Záložka Nastavení „Sprievodca“** (`SettingsTabId` `guide`): správca v nej vidí, ako funguje Sprievodca
+  aplikácie — koľko cieľov ľudia dokončili, kde vedenie prerušili, čo chýba v katalógu krokov, ich hodnotenia a
+  nápady. Názov je kitu, v jazyku človeka: „Sprievodca“, „Kalauz“, „Guide“; aplikácia ho môže pomenovať po svojom.
+  Obsah záložky dáva šablóna aplikácií nex-app-kit (DEV-535).
+
 ## v0.43.0
 - `[nové]` **Záložka „Kontá webu“ v Nastaveniach.** `SettingsShell` pozná záložku `web` — kontá webu aplikácie
   (žiadosti o registráciu, ktoré schvaľuje správca, a kontá vypnuté či zapnuté). Názov je kitu, v jazyku človeka:

@@ -10,8 +10,9 @@
 
 /** The canonical settings tabs. An app enables a subset via `SettingsKitConfig.tabs`. `konto` (v0.15.1) is
  *  the self-service "Moje konto" tab (every user edits their OWN account — the self-scoped Users tab). */
-/** DEV-523: `web` — the accounts of the app's web (requests the admin decides), in an app with a web. */
-export type SettingsTabId = "system" | "agents" | "users" | "sessions" | "konto" | "web";
+/** DEV-523: `web` — the accounts of the app's web (requests the admin decides), in an app with a web.
+ *  DEV-535: `guide` — how well Sprievodca works (goals reached, steps missing in its catalog, ideas), for the admin. */
+export type SettingsTabId = "system" | "agents" | "users" | "sessions" | "konto" | "web" | "guide";
 
 /**
  * Serialised user row. `role` is an opaque string (role-agnostic kit) — the app

@@ -129,6 +129,7 @@ var en = {
   "settings.tab.system": "System",
   "settings.tab.users": "Users",
   "settings.tab.web": "Web accounts",
+  "settings.tab.guide": "Guide",
   "settings.title": "Settings",
   "sidebar.closeMenu": "Close menu",
   "sidebar.collapse": "Collapse",
@@ -283,6 +284,7 @@ var hu = {
   "settings.tab.system": "Rendszer",
   "settings.tab.users": "Felhaszn\xE1l\xF3k",
   "settings.tab.web": "Webes fi\xF3kok",
+  "settings.tab.guide": "Kalauz",
   "settings.title": "Be\xE1ll\xEDt\xE1sok",
   "sidebar.closeMenu": "Men\xFC bez\xE1r\xE1sa",
   "sidebar.collapse": "\xD6sszecsuk\xE1s",
@@ -445,6 +447,7 @@ var sk = {
   "settings.tab.system": "Syst\xE9m",
   "settings.tab.users": "Pou\u017E\xEDvatelia",
   "settings.tab.web": "Kont\xE1 webu",
+  "settings.tab.guide": "Sprievodca",
   "settings.title": "Nastavenia",
   "sidebar.closeMenu": "Zavrie\u0165 ponuku",
   "sidebar.collapse": "Z\xFA\u017Ei\u0165",
@@ -2200,7 +2203,8 @@ var TAB_KEYS = {
   users: "settings.tab.users",
   sessions: "settings.tab.sessions",
   konto: "settings.tab.account",
-  web: "settings.tab.web"
+  web: "settings.tab.web",
+  guide: "settings.tab.guide"
 };
 function SettingsShell({
   config,
