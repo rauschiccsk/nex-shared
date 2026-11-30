@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.45.0
+- `[nové]` **Položka ponuky povie, na čo slúži.** `NavItem` prijíma `hint` — jednu vetu o účele položky. Pri
+  nabehnutí myšou sa ukáže za jej názvom („Projektant — Navrhne s tebou nový projekt…“), na celom riadku aj na názve,
+  a aj v zúženej ponuke. Zašednutá položka ďalej hovorí, prečo je zašednutá (`disabledTitle`). Bez `hint` sa nič
+  nemení — DEV-563.
+
 ## v0.44.1
 - `[oprava]` **Pamäť okna sa zapne raz, aj keď ju zapnú dvaja.** `rememberLaunchWindow` v tom istom okne
   druhýkrát nič nezapína: vráti to isté zastavenie, okno nepresúva znova a nepočúva dvakrát. Rám šablóny aplikácií

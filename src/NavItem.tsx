@@ -14,6 +14,9 @@ export interface NavItemProps {
   disabled?: boolean;
   /** Tooltip shown when disabled — explain why + how to enable. */
   disabledTitle?: string;
+  /** DEV-563: what the entry is for, in one sentence — said on hover after the name, also in a collapsed sidebar.
+   *  A disabled entry keeps saying why it is disabled (`disabledTitle`). */
+  hint?: string;
   /** DEV-242: how many wait behind the entry — shown as „(3)“ beside the label and kept visible when a long label is
    *  cut to one line. Nothing for 0 or none. */
   count?: number;
@@ -44,6 +47,7 @@ export function NavItem({
   active,
   disabled,
   disabledTitle,
+  hint,
   badge,
   badgeLabel,
   badgeTone = "attention",
@@ -76,7 +80,10 @@ export function NavItem({
       ? "bg-primary-600/10 text-[var(--color-accent-primary)]"
       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]";
 
-  const tooltip = disabled ? (disabledTitle ?? label) : collapsed ? label : undefined;
+  // DEV-563: with a hint the hover names the entry and says what it is for — on the whole row and on the label alike, so
+  // the label's own title (the full name of a cut label) never hides the sentence.
+  const named = hint ? `${label} — ${hint}` : label;
+  const tooltip = disabled ? (disabledTitle ?? label) : hint || collapsed ? named : undefined;
   const className = `${base} ${px} ${color} relative`;
 
   const inner = (
@@ -85,7 +92,7 @@ export function NavItem({
       {/* DEV-242: one line in a fixed-height row — a long label is cut with an ellipsis and named in full on hover;
           wrapped, it overflowed the row and centred itself („Uchovávanie a odstraňovanie (3)“, NEX Knowledge). */}
       {!collapsed && (
-        <span className="min-w-0 truncate" title={disabled ? undefined : label}>
+        <span className="min-w-0 truncate" title={disabled ? undefined : named}>
           {label}
         </span>
       )}

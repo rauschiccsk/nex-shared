@@ -214,6 +214,9 @@ interface NavItemProps {
     disabled?: boolean;
     /** Tooltip shown when disabled — explain why + how to enable. */
     disabledTitle?: string;
+    /** DEV-563: what the entry is for, in one sentence — said on hover after the name, also in a collapsed sidebar.
+     *  A disabled entry keeps saying why it is disabled (`disabledTitle`). */
+    hint?: string;
     /** DEV-242: how many wait behind the entry — shown as „(3)“ beside the label and kept visible when a long label is
      *  cut to one line. Nothing for 0 or none. */
     count?: number;
@@ -237,7 +240,7 @@ interface NavItemProps {
  * and no `href` it renders a `<button>` (NEX Studio's navigate-on-click model);
  * with an `href` it renders an `<a>`. Reads the collapsed state from context.
  */
-declare function NavItem({ icon, label, active, disabled, disabledTitle, badge, badgeLabel, badgeTone, count, onClick, href, }: NavItemProps): react.JSX.Element;
+declare function NavItem({ icon, label, active, disabled, disabledTitle, hint, badge, badgeLabel, badgeTone, count, onClick, href, }: NavItemProps): react.JSX.Element;
 
 interface SectionLabelProps {
     /** Section heading text (rendered uppercase). */

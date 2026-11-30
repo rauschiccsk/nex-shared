@@ -989,6 +989,7 @@ function NavItem({
   active,
   disabled,
   disabledTitle,
+  hint,
   badge,
   badgeLabel,
   badgeTone = "attention",
@@ -1008,11 +1009,12 @@ function NavItem({
   const base = `flex items-center gap-2.5 ${height} rounded-lg text-sm transition-colors w-full`;
   const px = collapsed ? "px-0 justify-center" : "px-3";
   const color = disabled ? "text-[var(--color-text-muted)] opacity-40 cursor-not-allowed" : active ? "bg-primary-600/10 text-[var(--color-accent-primary)]" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]";
-  const tooltip = disabled ? disabledTitle ?? label : collapsed ? label : void 0;
+  const named = hint ? `${label} \u2014 ${hint}` : label;
+  const tooltip = disabled ? disabledTitle ?? label : hint || collapsed ? named : void 0;
   const className = `${base} ${px} ${color} relative`;
   const inner = /* @__PURE__ */ jsxs5(Fragment2, { children: [
     icon,
-    !collapsed && /* @__PURE__ */ jsx9("span", { className: "min-w-0 truncate", title: disabled ? void 0 : label, children: label }),
+    !collapsed && /* @__PURE__ */ jsx9("span", { className: "min-w-0 truncate", title: disabled ? void 0 : named, children: label }),
     !collapsed && count != null && count > 0 && /* @__PURE__ */ jsxs5("span", { className: "shrink-0 tabular-nums", children: [
       "(",
       count,
