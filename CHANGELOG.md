@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.45.1
+- `[oprava]` `[vzhľad]` **Formulár kitu stojí na telefóne v jednom stĺpci.** Polia hesla v „Moje konto“ boli na
+  telefóne tri vedľa seba a „oko“ hesla zakrylo stred úzkeho poľa; rovnako meno a priezvisko vo formulári
+  používateľa, v „Moje konto“ a dvojice polí v nastaveniach agentov. Vedľa seba sú až od väčšej obrazovky (`sm:`);
+  stráž v skúškach nepustí stĺpce bez základu pre telefón — DEV-563.
+
 ## v0.45.0
 - `[nové]` **Položka ponuky povie, na čo slúži.** `NavItem` prijíma `hint` — jednu vetu o účele položky. Pri
   nabehnutí myšou sa ukáže za jej názvom („Projektant — Navrhne s tebou nový projekt…“), na celom riadku aj na názve,

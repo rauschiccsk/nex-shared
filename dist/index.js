@@ -2544,7 +2544,7 @@ function AgentsPanel({
             )
           ] })
         ] }),
-        /* @__PURE__ */ jsxs18("div", { className: "grid grid-cols-2 gap-3", children: [
+        /* @__PURE__ */ jsxs18("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3", children: [
           /* @__PURE__ */ jsxs18("label", { className: "block", children: [
             /* @__PURE__ */ jsx31("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.model") }),
             /* @__PURE__ */ jsxs18(
@@ -2670,7 +2670,7 @@ function UserForm({
       /* @__PURE__ */ jsx32("span", { className: "font-mono text-[var(--color-text-secondary)]", children: initial?.username })
     ] }) : t("userForm.createTitle") }),
     error && /* @__PURE__ */ jsx32("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-bg)] px-3 py-2", children: error }),
-    /* @__PURE__ */ jsxs19("div", { className: "grid grid-cols-2 gap-3 mb-3", children: [
+    /* @__PURE__ */ jsxs19("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3", children: [
       fieldSchema.names && /* @__PURE__ */ jsxs19(Fragment12, { children: [
         /* @__PURE__ */ jsxs19("div", { children: [
           /* @__PURE__ */ jsx32("label", { htmlFor: "uf-first-name", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.firstName") }),
@@ -3251,7 +3251,7 @@ function MyAccountPanel({
     /* @__PURE__ */ jsxs22(Card, { className: "p-4", children: [
       /* @__PURE__ */ jsx35("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: t("account.details") }),
       profileError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: profileError }),
-      /* @__PURE__ */ jsxs22("div", { className: "grid grid-cols-2 gap-3 mb-3", children: [
+      /* @__PURE__ */ jsxs22("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3", children: [
         /* @__PURE__ */ jsxs22("div", { children: [
           /* @__PURE__ */ jsx35("label", { htmlFor: "ma-first", className: LABEL, children: t("user.firstName") }),
           /* @__PURE__ */ jsx35(Input, { id: "ma-first", value: firstName, onChange: (e) => setFirstName(e.target.value) })
@@ -3326,7 +3326,7 @@ function MyAccountPanel({
       /* @__PURE__ */ jsx35("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: t("account.passwordTitle") }),
       pwError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: pwError }),
       pwDone && !pwError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-text-primary)] rounded bg-[var(--color-state-success-bg)] px-3 py-2", children: t("account.passwordChanged") }),
-      /* @__PURE__ */ jsxs22("div", { className: `grid ${askCurrentPassword ? "grid-cols-3" : "grid-cols-2"} gap-3 mb-2`, children: [
+      /* @__PURE__ */ jsxs22("div", { className: `grid grid-cols-1 ${askCurrentPassword ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-3 mb-2`, children: [
         askCurrentPassword && /* @__PURE__ */ jsxs22("div", { children: [
           /* @__PURE__ */ jsx35("label", { htmlFor: "ma-cur", className: LABEL, children: t("account.currentPassword") }),
           /* @__PURE__ */ jsx35(

@@ -156,7 +156,7 @@ export function AgentsPanel({
                     </button>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest">{t("agents.model")}</span>
                     <select

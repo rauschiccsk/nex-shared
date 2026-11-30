@@ -240,7 +240,7 @@ export function MyAccountPanel({
             {profileError}
           </div>
         )}
-        <div className="grid grid-cols-2 gap-3 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
           <div>
             <label htmlFor="ma-first" className={LABEL}>
               {t("user.firstName")}
@@ -343,7 +343,7 @@ export function MyAccountPanel({
             {t("account.passwordChanged")}
           </div>
         )}
-        <div className={`grid ${askCurrentPassword ? "grid-cols-3" : "grid-cols-2"} gap-3 mb-2`}>
+        <div className={`grid grid-cols-1 ${askCurrentPassword ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-3 mb-2`}>
           {askCurrentPassword && (
             <div>
               <label htmlFor="ma-cur" className={LABEL}>
