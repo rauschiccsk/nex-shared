@@ -18,6 +18,14 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.46.0
+- `[nové]` **Úprava a mazanie v riadku tabuľky sú hotové tlačidlá.** `RowEditButton` (ceruzka) a `RowDeleteButton`
+  (kôš, pri nabehnutí myšou červený) vyzerajú presne ako v Používateľoch, ktoré ich odteraz používajú tiež. Popis pri
+  nabehnutí myšou aj meno pre čítačku obrazovky je „Upraviť“ / „Vymazať“ v jazyku aplikácie; `label` ho môže spresniť
+  („Vymazať modul“), `title` povie dôvod pri zašednutom tlačidle. Každá aplikácia nimi kreslí úpravu a mazanie
+  v tabuľkách — ostatné akcie riadku ostávajú krátkym textom. Používatelia vyzerajú rovnako, ich ikony majú navyše meno
+  pre čítačku obrazovky — DEV-641.
+
 ## v0.45.1
 - `[oprava]` `[vzhľad]` **Formulár kitu stojí na telefóne v jednom stĺpci.** Polia hesla v „Moje konto“ boli na
   telefóne tri vedľa seba a „oko“ hesla zakrylo stred úzkeho poľa; rovnako meno a priezvisko vo formulári

@@ -14,6 +14,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { personLanguage, UserForm, type UserFormData } from "./UserForm";
 import type { UserFieldSchema, UserRead } from "./settings-types";
 import { LANGUAGES, useT, type Language } from "./i18n";
+import { RowDeleteButton, RowEditButton } from "./RowActions";
 import { announceSaved } from "./savedNotice";
 
 export interface UsersPanelProps {
@@ -303,29 +304,13 @@ export function UsersPanel({
                     ) : (
                       <div className="flex items-center justify-end gap-3">
                         {ownActions}
-                        {/* Edit (pencil) */}
-                        <button
-                          type="button"
+                        {/* Edit (pencil) — the row action every app draws (DEV-641). */}
+                        <RowEditButton
                           onClick={() => { setEditingUser(u); setEditError(""); setShowNewForm(false); setConfirmingDeleteId(null); }}
-                          title={t("common.edit")}
-                          className="text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                          </svg>
-                        </button>
-                        {/* Delete (trash) — never for oneself, nor for whom the app keeps (DEV-439). */}
+                        />
+                        {/* Delete (bin) — never for oneself, nor for whom the app keeps (DEV-439). */}
                         {deletable(u) && (
-                        <button
-                          type="button"
-                          onClick={() => { setConfirmingDeleteId(u.id); setDeleteError(""); }}
-                          title={t("common.delete")}
-                          className="text-[var(--color-text-muted)] hover:text-[var(--color-status-error)] transition-colors"
-                        >
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                          </svg>
-                        </button>
+                        <RowDeleteButton onClick={() => { setConfirmingDeleteId(u.id); setDeleteError(""); }} />
                         )}
                         {/* Toggle active — not one's own account: the server refuses to switch oneself off (DEV-439). */}
                         {!isSelf(u) && (

@@ -1417,8 +1417,51 @@ function IconButton({
   );
 }
 
+// src/RowActions.tsx
+import { jsx as jsx23 } from "react/jsx-runtime";
+var BASE8 = "text-[var(--color-text-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+var PENCIL = "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z";
+var BIN = "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16";
+function RowAction({ label, path, hover, title, className = "", ...rest }) {
+  return /* @__PURE__ */ jsx23(
+    "button",
+    {
+      type: "button",
+      title: title ?? label,
+      "aria-label": label,
+      className: `${BASE8} ${hover} ${className}`.trim(),
+      ...rest,
+      children: /* @__PURE__ */ jsx23("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", "aria-hidden": "true", children: /* @__PURE__ */ jsx23("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: path }) })
+    }
+  );
+}
+function RowEditButton({ label, ...rest }) {
+  const t = useT();
+  return /* @__PURE__ */ jsx23(
+    RowAction,
+    {
+      label: label ?? t("common.edit"),
+      path: PENCIL,
+      hover: "hover:text-[var(--color-text-primary)]",
+      ...rest
+    }
+  );
+}
+function RowDeleteButton({ label, ...rest }) {
+  const t = useT();
+  return /* @__PURE__ */ jsx23(
+    RowAction,
+    {
+      label: label ?? t("common.delete"),
+      path: BIN,
+      hover: "hover:text-[var(--color-status-error)]",
+      ...rest
+    }
+  );
+}
+
 // src/DataTable.tsx
-import { jsx as jsx23, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs11 } from "react/jsx-runtime";
 var ALIGN = {
   left: "text-left",
   center: "text-center",
@@ -1441,14 +1484,14 @@ function DataTable({
 }) {
   const t = useT();
   const colCount = columns.length + (rowActions ? 1 : 0);
-  return /* @__PURE__ */ jsx23(
+  return /* @__PURE__ */ jsx24(
     "div",
     {
       "data-scroll-x": true,
       className: `rounded-xl border border-[var(--color-border-default)] overflow-x-auto ${className}`.trim(),
       children: /* @__PURE__ */ jsxs11("table", { className: "w-full text-sm", children: [
-        /* @__PURE__ */ jsx23("thead", { className: "bg-[var(--color-surface-hover)]", children: /* @__PURE__ */ jsxs11("tr", { className: "text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]", children: [
-          columns.map((col) => /* @__PURE__ */ jsx23(
+        /* @__PURE__ */ jsx24("thead", { className: "bg-[var(--color-surface-hover)]", children: /* @__PURE__ */ jsxs11("tr", { className: "text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]", children: [
+          columns.map((col) => /* @__PURE__ */ jsx24(
             "th",
             {
               className: `whitespace-nowrap px-4 py-2.5 font-semibold ${ALIGN[col.align ?? "left"]}`,
@@ -1456,7 +1499,7 @@ function DataTable({
             },
             col.key
           )),
-          rowActions && /* @__PURE__ */ jsx23("th", { className: "whitespace-nowrap px-4 py-2.5 font-semibold text-right", children: rowActionsHeader })
+          rowActions && /* @__PURE__ */ jsx24("th", { className: "whitespace-nowrap px-4 py-2.5 font-semibold text-right", children: rowActionsHeader })
         ] }) }),
         /* @__PURE__ */ jsxs11("tbody", { className: "divide-y divide-[var(--color-border-default)]", children: [
           rows.map((row) => /* @__PURE__ */ jsxs11(
@@ -1464,7 +1507,7 @@ function DataTable({
             {
               className: "hover:bg-[var(--color-surface-hover)] transition-colors",
               children: [
-                columns.map((col) => /* @__PURE__ */ jsx23(
+                columns.map((col) => /* @__PURE__ */ jsx24(
                   "td",
                   {
                     className: `${col.wrap ? "" : "whitespace-nowrap "}px-4 py-3 text-[var(--color-text-secondary)] ${ALIGN[col.align ?? "left"]} ${col.className ?? ""}`.trim(),
@@ -1472,12 +1515,12 @@ function DataTable({
                   },
                   col.key
                 )),
-                rowActions && /* @__PURE__ */ jsx23("td", { className: "whitespace-nowrap px-4 py-3 text-right", children: /* @__PURE__ */ jsx23("div", { className: "flex items-center justify-end gap-2", children: rowActions(row) }) })
+                rowActions && /* @__PURE__ */ jsx24("td", { className: "whitespace-nowrap px-4 py-3 text-right", children: /* @__PURE__ */ jsx24("div", { className: "flex items-center justify-end gap-2", children: rowActions(row) }) })
               ]
             },
             getRowKey(row)
           )),
-          rows.length === 0 && /* @__PURE__ */ jsx23("tr", { children: /* @__PURE__ */ jsx23(
+          rows.length === 0 && /* @__PURE__ */ jsx24("tr", { children: /* @__PURE__ */ jsx24(
             "td",
             {
               colSpan: colCount,
@@ -1492,13 +1535,13 @@ function DataTable({
 }
 
 // src/FormGrid.tsx
-import { Fragment as Fragment6, jsx as jsx24, jsxs as jsxs12 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx25, jsxs as jsxs12 } from "react/jsx-runtime";
 var GRID_COLS = {
   1: "grid-cols-1",
   2: "grid-cols-1 md:grid-cols-2"
 };
 function FormGrid({ columns = 2, className = "", children, ...rest }) {
-  return /* @__PURE__ */ jsx24("div", { className: `grid ${GRID_COLS[columns]} gap-3 ${className}`.trim(), ...rest, children });
+  return /* @__PURE__ */ jsx25("div", { className: `grid ${GRID_COLS[columns]} gap-3 ${className}`.trim(), ...rest, children });
 }
 function FormField({
   label,
@@ -1512,10 +1555,10 @@ function FormField({
   return /* @__PURE__ */ jsxs12("div", { className: full ? "md:col-span-2" : void 0, children: [
     /* @__PURE__ */ jsxs12("label", { htmlFor, className: "block text-xs text-[var(--color-text-muted)] mb-1", children: [
       label,
-      required && /* @__PURE__ */ jsx24("span", { className: "text-[var(--color-status-error)]", children: " *" })
+      required && /* @__PURE__ */ jsx25("span", { className: "text-[var(--color-status-error)]", children: " *" })
     ] }),
     children,
-    error ? /* @__PURE__ */ jsx24("div", { className: "mt-1 text-[10px] text-[var(--color-status-error)]", children: error }) : hint ? /* @__PURE__ */ jsx24("div", { className: "mt-1 text-[10px] text-[var(--color-text-muted)]", children: hint }) : null
+    error ? /* @__PURE__ */ jsx25("div", { className: "mt-1 text-[10px] text-[var(--color-status-error)]", children: error }) : hint ? /* @__PURE__ */ jsx25("div", { className: "mt-1 text-[10px] text-[var(--color-text-muted)]", children: hint }) : null
   ] });
 }
 function FormActions({
@@ -1527,9 +1570,9 @@ function FormActions({
   submitDisabled = false,
   className = ""
 }) {
-  return /* @__PURE__ */ jsx24("div", { className: `flex gap-2 justify-end ${className}`.trim(), children: children ?? /* @__PURE__ */ jsxs12(Fragment6, { children: [
-    cancelLabel != null && /* @__PURE__ */ jsx24(Button, { variant: "secondary", size: "sm", onClick: onCancel, children: cancelLabel }),
-    submitLabel != null && /* @__PURE__ */ jsx24(Button, { variant: "primary", size: "sm", onClick: onSubmit, disabled: submitDisabled, children: submitLabel })
+  return /* @__PURE__ */ jsx25("div", { className: `flex gap-2 justify-end ${className}`.trim(), children: children ?? /* @__PURE__ */ jsxs12(Fragment6, { children: [
+    cancelLabel != null && /* @__PURE__ */ jsx25(Button, { variant: "secondary", size: "sm", onClick: onCancel, children: cancelLabel }),
+    submitLabel != null && /* @__PURE__ */ jsx25(Button, { variant: "primary", size: "sm", onClick: onSubmit, disabled: submitDisabled, children: submitLabel })
   ] }) });
 }
 
@@ -1539,7 +1582,7 @@ import remarkGfm from "remark-gfm";
 
 // src/CodeBlock.tsx
 import { useCallback as useCallback3, useState as useState6 } from "react";
-import { Fragment as Fragment7, jsx as jsx25, jsxs as jsxs13 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx26, jsxs as jsxs13 } from "react/jsx-runtime";
 var COPY_FEEDBACK_DURATION_MS = 2e3;
 function useCopyToClipboard(resetDelay = COPY_FEEDBACK_DURATION_MS) {
   const [isCopied, setIsCopied] = useState6(false);
@@ -1572,21 +1615,21 @@ function CodeBlock({ children, language }) {
   const code = String(children).replace(/\n$/, "");
   return /* @__PURE__ */ jsxs13("div", { className: "relative my-3", children: [
     /* @__PURE__ */ jsxs13("div", { className: "flex items-center justify-between bg-[var(--color-surface)] px-3 py-1.5 rounded-t border border-[var(--color-border-default)] border-b-0", children: [
-      /* @__PURE__ */ jsx25("span", { className: "text-xs text-[var(--color-text-secondary)]", children: language || "code" }),
-      /* @__PURE__ */ jsx25(
+      /* @__PURE__ */ jsx26("span", { className: "text-xs text-[var(--color-text-secondary)]", children: language || "code" }),
+      /* @__PURE__ */ jsx26(
         "button",
         {
           onClick: () => copy(code),
           className: "flex items-center gap-1 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors",
           children: isCopied ? /* @__PURE__ */ jsxs13(Fragment7, { children: [
-            /* @__PURE__ */ jsx25(
+            /* @__PURE__ */ jsx26(
               "svg",
               {
                 className: "w-3.5 h-3.5 text-[var(--color-status-success)]",
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24",
-                children: /* @__PURE__ */ jsx25(
+                children: /* @__PURE__ */ jsx26(
                   "path",
                   {
                     strokeLinecap: "round",
@@ -1597,16 +1640,16 @@ function CodeBlock({ children, language }) {
                 )
               }
             ),
-            /* @__PURE__ */ jsx25("span", { className: "text-[var(--color-status-success)]", children: t("code.copied") })
+            /* @__PURE__ */ jsx26("span", { className: "text-[var(--color-status-success)]", children: t("code.copied") })
           ] }) : /* @__PURE__ */ jsxs13(Fragment7, { children: [
-            /* @__PURE__ */ jsx25(
+            /* @__PURE__ */ jsx26(
               "svg",
               {
                 className: "w-3.5 h-3.5",
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24",
-                children: /* @__PURE__ */ jsx25(
+                children: /* @__PURE__ */ jsx26(
                   "path",
                   {
                     strokeLinecap: "round",
@@ -1617,17 +1660,17 @@ function CodeBlock({ children, language }) {
                 )
               }
             ),
-            /* @__PURE__ */ jsx25("span", { children: t("code.copy") })
+            /* @__PURE__ */ jsx26("span", { children: t("code.copy") })
           ] })
         }
       )
     ] }),
-    /* @__PURE__ */ jsx25("pre", { className: "bg-[var(--color-canvas)] p-3 rounded-b border border-[var(--color-border-default)] border-t-0 overflow-x-auto m-0", children: /* @__PURE__ */ jsx25("code", { className: `text-sm ${language ? `language-${language}` : ""}`, children: code }) })
+    /* @__PURE__ */ jsx26("pre", { className: "bg-[var(--color-canvas)] p-3 rounded-b border border-[var(--color-border-default)] border-t-0 overflow-x-auto m-0", children: /* @__PURE__ */ jsx26("code", { className: `text-sm ${language ? `language-${language}` : ""}`, children: code }) })
   ] });
 }
 
 // src/ReleaseNotes.tsx
-import { Fragment as Fragment8, jsx as jsx26, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx27, jsxs as jsxs14 } from "react/jsx-runtime";
 function formatDate(iso, locale) {
   if (!iso) return "";
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
@@ -1641,11 +1684,11 @@ function formatDate(iso, locale) {
 }
 function MarkdownBody({ children }) {
   const body = children.replace(/^\s*##\s+\S.*(?:\r?\n)+/, "");
-  return /* @__PURE__ */ jsx26(
+  return /* @__PURE__ */ jsx27(
     "div",
     {
       className: "prose prose-base dark:prose-invert max-w-none\n        prose-headings:font-semibold\n        prose-h3:text-primary-500 prose-h3:text-base prose-h3:mt-5 prose-h3:mb-1\n        prose-p:text-[var(--color-text-secondary)] prose-p:leading-relaxed\n        prose-strong:text-[var(--color-text-primary)]\n        prose-li:text-[var(--color-text-secondary)] prose-li:marker:text-primary-500",
-      children: /* @__PURE__ */ jsx26(
+      children: /* @__PURE__ */ jsx27(
         ReactMarkdown,
         {
           remarkPlugins: [remarkGfm],
@@ -1654,12 +1697,12 @@ function MarkdownBody({ children }) {
               const match = /language-(\w+)/.exec(className || "");
               const isInline = !className && typeof children2 === "string" && !children2.includes("\n");
               if (!isInline && match) {
-                return /* @__PURE__ */ jsx26(CodeBlock, { language: match[1], children: String(children2) });
+                return /* @__PURE__ */ jsx27(CodeBlock, { language: match[1], children: String(children2) });
               }
               if (!isInline && typeof children2 === "string" && children2.includes("\n")) {
-                return /* @__PURE__ */ jsx26(CodeBlock, { children: String(children2) });
+                return /* @__PURE__ */ jsx27(CodeBlock, { children: String(children2) });
               }
-              return /* @__PURE__ */ jsx26(
+              return /* @__PURE__ */ jsx27(
                 "code",
                 {
                   className: "bg-[var(--color-surface)] px-1.5 py-0.5 rounded text-sm",
@@ -1669,7 +1712,7 @@ function MarkdownBody({ children }) {
               );
             },
             pre({ children: children2 }) {
-              return /* @__PURE__ */ jsx26(Fragment8, { children: children2 });
+              return /* @__PURE__ */ jsx27(Fragment8, { children: children2 });
             }
           },
           children: body
@@ -1681,23 +1724,23 @@ function MarkdownBody({ children }) {
 function VersionCard({ note, defaultOpen }) {
   const { locale } = useLanguage();
   const date = formatDate(note.released_at, locale);
-  return /* @__PURE__ */ jsx26(Card, { className: "p-0 overflow-hidden", children: /* @__PURE__ */ jsxs14("details", { open: defaultOpen, className: "group", children: [
+  return /* @__PURE__ */ jsx27(Card, { className: "p-0 overflow-hidden", children: /* @__PURE__ */ jsxs14("details", { open: defaultOpen, className: "group", children: [
     /* @__PURE__ */ jsxs14("summary", { className: "flex items-center justify-between gap-3 px-4 py-3 cursor-pointer select-none list-none hover:bg-[var(--color-surface-hover)] transition-colors", children: [
       /* @__PURE__ */ jsxs14("span", { className: "flex items-baseline gap-2", children: [
-        /* @__PURE__ */ jsx26("span", { className: "text-base font-bold text-primary-500", children: note.version }),
+        /* @__PURE__ */ jsx27("span", { className: "text-base font-bold text-primary-500", children: note.version }),
         date && /* @__PURE__ */ jsxs14("span", { className: "text-sm text-[var(--color-text-muted)]", children: [
           "\u2014 ",
           date
         ] })
       ] }),
-      /* @__PURE__ */ jsx26(
+      /* @__PURE__ */ jsx27(
         "svg",
         {
           className: "w-4 h-4 shrink-0 text-[var(--color-text-muted)] transition-transform group-open:rotate-180",
           fill: "none",
           stroke: "currentColor",
           viewBox: "0 0 24 24",
-          children: /* @__PURE__ */ jsx26(
+          children: /* @__PURE__ */ jsx27(
             "path",
             {
               strokeLinecap: "round",
@@ -1709,7 +1752,7 @@ function VersionCard({ note, defaultOpen }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx26("div", { className: "px-4 pb-4 pt-1 border-t border-[var(--color-border-default)]", children: /* @__PURE__ */ jsx26(MarkdownBody, { children: note.markdown }) })
+    /* @__PURE__ */ jsx27("div", { className: "px-4 pb-4 pt-1 border-t border-[var(--color-border-default)]", children: /* @__PURE__ */ jsx27(MarkdownBody, { children: note.markdown }) })
   ] }) });
 }
 function ReleaseNotes({
@@ -1726,27 +1769,27 @@ function ReleaseNotes({
     /* @__PURE__ */ jsxs14("div", { className: width === "full" ? "p-6" : "p-6 max-w-3xl", children: [
       /* @__PURE__ */ jsxs14("div", { className: "mb-5", children: [
         /* @__PURE__ */ jsxs14("h1", { className: "flex items-center gap-2 text-lg font-semibold text-[var(--color-text-primary)]", children: [
-          /* @__PURE__ */ jsx26("span", { "aria-hidden": "true", className: "text-primary-500 leading-none", children: "\u2728" }),
+          /* @__PURE__ */ jsx27("span", { "aria-hidden": "true", className: "text-primary-500 leading-none", children: "\u2728" }),
           t("updates.title")
         ] }),
-        /* @__PURE__ */ jsx26("p", { className: "mt-1 text-sm text-[var(--color-text-secondary)]", children: appName ? t("updates.subtitleFor", { app: appName }) : t("updates.subtitle") })
+        /* @__PURE__ */ jsx27("p", { className: "mt-1 text-sm text-[var(--color-text-secondary)]", children: appName ? t("updates.subtitleFor", { app: appName }) : t("updates.subtitle") })
       ] }),
       error && /* @__PURE__ */ jsxs14("div", { className: "mb-4 px-3 py-2 rounded-lg bg-[var(--color-state-error-bg)] text-[var(--color-state-error-fg)] text-sm flex items-center justify-between", children: [
-        /* @__PURE__ */ jsx26("span", { className: "truncate", children: error }),
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx27("span", { className: "truncate", children: error }),
+        /* @__PURE__ */ jsx27(
           "button",
           {
             onClick: onDismissError,
             className: "ml-2 hover:opacity-80",
             "aria-label": t("common.close"),
-            children: /* @__PURE__ */ jsx26(
+            children: /* @__PURE__ */ jsx27(
               "svg",
               {
                 className: "w-3.5 h-3.5",
                 fill: "none",
                 stroke: "currentColor",
                 viewBox: "0 0 24 24",
-                children: /* @__PURE__ */ jsx26(
+                children: /* @__PURE__ */ jsx27(
                   "path",
                   {
                     strokeLinecap: "round",
@@ -1761,14 +1804,14 @@ function ReleaseNotes({
         )
       ] }),
       loading ? /* @__PURE__ */ jsxs14("div", { className: "flex items-center gap-2 py-10 justify-center text-[var(--color-text-secondary)] text-sm", children: [
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx27(
           "svg",
           {
             className: "w-4 h-4 animate-spin",
             fill: "none",
             stroke: "currentColor",
             viewBox: "0 0 24 24",
-            children: /* @__PURE__ */ jsx26(
+            children: /* @__PURE__ */ jsx27(
               "path",
               {
                 strokeLinecap: "round",
@@ -1781,7 +1824,7 @@ function ReleaseNotes({
         ),
         " ",
         t("common.loading")
-      ] }) : notes.length === 0 ? /* @__PURE__ */ jsx26("div", { className: "rounded-xl border border-dashed border-[var(--color-border-default)] p-10 text-center text-sm text-[var(--color-text-muted)]", children: t("updates.none") }) : /* @__PURE__ */ jsx26("div", { className: "flex flex-col gap-3", children: notes.map((note, i) => /* @__PURE__ */ jsx26(VersionCard, { note, defaultOpen: i === 0 }, note.version)) })
+      ] }) : notes.length === 0 ? /* @__PURE__ */ jsx27("div", { className: "rounded-xl border border-dashed border-[var(--color-border-default)] p-10 text-center text-sm text-[var(--color-text-muted)]", children: t("updates.none") }) : /* @__PURE__ */ jsx27("div", { className: "flex flex-col gap-3", children: notes.map((note, i) => /* @__PURE__ */ jsx27(VersionCard, { note, defaultOpen: i === 0 }, note.version)) })
     ] })
   );
 }
@@ -2087,7 +2130,7 @@ function createAuthStore(config) {
 
 // src/ProtectedRoute.tsx
 import { useEffect as useEffect5, useState as useState8 } from "react";
-import { Fragment as Fragment9, jsx as jsx27 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx28 } from "react/jsx-runtime";
 function ProtectedRoute({ authed, validate, isAuthed, redirect, children }) {
   const [ready, setReady] = useState8(false);
   useEffect5(() => {
@@ -2099,12 +2142,12 @@ function ProtectedRoute({ authed, validate, isAuthed, redirect, children }) {
   }, [authed]);
   if (!ready) return null;
   const ok = isAuthed ? isAuthed() : authed;
-  return ok ? /* @__PURE__ */ jsx27(Fragment9, { children }) : /* @__PURE__ */ jsx27(Fragment9, { children: redirect });
+  return ok ? /* @__PURE__ */ jsx28(Fragment9, { children }) : /* @__PURE__ */ jsx28(Fragment9, { children: redirect });
 }
 
 // src/LoginForm.tsx
 import { useState as useState9 } from "react";
-import { Fragment as Fragment10, jsx as jsx28, jsxs as jsxs15 } from "react/jsx-runtime";
+import { Fragment as Fragment10, jsx as jsx29, jsxs as jsxs15 } from "react/jsx-runtime";
 var LABEL_CLS = "block text-sm font-medium text-[var(--color-text-secondary)] mb-1";
 function LoginForm({
   fieldLabel = "username",
@@ -2139,8 +2182,8 @@ function LoginForm({
   };
   return /* @__PURE__ */ jsxs15("form", { onSubmit: handleSubmit, noValidate: true, className: "space-y-4", children: [
     /* @__PURE__ */ jsxs15("div", { children: [
-      /* @__PURE__ */ jsx28("label", { htmlFor: "login-username", className: LABEL_CLS, children: idLabel }),
-      /* @__PURE__ */ jsx28(
+      /* @__PURE__ */ jsx29("label", { htmlFor: "login-username", className: LABEL_CLS, children: idLabel }),
+      /* @__PURE__ */ jsx29(
         Input,
         {
           id: "login-username",
@@ -2155,9 +2198,9 @@ function LoginForm({
       )
     ] }),
     /* @__PURE__ */ jsxs15("div", { children: [
-      /* @__PURE__ */ jsx28("label", { htmlFor: "login-password", className: LABEL_CLS, children: passwordLabel ?? t("login.password") }),
+      /* @__PURE__ */ jsx29("label", { htmlFor: "login-password", className: LABEL_CLS, children: passwordLabel ?? t("login.password") }),
       /* @__PURE__ */ jsxs15("div", { className: "relative", children: [
-        /* @__PURE__ */ jsx28(
+        /* @__PURE__ */ jsx29(
           Input,
           {
             id: "login-password",
@@ -2170,26 +2213,26 @@ function LoginForm({
             className: showPasswordToggle ? "pr-10" : ""
           }
         ),
-        showPasswordToggle && /* @__PURE__ */ jsx28(
+        showPasswordToggle && /* @__PURE__ */ jsx29(
           "button",
           {
             type: "button",
             tabIndex: -1,
             onClick: () => setShowPwd((s) => !s),
             className: "absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-secondary)] transition-colors",
-            children: showPwd ? /* @__PURE__ */ jsx28("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx28("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" }) }) : /* @__PURE__ */ jsxs15("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: [
-              /* @__PURE__ */ jsx28("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M15 12a3 3 0 11-6 0 3 3 0 016 0z" }),
-              /* @__PURE__ */ jsx28("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" })
+            children: showPwd ? /* @__PURE__ */ jsx29("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx29("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" }) }) : /* @__PURE__ */ jsxs15("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: [
+              /* @__PURE__ */ jsx29("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M15 12a3 3 0 11-6 0 3 3 0 016 0z" }),
+              /* @__PURE__ */ jsx29("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" })
             ] })
           }
         )
       ] })
     ] }),
-    error && /* @__PURE__ */ jsx28("div", { className: "rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-400", children: error }),
-    /* @__PURE__ */ jsx28(Button, { type: "submit", variant: "primary", disabled, className: "w-full mt-2 gap-2", children: loading ? /* @__PURE__ */ jsxs15(Fragment10, { children: [
+    error && /* @__PURE__ */ jsx29("div", { className: "rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-400", children: error }),
+    /* @__PURE__ */ jsx29(Button, { type: "submit", variant: "primary", disabled, className: "w-full mt-2 gap-2", children: loading ? /* @__PURE__ */ jsxs15(Fragment10, { children: [
       /* @__PURE__ */ jsxs15("svg", { className: "w-4 h-4 animate-spin", fill: "none", viewBox: "0 0 24 24", children: [
-        /* @__PURE__ */ jsx28("circle", { className: "opacity-25", cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "4" }),
-        /* @__PURE__ */ jsx28("path", { className: "opacity-75", fill: "currentColor", d: "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" })
+        /* @__PURE__ */ jsx29("circle", { className: "opacity-25", cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "4" }),
+        /* @__PURE__ */ jsx29("path", { className: "opacity-75", fill: "currentColor", d: "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" })
       ] }),
       loadingLabel ?? t("login.loading")
     ] }) : submitLabel ?? t("login.submit") })
@@ -2198,7 +2241,7 @@ function LoginForm({
 
 // src/SettingsShell.tsx
 import { useState as useState10 } from "react";
-import { jsx as jsx29, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs16 } from "react/jsx-runtime";
 var TAB_KEYS = {
   system: "settings.tab.system",
   agents: "settings.tab.agents",
@@ -2224,17 +2267,17 @@ function SettingsShell({
   const activeTab = tab && visibleTabs.includes(tab) ? tab : visibleTabs[0];
   return /* @__PURE__ */ jsxs16("div", { className: "flex flex-col h-full", children: [
     /* @__PURE__ */ jsxs16("div", { className: "flex-shrink-0 px-6 py-4 border-b border-[var(--color-border-default)] flex items-center justify-between", children: [
-      /* @__PURE__ */ jsx29("h1", { className: "text-base font-bold text-[var(--color-text-primary)]", children: title }),
+      /* @__PURE__ */ jsx30("h1", { className: "text-base font-bold text-[var(--color-text-primary)]", children: title }),
       headerRight
     ] }),
-    /* @__PURE__ */ jsx29(
+    /* @__PURE__ */ jsx30(
       "div",
       {
         role: "tablist",
         "aria-label": title,
         "data-scroll-x": true,
         className: "flex-shrink-0 flex gap-0 overflow-x-auto border-b border-[var(--color-border-default)] px-6",
-        children: visibleTabs.map((id) => /* @__PURE__ */ jsx29(
+        children: visibleTabs.map((id) => /* @__PURE__ */ jsx30(
           "button",
           {
             type: "button",
@@ -2248,13 +2291,13 @@ function SettingsShell({
         ))
       }
     ),
-    /* @__PURE__ */ jsx29("div", { className: "flex-1 overflow-y-auto", children: activeTab != null && panels[activeTab] })
+    /* @__PURE__ */ jsx30("div", { className: "flex-1 overflow-y-auto", children: activeTab != null && panels[activeTab] })
   ] });
 }
 
 // src/SystemSettingsPanel.tsx
 import { useEffect as useEffect6, useMemo as useMemo3, useState as useState11 } from "react";
-import { Fragment as Fragment11, jsx as jsx30, jsxs as jsxs17 } from "react/jsx-runtime";
+import { Fragment as Fragment11, jsx as jsx31, jsxs as jsxs17 } from "react/jsx-runtime";
 function inputTypeFor(valueType) {
   if (valueType === "int" || valueType === "float") return "number";
   if (valueType === "bool") return "checkbox";
@@ -2323,22 +2366,22 @@ function SystemSettingsPanel({
     }
   }
   return /* @__PURE__ */ jsxs17("div", { className: "p-6 max-w-3xl", children: [
-    /* @__PURE__ */ jsx30("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("system.title") }),
+    /* @__PURE__ */ jsx31("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("system.title") }),
     /* @__PURE__ */ jsxs17("p", { className: "text-xs text-[var(--color-text-muted)] mb-4", children: [
       t("system.description"),
       " ",
       canEdit ? t("system.appliesSoon") : t("system.readOnlyHint")
     ] }),
-    loadError && /* @__PURE__ */ jsx30("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
-    loading && !loadError && /* @__PURE__ */ jsx30("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
+    loadError && /* @__PURE__ */ jsx31("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
+    loading && !loadError && /* @__PURE__ */ jsx31("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
     !loading && !loadError && /* @__PURE__ */ jsxs17("div", { className: "space-y-6", children: [
       [...categories, OTHER_CATEGORY].map((cat) => {
         const rows = groupedSettings[cat.id] ?? [];
         if (rows.length === 0) return null;
         return /* @__PURE__ */ jsxs17("section", { children: [
-          /* @__PURE__ */ jsx30("h3", { className: "text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-widest mb-1", children: cat.id === OTHER_CATEGORY.id ? t("system.otherCategory") : cat.label }),
-          cat.description && /* @__PURE__ */ jsx30("p", { className: "text-[11px] text-[var(--color-text-muted)] mb-2", children: cat.description }),
-          /* @__PURE__ */ jsx30("div", { className: "rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]", children: rows.map((s) => {
+          /* @__PURE__ */ jsx31("h3", { className: "text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-widest mb-1", children: cat.id === OTHER_CATEGORY.id ? t("system.otherCategory") : cat.label }),
+          cat.description && /* @__PURE__ */ jsx31("p", { className: "text-[11px] text-[var(--color-text-muted)] mb-2", children: cat.description }),
+          /* @__PURE__ */ jsx31("div", { className: "rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]", children: rows.map((s) => {
             const draft = drafts[s.key] ?? s.value;
             const dirty = draft !== (savedNow[s.key] ?? s.value);
             const inputType = inputTypeFor(s.value_type);
@@ -2347,12 +2390,12 @@ function SystemSettingsPanel({
             return /* @__PURE__ */ jsxs17("div", { className: "p-4", children: [
               /* @__PURE__ */ jsxs17("div", { className: "flex items-start justify-between gap-4 mb-1", children: [
                 /* @__PURE__ */ jsxs17("div", { className: "min-w-0", children: [
-                  /* @__PURE__ */ jsx30("div", { className: s.label ? "text-sm font-medium text-[var(--color-text-primary)]" : "text-sm font-medium text-[var(--color-text-primary)] font-mono", children: s.label || s.key }),
-                  s.label && /* @__PURE__ */ jsx30("div", { className: "text-[10px] text-[var(--color-text-muted)] font-mono mt-0.5", children: s.key }),
-                  /* @__PURE__ */ jsx30("div", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest mt-0.5", children: s.value_type })
+                  /* @__PURE__ */ jsx31("div", { className: s.label ? "text-sm font-medium text-[var(--color-text-primary)]" : "text-sm font-medium text-[var(--color-text-primary)] font-mono", children: s.label || s.key }),
+                  s.label && /* @__PURE__ */ jsx31("div", { className: "text-[10px] text-[var(--color-text-muted)] font-mono mt-0.5", children: s.key }),
+                  /* @__PURE__ */ jsx31("div", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest mt-0.5", children: s.value_type })
                 ] }),
                 canEdit && /* @__PURE__ */ jsxs17("div", { className: "flex shrink-0 items-center gap-2", children: [
-                  /* @__PURE__ */ jsx30(
+                  /* @__PURE__ */ jsx31(
                     "button",
                     {
                       type: "button",
@@ -2362,7 +2405,7 @@ function SystemSettingsPanel({
                       children: t("common.cancel")
                     }
                   ),
-                  /* @__PURE__ */ jsx30(
+                  /* @__PURE__ */ jsx31(
                     "button",
                     {
                       type: "button",
@@ -2374,8 +2417,8 @@ function SystemSettingsPanel({
                   )
                 ] })
               ] }),
-              s.description && /* @__PURE__ */ jsx30("p", { className: "text-xs text-[var(--color-text-muted)] mb-2 leading-relaxed", children: s.description }),
-              s.choices && s.choices.length === 0 && /* @__PURE__ */ jsx30("p", { className: "text-xs text-[var(--color-status-warning)] mb-2", children: t("system.choicesUnavailable") }),
+              s.description && /* @__PURE__ */ jsx31("p", { className: "text-xs text-[var(--color-text-muted)] mb-2 leading-relaxed", children: s.description }),
+              s.choices && s.choices.length === 0 && /* @__PURE__ */ jsx31("p", { className: "text-xs text-[var(--color-status-warning)] mb-2", children: t("system.choicesUnavailable") }),
               s.choices ? (
                 // DEV-257: a value chosen from the app's own offer. A stored value the offer no longer
                 // holds is still shown — as itself, never silently swapped for the first choice.
@@ -2388,15 +2431,15 @@ function SystemSettingsPanel({
                       disabled: !canEdit || s.choices.length === 0,
                       className: "w-full bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:border-primary-500 disabled:opacity-50",
                       children: [
-                        !s.choices.some((c) => c.value === draft) && /* @__PURE__ */ jsx30("option", { value: draft, children: draft ? t("system.notOffered", { value: draft }) : t("system.notChosen") }),
-                        s.choices.map((c) => /* @__PURE__ */ jsx30("option", { value: c.value, children: c.label }, c.value))
+                        !s.choices.some((c) => c.value === draft) && /* @__PURE__ */ jsx31("option", { value: draft, children: draft ? t("system.notOffered", { value: draft }) : t("system.notChosen") }),
+                        s.choices.map((c) => /* @__PURE__ */ jsx31("option", { value: c.value, children: c.label }, c.value))
                       ]
                     }
                   ),
-                  s.unit && /* @__PURE__ */ jsx30("span", { className: "shrink-0 text-xs text-[var(--color-text-muted)]", children: s.unit })
+                  s.unit && /* @__PURE__ */ jsx31("span", { className: "shrink-0 text-xs text-[var(--color-text-muted)]", children: s.unit })
                 ] })
               ) : inputType === "checkbox" ? /* @__PURE__ */ jsxs17("label", { className: "flex items-center gap-2 text-xs text-[var(--color-text-secondary)]", children: [
-                /* @__PURE__ */ jsx30(
+                /* @__PURE__ */ jsx31(
                   "input",
                   {
                     type: "checkbox",
@@ -2406,9 +2449,9 @@ function SystemSettingsPanel({
                     className: "rounded border-[var(--color-border-default)] bg-[var(--color-surface)] text-primary-500 focus:ring-primary-500 disabled:opacity-50"
                   }
                 ),
-                /* @__PURE__ */ jsx30("span", { className: "font-mono", children: draft })
+                /* @__PURE__ */ jsx31("span", { className: "font-mono", children: draft })
               ] }) : /* @__PURE__ */ jsxs17("div", { className: "flex items-center gap-2", children: [
-                /* @__PURE__ */ jsx30(
+                /* @__PURE__ */ jsx31(
                   "input",
                   {
                     type: inputType,
@@ -2419,27 +2462,27 @@ function SystemSettingsPanel({
                     className: "w-full bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded px-3 py-1.5 text-xs text-[var(--color-text-primary)] font-mono focus:outline-none focus:border-primary-500 disabled:opacity-50"
                   }
                 ),
-                s.unit && /* @__PURE__ */ jsx30("span", { className: "shrink-0 text-xs text-[var(--color-text-muted)]", children: s.unit })
+                s.unit && /* @__PURE__ */ jsx31("span", { className: "shrink-0 text-xs text-[var(--color-text-muted)]", children: s.unit })
               ] }),
               /* @__PURE__ */ jsxs17("div", { className: "mt-2 text-[11px] flex items-center gap-2 flex-wrap", children: [
-                s.is_default ? /* @__PURE__ */ jsx30("span", { className: "text-[var(--color-text-muted)]", children: t("system.defaultValue") }) : /* @__PURE__ */ jsxs17("span", { className: "text-[var(--color-text-muted)]", children: [
+                s.is_default ? /* @__PURE__ */ jsx31("span", { className: "text-[var(--color-text-muted)]", children: t("system.defaultValue") }) : /* @__PURE__ */ jsxs17("span", { className: "text-[var(--color-text-muted)]", children: [
                   t("system.changed"),
                   s.updated_by_username && /* @__PURE__ */ jsxs17(Fragment11, { children: [
                     " \u2014 ",
-                    /* @__PURE__ */ jsx30("span", { className: "text-[var(--color-text-secondary)] font-medium", children: s.updated_by_username })
+                    /* @__PURE__ */ jsx31("span", { className: "text-[var(--color-text-secondary)] font-medium", children: s.updated_by_username })
                   ] }),
                   s.updated_at && /* @__PURE__ */ jsxs17(Fragment11, { children: [
                     " \xB7 ",
                     formatDateTime(s.updated_at, locale)
                   ] })
                 ] }),
-                err && /* @__PURE__ */ jsx30("span", { className: "text-[var(--color-status-error)]", children: err })
+                err && /* @__PURE__ */ jsx31("span", { className: "text-[var(--color-status-error)]", children: err })
               ] })
             ] }, s.key);
           }) })
         ] }, cat.id);
       }),
-      !canEdit && /* @__PURE__ */ jsx30("p", { className: "text-[11px] text-[var(--color-text-muted)] italic", children: t("system.noPermission") })
+      !canEdit && /* @__PURE__ */ jsx31("p", { className: "text-[11px] text-[var(--color-text-muted)] italic", children: t("system.noPermission") })
     ] })
   ] });
 }
@@ -2459,7 +2502,7 @@ function stable(value) {
 }
 
 // src/AgentsPanel.tsx
-import { jsx as jsx31, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs18 } from "react/jsx-runtime";
 var EFFORT_KEYS = {
   low: "agents.effort.low",
   medium: "agents.effort.medium",
@@ -2509,20 +2552,20 @@ function AgentsPanel({
     }
   }
   return /* @__PURE__ */ jsxs18("div", { className: "p-6 max-w-3xl", children: [
-    /* @__PURE__ */ jsx31("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("agents.title") }),
-    /* @__PURE__ */ jsx31("p", { className: "text-xs text-[var(--color-text-muted)] mb-4", children: t("agents.description") }),
-    loadError && /* @__PURE__ */ jsx31("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
-    loading && !loadError && /* @__PURE__ */ jsx31("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
-    !loading && !loadError && /* @__PURE__ */ jsx31("div", { className: "rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]", children: roles.map((r) => {
+    /* @__PURE__ */ jsx32("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("agents.title") }),
+    /* @__PURE__ */ jsx32("p", { className: "text-xs text-[var(--color-text-muted)] mb-4", children: t("agents.description") }),
+    loadError && /* @__PURE__ */ jsx32("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
+    loading && !loadError && /* @__PURE__ */ jsx32("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
+    !loading && !loadError && /* @__PURE__ */ jsx32("div", { className: "rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]", children: roles.map((r) => {
       const draft = edit[r.id] ?? { model: "", effort: "", helperModel: "" };
       const saving = savingRole === r.id;
       const dirty = hasChanges(saved[r.id], draft);
       const err = saveErrors[r.id];
       return /* @__PURE__ */ jsxs18("div", { className: "p-4", children: [
         /* @__PURE__ */ jsxs18("div", { className: "flex items-start justify-between gap-4 mb-2", children: [
-          /* @__PURE__ */ jsx31("div", { className: "text-sm font-medium text-[var(--color-text-primary)]", children: r.label }),
+          /* @__PURE__ */ jsx32("div", { className: "text-sm font-medium text-[var(--color-text-primary)]", children: r.label }),
           /* @__PURE__ */ jsxs18("div", { className: "flex shrink-0 items-center gap-2", children: [
-            /* @__PURE__ */ jsx31(
+            /* @__PURE__ */ jsx32(
               "button",
               {
                 type: "button",
@@ -2532,7 +2575,7 @@ function AgentsPanel({
                 children: t("common.cancel")
               }
             ),
-            /* @__PURE__ */ jsx31(
+            /* @__PURE__ */ jsx32(
               "button",
               {
                 type: "button",
@@ -2546,7 +2589,7 @@ function AgentsPanel({
         ] }),
         /* @__PURE__ */ jsxs18("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3", children: [
           /* @__PURE__ */ jsxs18("label", { className: "block", children: [
-            /* @__PURE__ */ jsx31("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.model") }),
+            /* @__PURE__ */ jsx32("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.model") }),
             /* @__PURE__ */ jsxs18(
               "select",
               {
@@ -2554,14 +2597,14 @@ function AgentsPanel({
                 onChange: (e) => setEdit((prev) => ({ ...prev, [r.id]: { ...draft, model: e.target.value } })),
                 className: "mt-1 w-full bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:border-primary-500",
                 children: [
-                  /* @__PURE__ */ jsx31("option", { value: "", children: t("agents.default") }),
-                  models.map((m) => /* @__PURE__ */ jsx31("option", { value: m.id, children: m.label }, m.id))
+                  /* @__PURE__ */ jsx32("option", { value: "", children: t("agents.default") }),
+                  models.map((m) => /* @__PURE__ */ jsx32("option", { value: m.id, children: m.label }, m.id))
                 ]
               }
             )
           ] }),
           /* @__PURE__ */ jsxs18("label", { className: "block", children: [
-            /* @__PURE__ */ jsx31("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.effort") }),
+            /* @__PURE__ */ jsx32("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.effort") }),
             /* @__PURE__ */ jsxs18(
               "select",
               {
@@ -2569,15 +2612,15 @@ function AgentsPanel({
                 onChange: (e) => setEdit((prev) => ({ ...prev, [r.id]: { ...draft, effort: e.target.value } })),
                 className: "mt-1 w-full bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:border-primary-500",
                 children: [
-                  /* @__PURE__ */ jsx31("option", { value: "", children: t("agents.default") }),
-                  efforts.map((ef) => /* @__PURE__ */ jsx31("option", { value: ef, children: EFFORT_KEYS[ef] ? t(EFFORT_KEYS[ef]) : ef }, ef))
+                  /* @__PURE__ */ jsx32("option", { value: "", children: t("agents.default") }),
+                  efforts.map((ef) => /* @__PURE__ */ jsx32("option", { value: ef, children: EFFORT_KEYS[ef] ? t(EFFORT_KEYS[ef]) : ef }, ef))
                 ]
               }
             )
           ] })
         ] }),
         showHelperModel(r.id) && /* @__PURE__ */ jsxs18("label", { className: "block mt-3", children: [
-          /* @__PURE__ */ jsx31("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.helperModel") }),
+          /* @__PURE__ */ jsx32("span", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest", children: t("agents.helperModel") }),
           /* @__PURE__ */ jsxs18(
             "select",
             {
@@ -2585,14 +2628,14 @@ function AgentsPanel({
               onChange: (e) => setEdit((prev) => ({ ...prev, [r.id]: { ...draft, helperModel: e.target.value } })),
               className: "mt-1 w-full bg-[var(--color-surface)] border border-[var(--color-border-default)] rounded px-3 py-1.5 text-xs text-[var(--color-text-primary)] focus:outline-none focus:border-primary-500",
               children: [
-                /* @__PURE__ */ jsx31("option", { value: "", children: t("agents.helperDefault") }),
-                (helperModels ?? []).map((m) => /* @__PURE__ */ jsx31("option", { value: m.id, children: m.label }, m.id))
+                /* @__PURE__ */ jsx32("option", { value: "", children: t("agents.helperDefault") }),
+                (helperModels ?? []).map((m) => /* @__PURE__ */ jsx32("option", { value: m.id, children: m.label }, m.id))
               ]
             }
           ),
-          /* @__PURE__ */ jsx31("span", { className: "mt-1 block text-[10px] text-[var(--color-text-muted)]", children: t("agents.helperHint") })
+          /* @__PURE__ */ jsx32("span", { className: "mt-1 block text-[10px] text-[var(--color-text-muted)]", children: t("agents.helperHint") })
         ] }),
-        /* @__PURE__ */ jsx31("div", { className: "mt-2 text-[11px] flex items-center gap-2", children: err && /* @__PURE__ */ jsx31("span", { className: "text-[var(--color-status-error)]", children: err }) })
+        /* @__PURE__ */ jsx32("div", { className: "mt-2 text-[11px] flex items-center gap-2", children: err && /* @__PURE__ */ jsx32("span", { className: "text-[var(--color-status-error)]", children: err }) })
       ] }, r.id);
     }) })
   ] });
@@ -2603,7 +2646,7 @@ import { useMemo as useMemo4, useState as useState14 } from "react";
 
 // src/UserForm.tsx
 import { useState as useState13 } from "react";
-import { Fragment as Fragment12, jsx as jsx32, jsxs as jsxs19 } from "react/jsx-runtime";
+import { Fragment as Fragment12, jsx as jsx33, jsxs as jsxs19 } from "react/jsx-runtime";
 function personLanguage(user, languages, defaultLanguage) {
   const own = user?.language;
   if (own && languages.includes(own)) return own;
@@ -2663,18 +2706,18 @@ function UserForm({
     void onSubmit(chosen ? { ...data, language: chosen } : data);
   }
   return /* @__PURE__ */ jsxs19(Card, { className: "mt-4 p-4", children: [
-    /* @__PURE__ */ jsx32("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: isEdit ? /* @__PURE__ */ jsxs19(Fragment12, { children: [
+    /* @__PURE__ */ jsx33("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: isEdit ? /* @__PURE__ */ jsxs19(Fragment12, { children: [
       t("userForm.editTitle"),
       " \xB7",
       " ",
-      /* @__PURE__ */ jsx32("span", { className: "font-mono text-[var(--color-text-secondary)]", children: initial?.username })
+      /* @__PURE__ */ jsx33("span", { className: "font-mono text-[var(--color-text-secondary)]", children: initial?.username })
     ] }) : t("userForm.createTitle") }),
-    error && /* @__PURE__ */ jsx32("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-bg)] px-3 py-2", children: error }),
+    error && /* @__PURE__ */ jsx33("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-bg)] px-3 py-2", children: error }),
     /* @__PURE__ */ jsxs19("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3", children: [
       fieldSchema.names && /* @__PURE__ */ jsxs19(Fragment12, { children: [
         /* @__PURE__ */ jsxs19("div", { children: [
-          /* @__PURE__ */ jsx32("label", { htmlFor: "uf-first-name", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.firstName") }),
-          /* @__PURE__ */ jsx32(
+          /* @__PURE__ */ jsx33("label", { htmlFor: "uf-first-name", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.firstName") }),
+          /* @__PURE__ */ jsx33(
             Input,
             {
               id: "uf-first-name",
@@ -2686,8 +2729,8 @@ function UserForm({
           )
         ] }),
         /* @__PURE__ */ jsxs19("div", { children: [
-          /* @__PURE__ */ jsx32("label", { htmlFor: "uf-last-name", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.lastName") }),
-          /* @__PURE__ */ jsx32(
+          /* @__PURE__ */ jsx33("label", { htmlFor: "uf-last-name", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.lastName") }),
+          /* @__PURE__ */ jsx33(
             Input,
             {
               id: "uf-last-name",
@@ -2705,7 +2748,7 @@ function UserForm({
           " ",
           isEdit ? "" : "*"
         ] }),
-        /* @__PURE__ */ jsx32(
+        /* @__PURE__ */ jsx33(
           "input",
           {
             id: "uf-username",
@@ -2720,8 +2763,8 @@ function UserForm({
         )
       ] }),
       emailShown && /* @__PURE__ */ jsxs19("div", { children: [
-        /* @__PURE__ */ jsx32("label", { htmlFor: "uf-email", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t(emailRequired ? "user.emailRequired" : "user.email") }),
-        /* @__PURE__ */ jsx32(
+        /* @__PURE__ */ jsx33("label", { htmlFor: "uf-email", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t(emailRequired ? "user.emailRequired" : "user.email") }),
+        /* @__PURE__ */ jsx33(
           Input,
           {
             id: "uf-email",
@@ -2733,12 +2776,12 @@ function UserForm({
         )
       ] }),
       /* @__PURE__ */ jsxs19("div", { children: [
-        /* @__PURE__ */ jsx32("label", { htmlFor: "uf-password", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: isEdit ? /* @__PURE__ */ jsxs19(Fragment12, { children: [
+        /* @__PURE__ */ jsx33("label", { htmlFor: "uf-password", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: isEdit ? /* @__PURE__ */ jsxs19(Fragment12, { children: [
           t("password.new"),
           " ",
-          /* @__PURE__ */ jsx32("span", { className: "text-[var(--color-text-muted)]", children: t("userForm.passwordKeep") })
+          /* @__PURE__ */ jsx33("span", { className: "text-[var(--color-text-muted)]", children: t("userForm.passwordKeep") })
         ] }) : t("userForm.passwordRequired") }),
-        /* @__PURE__ */ jsx32(
+        /* @__PURE__ */ jsx33(
           PasswordInput,
           {
             id: "uf-password",
@@ -2750,27 +2793,27 @@ function UserForm({
             invalid: passwordTooShort
           }
         ),
-        passwordTooShort && /* @__PURE__ */ jsx32("div", { className: "mt-1 text-[10px] text-[var(--color-status-error)]", children: t("password.tooShortCount", { count: minLen, length: data.password.length }) })
+        passwordTooShort && /* @__PURE__ */ jsx33("div", { className: "mt-1 text-[10px] text-[var(--color-status-error)]", children: t("password.tooShortCount", { count: minLen, length: data.password.length }) })
       ] }),
       /* @__PURE__ */ jsxs19("div", { children: [
-        /* @__PURE__ */ jsx32("label", { htmlFor: "uf-role", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.role") }),
-        /* @__PURE__ */ jsx32(
+        /* @__PURE__ */ jsx33("label", { htmlFor: "uf-role", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.role") }),
+        /* @__PURE__ */ jsx33(
           Select,
           {
             id: "uf-role",
             value: data.role,
             onChange: (e) => update("role", e.target.value),
-            children: roleOptions.map((o) => /* @__PURE__ */ jsx32("option", { value: o.value, children: o.label }, o.value))
+            children: roleOptions.map((o) => /* @__PURE__ */ jsx33("option", { value: o.value, children: o.label }, o.value))
           }
         )
       ] }),
       offeredLanguages.length > 1 && /* @__PURE__ */ jsxs19("div", { children: [
-        /* @__PURE__ */ jsx32("label", { htmlFor: "uf-language", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("account.language") }),
-        /* @__PURE__ */ jsx32(Select, { id: "uf-language", value: language, onChange: (e) => setLanguage(e.target.value), children: offeredLanguages.map((l) => /* @__PURE__ */ jsx32("option", { value: l.code, lang: l.code, children: l.name }, l.code)) })
+        /* @__PURE__ */ jsx33("label", { htmlFor: "uf-language", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("account.language") }),
+        /* @__PURE__ */ jsx33(Select, { id: "uf-language", value: language, onChange: (e) => setLanguage(e.target.value), children: offeredLanguages.map((l) => /* @__PURE__ */ jsx33("option", { value: l.code, lang: l.code, children: l.name }, l.code)) })
       ] }),
       fieldSchema.telegram && /* @__PURE__ */ jsxs19("div", { children: [
-        /* @__PURE__ */ jsx32("label", { htmlFor: "uf-telegram", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.telegram") }),
-        /* @__PURE__ */ jsx32(
+        /* @__PURE__ */ jsx33("label", { htmlFor: "uf-telegram", className: "block text-xs text-[var(--color-text-muted)] mb-1", children: t("user.telegram") }),
+        /* @__PURE__ */ jsx33(
           Input,
           {
             id: "uf-telegram",
@@ -2781,8 +2824,8 @@ function UserForm({
           }
         )
       ] }),
-      isEdit && /* @__PURE__ */ jsx32("div", { className: "flex items-end", children: /* @__PURE__ */ jsxs19("label", { htmlFor: "uf-active", className: "flex items-center gap-2 text-xs text-[var(--color-text-secondary)] cursor-pointer", children: [
-        /* @__PURE__ */ jsx32(
+      isEdit && /* @__PURE__ */ jsx33("div", { className: "flex items-end", children: /* @__PURE__ */ jsxs19("label", { htmlFor: "uf-active", className: "flex items-center gap-2 text-xs text-[var(--color-text-secondary)] cursor-pointer", children: [
+        /* @__PURE__ */ jsx33(
           "input",
           {
             id: "uf-active",
@@ -2796,7 +2839,7 @@ function UserForm({
       ] }) })
     ] }),
     /* @__PURE__ */ jsxs19("div", { className: "flex gap-2 justify-end", children: [
-      onCancel && /* @__PURE__ */ jsx32(
+      onCancel && /* @__PURE__ */ jsx33(
         "button",
         {
           type: "button",
@@ -2805,7 +2848,7 @@ function UserForm({
           children: t("common.cancel")
         }
       ),
-      /* @__PURE__ */ jsx32(
+      /* @__PURE__ */ jsx33(
         "button",
         {
           type: "button",
@@ -2820,7 +2863,7 @@ function UserForm({
 }
 
 // src/UsersPanel.tsx
-import { jsx as jsx33, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs20 } from "react/jsx-runtime";
 function UsersPanel({
   users,
   roleOptions,
@@ -2922,7 +2965,7 @@ function UsersPanel({
   }
   return /* @__PURE__ */ jsxs20("div", { className: "p-6", children: [
     /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-between mb-4", children: [
-      /* @__PURE__ */ jsx33("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)]", children: t("users.title") }),
+      /* @__PURE__ */ jsx34("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)]", children: t("users.title") }),
       canManage && /* @__PURE__ */ jsxs20(
         "button",
         {
@@ -2935,7 +2978,7 @@ function UsersPanel({
           },
           className: "flex items-center gap-1.5 bg-primary-600 hover:bg-primary-500 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition-colors",
           children: [
-            /* @__PURE__ */ jsx33("svg", { className: "w-3.5 h-3.5", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx33("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M12 4v16m8-8H4" }) }),
+            /* @__PURE__ */ jsx34("svg", { className: "w-3.5 h-3.5", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx34("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M12 4v16m8-8H4" }) }),
             t("users.new")
           ]
         }
@@ -2949,8 +2992,8 @@ function UsersPanel({
           onChange: (e) => setRoleFilter(e.target.value),
           className: "bg-[var(--color-surface)] border border-[var(--color-border-default)] text-xs text-[var(--color-text-secondary)] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-primary-500",
           children: [
-            /* @__PURE__ */ jsx33("option", { value: "", children: t("users.allRoles") }),
-            roleOptions.map((o) => /* @__PURE__ */ jsx33("option", { value: o.value, children: o.label }, o.value))
+            /* @__PURE__ */ jsx34("option", { value: "", children: t("users.allRoles") }),
+            roleOptions.map((o) => /* @__PURE__ */ jsx34("option", { value: o.value, children: o.label }, o.value))
           ]
         }
       ),
@@ -2961,38 +3004,38 @@ function UsersPanel({
           onChange: (e) => setActiveFilter(e.target.value),
           className: "bg-[var(--color-surface)] border border-[var(--color-border-default)] text-xs text-[var(--color-text-secondary)] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-primary-500",
           children: [
-            /* @__PURE__ */ jsx33("option", { value: "", children: t("users.anyState") }),
-            /* @__PURE__ */ jsx33("option", { value: "active", children: t("users.onlyActive") }),
-            /* @__PURE__ */ jsx33("option", { value: "inactive", children: t("users.onlyInactive") })
+            /* @__PURE__ */ jsx34("option", { value: "", children: t("users.anyState") }),
+            /* @__PURE__ */ jsx34("option", { value: "active", children: t("users.onlyActive") }),
+            /* @__PURE__ */ jsx34("option", { value: "inactive", children: t("users.onlyInactive") })
           ]
         }
       ),
-      /* @__PURE__ */ jsx33("span", { className: "ml-auto text-xs text-[var(--color-text-muted)]", children: t("users.count", { count: filteredUsers.length }) })
+      /* @__PURE__ */ jsx34("span", { className: "ml-auto text-xs text-[var(--color-text-muted)]", children: t("users.count", { count: filteredUsers.length }) })
     ] }),
-    /* @__PURE__ */ jsx33("div", { className: "rounded-xl border border-[var(--color-border-default)] overflow-x-auto", "data-scroll-x": true, children: /* @__PURE__ */ jsxs20("table", { className: "w-full text-sm", children: [
-      /* @__PURE__ */ jsx33("thead", { className: "bg-[var(--color-surface-hover)]", children: /* @__PURE__ */ jsxs20("tr", { className: "text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]", children: [
-        showNames && /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("users.col.name") }),
-        showUsername && /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("user.username") }),
-        /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("user.email") }),
-        /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("user.role") }),
-        showLanguage && /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("users.col.language") }),
-        /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("users.col.state") }),
-        /* @__PURE__ */ jsx33("th", { className: "px-4 py-2.5 text-right font-semibold", children: t("common.actions") })
+    /* @__PURE__ */ jsx34("div", { className: "rounded-xl border border-[var(--color-border-default)] overflow-x-auto", "data-scroll-x": true, children: /* @__PURE__ */ jsxs20("table", { className: "w-full text-sm", children: [
+      /* @__PURE__ */ jsx34("thead", { className: "bg-[var(--color-surface-hover)]", children: /* @__PURE__ */ jsxs20("tr", { className: "text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]", children: [
+        showNames && /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("users.col.name") }),
+        showUsername && /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("user.username") }),
+        /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("user.email") }),
+        /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("user.role") }),
+        showLanguage && /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("users.col.language") }),
+        /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("users.col.state") }),
+        /* @__PURE__ */ jsx34("th", { className: "px-4 py-2.5 text-right font-semibold", children: t("common.actions") })
       ] }) }),
       /* @__PURE__ */ jsxs20("tbody", { className: "divide-y divide-[var(--color-border-default)]", children: [
         filteredUsers.map((u) => {
           const fullName = [u.first_name, u.last_name].filter(Boolean).join(" ");
           const ownActions = rowActions?.(u) ?? null;
           return /* @__PURE__ */ jsxs20("tr", { className: "hover:bg-[var(--color-surface-hover)] transition-colors", children: [
-            showNames && /* @__PURE__ */ jsx33("td", { className: "px-4 py-3 text-sm text-[var(--color-text-secondary)]", children: fullName || /* @__PURE__ */ jsx33("span", { className: "text-[var(--color-text-muted)]", children: "\u2014" }) }),
-            showUsername && /* @__PURE__ */ jsx33("td", { className: "px-4 py-3 text-sm font-medium text-[var(--color-text-primary)] font-mono", children: u.username }),
-            /* @__PURE__ */ jsx33("td", { className: "px-4 py-3 text-xs text-[var(--color-text-secondary)]", children: u.email }),
-            /* @__PURE__ */ jsx33("td", { className: "px-4 py-3", children: /* @__PURE__ */ jsx33("span", { className: `text-xs font-medium ${roleCls(u.role)}`, children: roleName(u.role) }) }),
-            showLanguage && /* @__PURE__ */ jsx33("td", { className: "px-4 py-3 text-xs text-[var(--color-text-secondary)]", lang: languageName(u).code, children: languageName(u).name }),
-            /* @__PURE__ */ jsx33("td", { className: "px-4 py-3", children: u.is_active ? /* @__PURE__ */ jsx33("span", { className: "text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-state-success-bg)] border border-[var(--color-state-success-bg)] text-[var(--color-state-success-fg)]", children: t("users.active") }) : /* @__PURE__ */ jsx33("span", { className: "text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-state-warning-bg)] border border-[var(--color-state-warning-bg)] text-[var(--color-state-warning-fg)]", children: t("users.inactive") }) }),
-            /* @__PURE__ */ jsx33("td", { className: "px-4 py-3 text-right", children: !canManage ? ownActions !== null ? /* @__PURE__ */ jsx33("div", { className: "flex items-center justify-end gap-3", children: ownActions }) : /* @__PURE__ */ jsx33("span", { className: "text-xs text-[var(--color-text-muted)]", children: "\u2014" }) : confirmingDeleteId === u.id ? /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-end gap-2 text-xs", children: [
-              /* @__PURE__ */ jsx33("span", { className: "text-[var(--color-text-secondary)]", children: t("users.confirmDelete") }),
-              /* @__PURE__ */ jsx33(
+            showNames && /* @__PURE__ */ jsx34("td", { className: "px-4 py-3 text-sm text-[var(--color-text-secondary)]", children: fullName || /* @__PURE__ */ jsx34("span", { className: "text-[var(--color-text-muted)]", children: "\u2014" }) }),
+            showUsername && /* @__PURE__ */ jsx34("td", { className: "px-4 py-3 text-sm font-medium text-[var(--color-text-primary)] font-mono", children: u.username }),
+            /* @__PURE__ */ jsx34("td", { className: "px-4 py-3 text-xs text-[var(--color-text-secondary)]", children: u.email }),
+            /* @__PURE__ */ jsx34("td", { className: "px-4 py-3", children: /* @__PURE__ */ jsx34("span", { className: `text-xs font-medium ${roleCls(u.role)}`, children: roleName(u.role) }) }),
+            showLanguage && /* @__PURE__ */ jsx34("td", { className: "px-4 py-3 text-xs text-[var(--color-text-secondary)]", lang: languageName(u).code, children: languageName(u).name }),
+            /* @__PURE__ */ jsx34("td", { className: "px-4 py-3", children: u.is_active ? /* @__PURE__ */ jsx34("span", { className: "text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-state-success-bg)] border border-[var(--color-state-success-bg)] text-[var(--color-state-success-fg)]", children: t("users.active") }) : /* @__PURE__ */ jsx34("span", { className: "text-[10px] px-2 py-0.5 rounded-full bg-[var(--color-state-warning-bg)] border border-[var(--color-state-warning-bg)] text-[var(--color-state-warning-fg)]", children: t("users.inactive") }) }),
+            /* @__PURE__ */ jsx34("td", { className: "px-4 py-3 text-right", children: !canManage ? ownActions !== null ? /* @__PURE__ */ jsx34("div", { className: "flex items-center justify-end gap-3", children: ownActions }) : /* @__PURE__ */ jsx34("span", { className: "text-xs text-[var(--color-text-muted)]", children: "\u2014" }) : confirmingDeleteId === u.id ? /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-end gap-2 text-xs", children: [
+              /* @__PURE__ */ jsx34("span", { className: "text-[var(--color-text-secondary)]", children: t("users.confirmDelete") }),
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -3002,7 +3045,7 @@ function UsersPanel({
                   children: t("common.yes")
                 }
               ),
-              /* @__PURE__ */ jsx33(
+              /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -3014,35 +3057,22 @@ function UsersPanel({
               )
             ] }) : /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-end gap-3", children: [
               ownActions,
-              /* @__PURE__ */ jsx33(
-                "button",
+              /* @__PURE__ */ jsx34(
+                RowEditButton,
                 {
-                  type: "button",
                   onClick: () => {
                     setEditingUser(u);
                     setEditError("");
                     setShowNewForm(false);
                     setConfirmingDeleteId(null);
-                  },
-                  title: t("common.edit"),
-                  className: "text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors",
-                  children: /* @__PURE__ */ jsx33("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx33("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" }) })
+                  }
                 }
               ),
-              deletable(u) && /* @__PURE__ */ jsx33(
-                "button",
-                {
-                  type: "button",
-                  onClick: () => {
-                    setConfirmingDeleteId(u.id);
-                    setDeleteError("");
-                  },
-                  title: t("common.delete"),
-                  className: "text-[var(--color-text-muted)] hover:text-[var(--color-status-error)] transition-colors",
-                  children: /* @__PURE__ */ jsx33("svg", { className: "w-4 h-4", fill: "none", stroke: "currentColor", viewBox: "0 0 24 24", children: /* @__PURE__ */ jsx33("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" }) })
-                }
-              ),
-              !isSelf(u) && /* @__PURE__ */ jsx33(
+              deletable(u) && /* @__PURE__ */ jsx34(RowDeleteButton, { onClick: () => {
+                setConfirmingDeleteId(u.id);
+                setDeleteError("");
+              } }),
+              !isSelf(u) && /* @__PURE__ */ jsx34(
                 "button",
                 {
                   type: "button",
@@ -3054,14 +3084,14 @@ function UsersPanel({
             ] }) })
           ] }, u.id);
         }),
-        filteredUsers.length === 0 && /* @__PURE__ */ jsx33("tr", { children: /* @__PURE__ */ jsx33("td", { colSpan: colCount, className: "px-4 py-6 text-center text-xs text-[var(--color-text-muted)]", children: t("users.none") }) })
+        filteredUsers.length === 0 && /* @__PURE__ */ jsx34("tr", { children: /* @__PURE__ */ jsx34("td", { colSpan: colCount, className: "px-4 py-6 text-center text-xs text-[var(--color-text-muted)]", children: t("users.none") }) })
       ] })
     ] }) }),
     deleteError && /* @__PURE__ */ jsxs20("div", { className: "mt-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-bg)] px-3 py-2 flex items-center justify-between", children: [
-      /* @__PURE__ */ jsx33("span", { children: deleteError }),
-      /* @__PURE__ */ jsx33("button", { type: "button", onClick: () => setDeleteError(""), className: "text-[var(--color-state-error-fg)] hover:opacity-80 ml-2", children: "\xD7" })
+      /* @__PURE__ */ jsx34("span", { children: deleteError }),
+      /* @__PURE__ */ jsx34("button", { type: "button", onClick: () => setDeleteError(""), className: "text-[var(--color-state-error-fg)] hover:opacity-80 ml-2", children: "\xD7" })
     ] }),
-    canManage && editingUser && /* @__PURE__ */ jsx33(
+    canManage && editingUser && /* @__PURE__ */ jsx34(
       UserForm,
       {
         mode: "edit",
@@ -3081,7 +3111,7 @@ function UsersPanel({
       },
       `edit-${editingUser.id}`
     ),
-    canManage && showNewForm && /* @__PURE__ */ jsx33(
+    canManage && showNewForm && /* @__PURE__ */ jsx34(
       UserForm,
       {
         mode: "create",
@@ -3105,18 +3135,18 @@ function UsersPanel({
 import { useEffect as useEffect8, useState as useState15 } from "react";
 
 // src/SaveBar.tsx
-import { jsx as jsx34, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx35, jsxs as jsxs21 } from "react/jsx-runtime";
 function SaveBar({ dirty, saving = false, onSave, onCancel, inDialog = false, error, saveLabel, className = "" }) {
   const t = useT();
   return /* @__PURE__ */ jsxs21("div", { className: `mt-4 flex flex-wrap items-center justify-end gap-3 ${className}`.trim(), children: [
-    error ? /* @__PURE__ */ jsx34("div", { className: "text-sm text-[var(--color-state-error-fg)]", children: error }) : null,
-    /* @__PURE__ */ jsx34(Button, { variant: "secondary", onClick: onCancel, disabled: saving || !dirty && !inDialog, children: t("common.cancel") }),
-    /* @__PURE__ */ jsx34(Button, { onClick: onSave, disabled: saving || !dirty, children: saving ? t("common.saving") : saveLabel ?? t("common.save") })
+    error ? /* @__PURE__ */ jsx35("div", { className: "text-sm text-[var(--color-state-error-fg)]", children: error }) : null,
+    /* @__PURE__ */ jsx35(Button, { variant: "secondary", onClick: onCancel, disabled: saving || !dirty && !inDialog, children: t("common.cancel") }),
+    /* @__PURE__ */ jsx35(Button, { onClick: onSave, disabled: saving || !dirty, children: saving ? t("common.saving") : saveLabel ?? t("common.save") })
   ] });
 }
 
 // src/MyAccountPanel.tsx
-import { jsx as jsx35, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx36, jsxs as jsxs22 } from "react/jsx-runtime";
 function accountRefusal(err, t = createTranslator(DEFAULT_LANGUAGE)) {
   return refusalSentence(err) || t("account.saveFailed");
 }
@@ -3127,8 +3157,8 @@ var LABEL = "block text-xs text-[var(--color-text-muted)] mb-1";
 var BTN = "px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 rounded-lg transition-colors";
 function ReadOnly({ label, value }) {
   return /* @__PURE__ */ jsxs22("div", { children: [
-    /* @__PURE__ */ jsx35("div", { className: LABEL, children: label }),
-    /* @__PURE__ */ jsx35("div", { className: "text-sm text-[var(--color-text-secondary)] font-mono", children: value || "\u2014" })
+    /* @__PURE__ */ jsx36("div", { className: LABEL, children: label }),
+    /* @__PURE__ */ jsx36("div", { className: "text-sm text-[var(--color-text-secondary)] font-mono", children: value || "\u2014" })
   ] });
 }
 function MyAccountPanel({
@@ -3249,24 +3279,24 @@ function MyAccountPanel({
   const offered = LANGUAGES.filter((l) => languages.includes(l.code));
   return /* @__PURE__ */ jsxs22("div", { className: "p-4 max-w-3xl", children: [
     /* @__PURE__ */ jsxs22(Card, { className: "p-4", children: [
-      /* @__PURE__ */ jsx35("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: t("account.details") }),
-      profileError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: profileError }),
+      /* @__PURE__ */ jsx36("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: t("account.details") }),
+      profileError && /* @__PURE__ */ jsx36("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: profileError }),
       /* @__PURE__ */ jsxs22("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3", children: [
         /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-first", className: LABEL, children: t("user.firstName") }),
-          /* @__PURE__ */ jsx35(Input, { id: "ma-first", value: firstName, onChange: (e) => setFirstName(e.target.value) })
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-first", className: LABEL, children: t("user.firstName") }),
+          /* @__PURE__ */ jsx36(Input, { id: "ma-first", value: firstName, onChange: (e) => setFirstName(e.target.value) })
         ] }),
         /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-last", className: LABEL, children: t("user.lastName") }),
-          /* @__PURE__ */ jsx35(Input, { id: "ma-last", value: lastName, onChange: (e) => setLastName(e.target.value) })
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-last", className: LABEL, children: t("user.lastName") }),
+          /* @__PURE__ */ jsx36(Input, { id: "ma-last", value: lastName, onChange: (e) => setLastName(e.target.value) })
         ] }),
         /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-email", className: LABEL, children: t("user.emailRequired") }),
-          /* @__PURE__ */ jsx35(Input, { id: "ma-email", type: "email", value: email, onChange: (e) => setEmail(e.target.value) })
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-email", className: LABEL, children: t("user.emailRequired") }),
+          /* @__PURE__ */ jsx36(Input, { id: "ma-email", type: "email", value: email, onChange: (e) => setEmail(e.target.value) })
         ] }),
         showTelegram && /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-tg", className: LABEL, children: t("user.telegram") }),
-          /* @__PURE__ */ jsx35(
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-tg", className: LABEL, children: t("user.telegram") }),
+          /* @__PURE__ */ jsx36(
             Input,
             {
               id: "ma-tg",
@@ -3276,13 +3306,13 @@ function MyAccountPanel({
             }
           )
         ] }),
-        /* @__PURE__ */ jsx35(ReadOnly, { label: t("user.username"), value: user.username }),
-        /* @__PURE__ */ jsx35(ReadOnly, { label: t("user.role"), value: roleLabel })
+        /* @__PURE__ */ jsx36(ReadOnly, { label: t("user.username"), value: user.username }),
+        /* @__PURE__ */ jsx36(ReadOnly, { label: t("user.role"), value: roleLabel })
       ] }),
       showTelegram && onTestTelegram && /* @__PURE__ */ jsxs22("div", { className: "mb-3 rounded-lg bg-[var(--color-surface-hover)] px-3 py-2 text-xs", children: [
-        /* @__PURE__ */ jsx35("p", { className: "text-[var(--color-text-muted)] mb-2", children: t("account.telegramHowTo") }),
+        /* @__PURE__ */ jsx36("p", { className: "text-[var(--color-text-muted)] mb-2", children: t("account.telegramHowTo") }),
         /* @__PURE__ */ jsxs22("div", { className: "flex items-center gap-2", children: [
-          /* @__PURE__ */ jsx35(
+          /* @__PURE__ */ jsx36(
             "button",
             {
               type: "button",
@@ -3304,13 +3334,13 @@ function MyAccountPanel({
           )
         ] })
       ] }),
-      /* @__PURE__ */ jsx35(SaveBar, { dirty: profileDirty, saving: savingProfile, onSave: () => void saveProfile(), onCancel: dropProfileChanges })
+      /* @__PURE__ */ jsx36(SaveBar, { dirty: profileDirty, saving: savingProfile, onSave: () => void saveProfile(), onCancel: dropProfileChanges })
     ] }),
     onLanguageChange && offered.length > 1 && /* @__PURE__ */ jsxs22(Card, { className: "p-4 mt-4", children: [
-      /* @__PURE__ */ jsx35("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("account.language") }),
-      /* @__PURE__ */ jsx35("p", { className: "mb-3 text-xs text-[var(--color-text-muted)]", children: t("account.languageHint") }),
-      languageError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: languageError }),
-      /* @__PURE__ */ jsx35(
+      /* @__PURE__ */ jsx36("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("account.language") }),
+      /* @__PURE__ */ jsx36("p", { className: "mb-3 text-xs text-[var(--color-text-muted)]", children: t("account.languageHint") }),
+      languageError && /* @__PURE__ */ jsx36("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: languageError }),
+      /* @__PURE__ */ jsx36(
         "select",
         {
           "aria-label": t("account.language"),
@@ -3318,18 +3348,18 @@ function MyAccountPanel({
           disabled: languageBusy,
           onChange: (e) => void chooseLanguage(e.target.value),
           className: "w-full max-w-xs rounded border border-[var(--color-border-default)] bg-[var(--color-surface)] px-3 py-1.5 text-sm text-[var(--color-text-primary)] disabled:opacity-40",
-          children: offered.map((l) => /* @__PURE__ */ jsx35("option", { value: l.code, lang: l.code, children: l.name }, l.code))
+          children: offered.map((l) => /* @__PURE__ */ jsx36("option", { value: l.code, lang: l.code, children: l.name }, l.code))
         }
       )
     ] }),
     /* @__PURE__ */ jsxs22(Card, { className: "p-4 mt-4", children: [
-      /* @__PURE__ */ jsx35("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: t("account.passwordTitle") }),
-      pwError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: pwError }),
-      pwDone && !pwError && /* @__PURE__ */ jsx35("div", { className: "mb-3 text-xs text-[var(--color-text-primary)] rounded bg-[var(--color-state-success-bg)] px-3 py-2", children: t("account.passwordChanged") }),
+      /* @__PURE__ */ jsx36("h3", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-3", children: t("account.passwordTitle") }),
+      pwError && /* @__PURE__ */ jsx36("div", { className: "mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2", children: pwError }),
+      pwDone && !pwError && /* @__PURE__ */ jsx36("div", { className: "mb-3 text-xs text-[var(--color-text-primary)] rounded bg-[var(--color-state-success-bg)] px-3 py-2", children: t("account.passwordChanged") }),
       /* @__PURE__ */ jsxs22("div", { className: `grid grid-cols-1 ${askCurrentPassword ? "sm:grid-cols-3" : "sm:grid-cols-2"} gap-3 mb-2`, children: [
         askCurrentPassword && /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-cur", className: LABEL, children: t("account.currentPassword") }),
-          /* @__PURE__ */ jsx35(
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-cur", className: LABEL, children: t("account.currentPassword") }),
+          /* @__PURE__ */ jsx36(
             PasswordInput,
             {
               id: "ma-cur",
@@ -3340,8 +3370,8 @@ function MyAccountPanel({
           )
         ] }),
         /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-new", className: LABEL, children: t("password.new") }),
-          /* @__PURE__ */ jsx35(
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-new", className: LABEL, children: t("password.new") }),
+          /* @__PURE__ */ jsx36(
             PasswordInput,
             {
               id: "ma-new",
@@ -3355,8 +3385,8 @@ function MyAccountPanel({
           )
         ] }),
         /* @__PURE__ */ jsxs22("div", { children: [
-          /* @__PURE__ */ jsx35("label", { htmlFor: "ma-conf", className: LABEL, children: t("account.repeatPassword") }),
-          /* @__PURE__ */ jsx35(
+          /* @__PURE__ */ jsx36("label", { htmlFor: "ma-conf", className: LABEL, children: t("account.repeatPassword") }),
+          /* @__PURE__ */ jsx36(
             PasswordInput,
             {
               id: "ma-conf",
@@ -3369,16 +3399,16 @@ function MyAccountPanel({
           )
         ] })
       ] }),
-      pwTooShort && /* @__PURE__ */ jsx35("div", { className: "mb-2 text-[10px] text-[var(--color-status-error)]", children: t("password.tooShort", { count: passwordMinLength }) }),
-      pwMismatch && /* @__PURE__ */ jsx35("div", { className: "mb-2 text-[10px] text-[var(--color-status-error)]", children: t("password.mismatch") }),
-      /* @__PURE__ */ jsx35("div", { className: "flex justify-end", children: /* @__PURE__ */ jsx35("button", { type: "button", onClick: changePassword, disabled: pwDisabled, className: BTN, children: savingPw ? t("common.saving") : t("account.changePassword") }) })
+      pwTooShort && /* @__PURE__ */ jsx36("div", { className: "mb-2 text-[10px] text-[var(--color-status-error)]", children: t("password.tooShort", { count: passwordMinLength }) }),
+      pwMismatch && /* @__PURE__ */ jsx36("div", { className: "mb-2 text-[10px] text-[var(--color-status-error)]", children: t("password.mismatch") }),
+      /* @__PURE__ */ jsx36("div", { className: "flex justify-end", children: /* @__PURE__ */ jsx36("button", { type: "button", onClick: changePassword, disabled: pwDisabled, className: BTN, children: savingPw ? t("common.saving") : t("account.changePassword") }) })
     ] })
   ] });
 }
 
 // src/SessionsPanel.tsx
 import { useMemo as useMemo5, useState as useState16 } from "react";
-import { jsx as jsx36, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx37, jsxs as jsxs23 } from "react/jsx-runtime";
 function fmt(ts, locale) {
   return ts ? formatDateTime(ts, locale) : "\u2014";
 }
@@ -3419,15 +3449,15 @@ function SessionsPanel({
     }
   }
   return /* @__PURE__ */ jsxs23("div", { className: "p-6", children: [
-    /* @__PURE__ */ jsx36("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("sessions.title") }),
-    /* @__PURE__ */ jsx36("p", { className: "text-xs text-[var(--color-text-muted)] mb-4", children: description ?? t("sessions.description") }),
+    /* @__PURE__ */ jsx37("h2", { className: "text-sm font-semibold text-[var(--color-text-secondary)] mb-1", children: t("sessions.title") }),
+    /* @__PURE__ */ jsx37("p", { className: "text-xs text-[var(--color-text-muted)] mb-4", children: description ?? t("sessions.description") }),
     filterUserId && onFilterChange && /* @__PURE__ */ jsxs23("div", { className: "mb-3 flex items-center gap-2 text-xs", children: [
       /* @__PURE__ */ jsxs23("span", { className: "text-[var(--color-text-muted)]", children: [
         t("sessions.filteredBy"),
         " ",
-        /* @__PURE__ */ jsx36("span", { className: "text-[var(--color-text-secondary)] font-medium", children: nameOf(filterUserId) })
+        /* @__PURE__ */ jsx37("span", { className: "text-[var(--color-text-secondary)] font-medium", children: nameOf(filterUserId) })
       ] }),
-      /* @__PURE__ */ jsx36(
+      /* @__PURE__ */ jsx37(
         "button",
         {
           type: "button",
@@ -3437,27 +3467,27 @@ function SessionsPanel({
         }
       )
     ] }),
-    loadError && /* @__PURE__ */ jsx36("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
-    loading && !loadError && /* @__PURE__ */ jsx36("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
-    !loading && !loadError && /* @__PURE__ */ jsx36("div", { className: "rounded-xl border border-[var(--color-border-default)] overflow-x-auto", "data-scroll-x": true, children: /* @__PURE__ */ jsxs23("table", { className: "w-full text-sm", children: [
-      /* @__PURE__ */ jsx36("thead", { className: "bg-[var(--color-surface-hover)]", children: /* @__PURE__ */ jsxs23("tr", { className: "text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]", children: [
-        /* @__PURE__ */ jsx36("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.user") }),
-        /* @__PURE__ */ jsx36("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.id") }),
-        showTv && /* @__PURE__ */ jsx36("th", { className: "px-4 py-2.5 text-right font-semibold", children: t("sessions.col.tokenVersion") }),
-        /* @__PURE__ */ jsx36("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.lastSeen") }),
-        /* @__PURE__ */ jsx36("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.created") }),
-        /* @__PURE__ */ jsx36("th", { className: "px-4 py-2.5 text-right font-semibold", children: t("common.actions") })
+    loadError && /* @__PURE__ */ jsx37("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
+    loading && !loadError && /* @__PURE__ */ jsx37("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
+    !loading && !loadError && /* @__PURE__ */ jsx37("div", { className: "rounded-xl border border-[var(--color-border-default)] overflow-x-auto", "data-scroll-x": true, children: /* @__PURE__ */ jsxs23("table", { className: "w-full text-sm", children: [
+      /* @__PURE__ */ jsx37("thead", { className: "bg-[var(--color-surface-hover)]", children: /* @__PURE__ */ jsxs23("tr", { className: "text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]", children: [
+        /* @__PURE__ */ jsx37("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.user") }),
+        /* @__PURE__ */ jsx37("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.id") }),
+        showTv && /* @__PURE__ */ jsx37("th", { className: "px-4 py-2.5 text-right font-semibold", children: t("sessions.col.tokenVersion") }),
+        /* @__PURE__ */ jsx37("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.lastSeen") }),
+        /* @__PURE__ */ jsx37("th", { className: "px-4 py-2.5 text-left font-semibold", children: t("sessions.col.created") }),
+        /* @__PURE__ */ jsx37("th", { className: "px-4 py-2.5 text-right font-semibold", children: t("common.actions") })
       ] }) }),
       /* @__PURE__ */ jsxs23("tbody", { className: "divide-y divide-[var(--color-border-default)]", children: [
         rows.map((s) => /* @__PURE__ */ jsxs23("tr", { className: "hover:bg-[var(--color-surface-hover)] transition-colors", children: [
-          /* @__PURE__ */ jsx36("td", { className: "px-4 py-3 text-sm font-medium text-[var(--color-text-primary)]", children: nameOf(s.user_id) }),
-          /* @__PURE__ */ jsx36("td", { className: "px-4 py-3 font-mono text-[10px] text-[var(--color-text-muted)]", children: s.id }),
-          showTv && /* @__PURE__ */ jsx36("td", { className: "px-4 py-3 text-right font-mono text-xs text-[var(--color-text-secondary)]", children: s.token_version }),
-          /* @__PURE__ */ jsx36("td", { className: "px-4 py-3 whitespace-nowrap text-xs text-[var(--color-text-muted)]", children: fmt(s.last_seen_at, locale) }),
-          /* @__PURE__ */ jsx36("td", { className: "px-4 py-3 whitespace-nowrap text-xs text-[var(--color-text-muted)]", children: fmt(s.created_at, locale) }),
-          /* @__PURE__ */ jsx36("td", { className: "px-4 py-3 text-right", children: !canRevoke ? /* @__PURE__ */ jsx36("span", { className: "text-xs text-[var(--color-text-muted)]", children: "\u2014" }) : confirmingId === s.id ? /* @__PURE__ */ jsxs23("div", { className: "flex items-center justify-end gap-2 text-xs", children: [
-            /* @__PURE__ */ jsx36("span", { className: "text-[var(--color-text-secondary)]", children: t("sessions.confirmRevoke") }),
-            /* @__PURE__ */ jsx36(
+          /* @__PURE__ */ jsx37("td", { className: "px-4 py-3 text-sm font-medium text-[var(--color-text-primary)]", children: nameOf(s.user_id) }),
+          /* @__PURE__ */ jsx37("td", { className: "px-4 py-3 font-mono text-[10px] text-[var(--color-text-muted)]", children: s.id }),
+          showTv && /* @__PURE__ */ jsx37("td", { className: "px-4 py-3 text-right font-mono text-xs text-[var(--color-text-secondary)]", children: s.token_version }),
+          /* @__PURE__ */ jsx37("td", { className: "px-4 py-3 whitespace-nowrap text-xs text-[var(--color-text-muted)]", children: fmt(s.last_seen_at, locale) }),
+          /* @__PURE__ */ jsx37("td", { className: "px-4 py-3 whitespace-nowrap text-xs text-[var(--color-text-muted)]", children: fmt(s.created_at, locale) }),
+          /* @__PURE__ */ jsx37("td", { className: "px-4 py-3 text-right", children: !canRevoke ? /* @__PURE__ */ jsx37("span", { className: "text-xs text-[var(--color-text-muted)]", children: "\u2014" }) : confirmingId === s.id ? /* @__PURE__ */ jsxs23("div", { className: "flex items-center justify-end gap-2 text-xs", children: [
+            /* @__PURE__ */ jsx37("span", { className: "text-[var(--color-text-secondary)]", children: t("sessions.confirmRevoke") }),
+            /* @__PURE__ */ jsx37(
               "button",
               {
                 type: "button",
@@ -3467,7 +3497,7 @@ function SessionsPanel({
                 children: t("common.yes")
               }
             ),
-            /* @__PURE__ */ jsx36(
+            /* @__PURE__ */ jsx37(
               "button",
               {
                 type: "button",
@@ -3477,7 +3507,7 @@ function SessionsPanel({
                 children: t("common.no")
               }
             )
-          ] }) : /* @__PURE__ */ jsx36(
+          ] }) : /* @__PURE__ */ jsx37(
             "button",
             {
               type: "button",
@@ -3490,12 +3520,12 @@ function SessionsPanel({
             }
           ) })
         ] }, s.id)),
-        rows.length === 0 && /* @__PURE__ */ jsx36("tr", { children: /* @__PURE__ */ jsx36("td", { colSpan: 6, className: "px-4 py-6 text-center text-xs text-[var(--color-text-muted)]", children: t("sessions.none") }) })
+        rows.length === 0 && /* @__PURE__ */ jsx37("tr", { children: /* @__PURE__ */ jsx37("td", { colSpan: 6, className: "px-4 py-6 text-center text-xs text-[var(--color-text-muted)]", children: t("sessions.none") }) })
       ] })
     ] }) }),
     revokeError && /* @__PURE__ */ jsxs23("div", { className: "mt-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-bg)] px-3 py-2 flex items-center justify-between", children: [
-      /* @__PURE__ */ jsx36("span", { children: revokeError }),
-      /* @__PURE__ */ jsx36("button", { type: "button", onClick: () => setRevokeError(""), className: "text-[var(--color-state-error-fg)] hover:opacity-80 ml-2", children: "\xD7" })
+      /* @__PURE__ */ jsx37("span", { children: revokeError }),
+      /* @__PURE__ */ jsx37("button", { type: "button", onClick: () => setRevokeError(""), className: "text-[var(--color-state-error-fg)] hover:opacity-80 ml-2", children: "\xD7" })
     ] })
   ] });
 }
@@ -3609,6 +3639,8 @@ export {
   ProtectedRoute,
   ReleaseNotes,
   ResizeHandle,
+  RowDeleteButton,
+  RowEditButton,
   SAVED_NOTICE_MS,
   SIDEBAR_DEFAULT_WIDTH,
   SIDEBAR_WIDTH_KEY_PREFIX,

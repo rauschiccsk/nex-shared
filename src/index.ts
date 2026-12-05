@@ -66,6 +66,9 @@ export type { StatusBadgeProps, StatusBadgeStatus } from "./StatusBadge";
 
 export { IconButton } from "./IconButton";
 export type { IconButtonProps } from "./IconButton";
+// DEV-641: edit and delete at the end of a table row — the pencil and the bin of Používatelia, in every app.
+export { RowEditButton, RowDeleteButton } from "./RowActions";
+export type { RowActionProps } from "./RowActions";
 
 export { DataTable } from "./DataTable";
 export type { DataTableProps, DataTableColumn, DataTableAlign } from "./DataTable";
