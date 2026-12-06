@@ -200,6 +200,89 @@ html.dark {
   color-scheme: dark;
 }
 
+/* ── v0.47.0 (DEV-642) — colour themes on top of light and dark ─────────────────────────────────────────────────────
+ * The Director, 06.12.2026, beside a screenshot of Claude Code: „všetko farebné a na prvý pohľad prehľadnejšie aj bez
+ * potreby hlbšieho dočítania do textu … nechcem zahodiť túto farebnú kombináciu čo máme, len by som chcel pridať ako
+ * ďaľšie nastavenie (theme)“ — „aby "tmavé" a "svetlé" zostali tak ako sú“.
+ *
+ * Text is coloured by what it IS, not only by how important it is: `text-role-name` (a customer, a project, a person),
+ * `-version`, `-time` (a date and a time), `-code` (a path, an identifier), `-number` (a count, an amount), `-heading`
+ * (the head of a column) and `-link`. A role variable is defined by a theme only; „Základná“ (no `data-theme`, or
+ * `zakladna`) defines none, so every role falls back to the colour that place had — nothing changes there. „Živá“ gives
+ * each role its own hue (none of the four of the states) and the states a stronger band. A theme has a light and a dark
+ * form; a new theme is one more pair of blocks here and one entry in `themes.ts`. */
+@utility text-role-name {
+  color: var(--color-role-name, var(--color-text-primary));
+}
+@utility text-role-version {
+  color: var(--color-role-version, var(--color-primary-400));
+}
+@utility text-role-time {
+  color: var(--color-role-time, var(--color-text-muted));
+}
+@utility text-role-code {
+  color: var(--color-role-code, var(--color-text-secondary));
+}
+@utility text-role-number {
+  color: var(--color-role-number, var(--color-text-primary));
+}
+@utility text-role-heading {
+  color: var(--color-role-heading, var(--color-text-muted));
+}
+@utility text-role-link {
+  color: var(--color-role-link, var(--color-text-link));
+}
+
+/* Živá — light. */
+html[data-theme="ziva"] {
+  --color-role-name: #8250df;
+  --color-role-version: #bf3989;
+  --color-role-time: #953800;
+  --color-role-code: #0550ae;
+  --color-role-number: #0a3069;
+  --color-role-heading: #24292f;
+  --color-role-link: #5b4ce0;
+
+  --color-state-success-bg: #aceebb;
+  --color-state-success-fg: #116329;
+  --color-state-warning-bg: #ffdf5d;
+  --color-state-warning-fg: #6a3f00;
+  --color-state-error-bg: #ffcecb;
+  --color-state-error-fg: #82071e;
+  --color-state-info-bg: #b6e3ff;
+  --color-state-info-fg: #0a3069;
+
+  --color-status-success: #1a7f37;
+  --color-status-error: #cf222e;
+  --color-status-warning: #9a6700;
+  --color-status-info: #0969da;
+}
+
+/* Živá — dark: the hues of a terminal like Claude Code's on the dark surfaces of „Základná“. */
+html.dark[data-theme="ziva"] {
+  --color-role-name: #d2a8ff;
+  --color-role-version: #ff9bce;
+  --color-role-time: #ffa657;
+  --color-role-code: #79c0ff;
+  --color-role-number: #f0f6fc;
+  --color-role-heading: #a5d6ff;
+  --color-role-link: #8b7ffd;
+
+  --color-state-success-bg: rgb(46 160 67 / 0.3);
+  --color-state-success-fg: #7ee787;
+  --color-state-warning-bg: rgb(210 153 34 / 0.3);
+  --color-state-warning-fg: #f2cc60;
+  --color-state-error-bg: rgb(248 81 73 / 0.3);
+  --color-state-error-fg: #ffa198;
+  --color-state-info-bg: rgb(34 211 238 / 0.25);
+  --color-state-info-fg: #67e8f9;
+
+  --color-status-success: #56d364;
+  --color-status-error: #ff7b72;
+  --color-status-warning: #e3b341;
+  --color-status-info: #39c5cf;
+}
+
 @layer base {
   /* Tailwind v4 dropped the default cursor:pointer on <button>; restore it (UX unchanged). */
   button:not(:disabled),

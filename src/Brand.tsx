@@ -46,7 +46,7 @@ export function Brand({ initials, name, version, squareClassName = "bg-primary-6
         {version != null && version !== "" && (
           // Indigo (brand-tinted) version line — the NEX Studio vzor (primary-400,
           // resolves in both light & dark). All apps converge on this, not Inbox's violet.
-          <div className={`text-[10px] text-primary-400 font-mono ${dense ? "truncate" : ""}`} title={dense ? version : undefined}>
+          <div className={`text-[10px] text-role-version font-mono ${dense ? "truncate" : ""}`} title={dense ? version : undefined}>
             {version}
           </div>
         )}

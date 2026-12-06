@@ -17,6 +17,8 @@ import { Card } from "./Card";
 import { hasChanges } from "./formChanges";
 import { SaveBar } from "./SaveBar";
 import { announceSaved } from "./savedNotice";
+import { ThemePicker } from "./ThemePicker";
+import type { ThemeId } from "./themes";
 import { refusalSentence } from "./api-client";
 import { createTranslator, DEFAULT_LANGUAGE, LANGUAGES, useLanguage, useT, type Language, type Translate } from "./i18n";
 
@@ -78,6 +80,11 @@ export interface MyAccountPanelProps {
   /** Keep the person's choice (the app stores it with the person and re-renders in it). A rejection surfaces as the
    *  server's own sentence, else a general one. */
   onLanguageChange?: (language: Language) => Promise<void> | void;
+  /** v0.47.0 (DEV-642) — the person's colour theme now (a word the app kept; unknown reads as „Základná“). */
+  theme?: string | null;
+  /** Keep the person's theme; with it the panel offers the choice (the same one as beside the light/dark switch in the
+   *  top bar). A rejection surfaces as the server's own sentence, else a general one. */
+  onThemeChange?: (theme: ThemeId) => Promise<void> | void;
 }
 
 const LABEL = "block text-xs text-[var(--color-text-muted)] mb-1";
@@ -104,12 +111,29 @@ export function MyAccountPanel({
   languages = [],
   language,
   onLanguageChange,
+  theme,
+  onThemeChange,
   askCurrentPassword = true,
 }: MyAccountPanelProps) {
   const t = useT();
   const current = useLanguage().language;
   const [languageBusy, setLanguageBusy] = useState(false);
   const [languageError, setLanguageError] = useState("");
+  const [themeBusy, setThemeBusy] = useState(false);
+  const [themeError, setThemeError] = useState("");
+
+  async function chooseTheme(next: ThemeId) {
+    if (!onThemeChange) return;
+    setThemeBusy(true);
+    setThemeError("");
+    try {
+      await onThemeChange(next);
+    } catch (err) {
+      setThemeError(refusalSentence(err) || t("theme.failed"));
+    } finally {
+      setThemeBusy(false);
+    }
+  }
   // Profile fields (editable).
   const [firstName, setFirstName] = useState(user.first_name ?? "");
   const [lastName, setLastName] = useState(user.last_name ?? "");
@@ -327,6 +351,20 @@ export function MyAccountPanel({
               </option>
             ))}
           </select>
+        </Card>
+      )}
+
+      {/* ── v0.47.0 (DEV-642): the colour theme, on top of light and dark ─────── */}
+      {onThemeChange && (
+        <Card className="p-4 mt-4">
+          <h3 className="text-sm font-semibold text-[var(--color-text-secondary)] mb-1">{t("theme.label")}</h3>
+          <p className="mb-3 text-xs text-[var(--color-text-muted)]">{t("theme.hint")}</p>
+          {themeError && (
+            <div className="mb-3 text-xs text-[var(--color-state-error-fg)] rounded bg-[var(--color-state-error-bg)] px-3 py-2">
+              {themeError}
+            </div>
+          )}
+          <ThemePicker theme={theme} disabled={themeBusy} onChange={(next) => void chooseTheme(next)} />
         </Card>
       )}
 

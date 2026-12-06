@@ -115,7 +115,7 @@ export function SessionsPanel({
         <div className="rounded-xl border border-[var(--color-border-default)] overflow-x-auto" data-scroll-x>
           <table className="w-full text-sm">
             <thead className="bg-[var(--color-surface-hover)]">
-              <tr className="text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]">
+              <tr className="text-[10px] uppercase tracking-widest text-role-heading">
                 <th className="px-4 py-2.5 text-left font-semibold">{t("sessions.col.user")}</th>
                 <th className="px-4 py-2.5 text-left font-semibold">{t("sessions.col.id")}</th>
                 {showTv && <th className="px-4 py-2.5 text-right font-semibold">{t("sessions.col.tokenVersion")}</th>}
@@ -127,13 +127,13 @@ export function SessionsPanel({
             <tbody className="divide-y divide-[var(--color-border-default)]">
               {rows.map((s) => (
                 <tr key={s.id} className="hover:bg-[var(--color-surface-hover)] transition-colors">
-                  <td className="px-4 py-3 text-sm font-medium text-[var(--color-text-primary)]">{nameOf(s.user_id)}</td>
-                  <td className="px-4 py-3 font-mono text-[10px] text-[var(--color-text-muted)]">{s.id}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-role-name">{nameOf(s.user_id)}</td>
+                  <td className="px-4 py-3 font-mono text-[10px] text-[var(--color-role-code,var(--color-text-muted))]">{s.id}</td>
                   {showTv && (
                     <td className="px-4 py-3 text-right font-mono text-xs text-[var(--color-text-secondary)]">{s.token_version}</td>
                   )}
-                  <td className="px-4 py-3 whitespace-nowrap text-xs text-[var(--color-text-muted)]">{fmt(s.last_seen_at, locale)}</td>
-                  <td className="px-4 py-3 whitespace-nowrap text-xs text-[var(--color-text-muted)]">{fmt(s.created_at, locale)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-xs text-role-time">{fmt(s.last_seen_at, locale)}</td>
+                  <td className="px-4 py-3 whitespace-nowrap text-xs text-role-time">{fmt(s.created_at, locale)}</td>
                   <td className="px-4 py-3 text-right">
                     {!canRevoke ? (
                       <span className="text-xs text-[var(--color-text-muted)]">—</span>

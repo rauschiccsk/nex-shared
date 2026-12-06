@@ -18,6 +18,20 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.47.0
+- `[nové]` **Téma farieb popri svetlom a tmavom režime.** `THEMES`, `themeOf`, `applyTheme` (téma ide na stránku ako
+  `data-theme` na `<html>`) a `ThemePicker` — výber v hornej lište vedľa `ThemeToggle` (`compact`) aj v „Moje konto“
+  (`MyAccountPanel` dostal `theme` a `onThemeChange`). Prvé dve témy: **Základná** (doterajšie farby, predvolená — kto nič
+  nevyberie, nič sa mu nezmení) a **Živá** (každý druh textu vlastnou farbou, výraznejšie stavy, ako v Claude Code), obe
+  vo svetlej aj tmavej podobe. Nová téma neskôr je jeden balík farieb v `tokens.css` a jeden riadok v `themes.ts` —
+  DEV-642.
+- `[nové]` **Farba textu podľa úlohy.** Triedy `text-role-name`, `-version`, `-time`, `-code`, `-number`, `-heading`,
+  `-link`: v Základnej majú farbu, akú to miesto malo (premenná úlohy tam nie je, platí záložná), v Živej každá svoj
+  odtieň mimo farieb stavov. Hlavička tabuľky, verzia v logu, Aktualizácie, Relácie, Používatelia a nadpisy sekcií ich
+  už používajú — v Základnej vyzerajú rovnako.
+- `[vzhľad]` **Svetlé a tmavé sú režim, nie téma.** Prepínač vpravo hore hovorí „Prepnúť na tmavý režim“ / „Svetlý
+  režim“ (aj po anglicky a maďarsky); slovo téma patrí výberu farieb.
+
 ## v0.46.0
 - `[nové]` **Úprava a mazanie v riadku tabuľky sú hotové tlačidlá.** `RowEditButton` (ceruzka) a `RowDeleteButton`
   (kôš, pri nabehnutí myšou červený) vyzerajú presne ako v Používateľoch, ktoré ich odteraz používajú tiež. Popis pri

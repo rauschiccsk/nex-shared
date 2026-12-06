@@ -126,10 +126,15 @@ export const sk = {
 
   "table.empty": "Žiadne dáta",
 
-  "theme.dark": "Tmavá téma",
-  "theme.light": "Svetlá téma",
-  "theme.toDark": "Prepnúť na tmavú tému",
-  "theme.toLight": "Prepnúť na svetlú tému",
+  "theme.dark": "Tmavý režim",
+  "theme.failed": "Tému sa nepodarilo zmeniť. Skús to znova.",
+  "theme.hint": "Farby aplikácie. Svetlý či tmavý režim prepína tlačidlo vpravo hore.",
+  "theme.label": "Téma",
+  "theme.light": "Svetlý režim",
+  "theme.toDark": "Prepnúť na tmavý režim",
+  "theme.toLight": "Prepnúť na svetlý režim",
+  "theme.zakladna": "Základná",
+  "theme.ziva": "Živá",
 
   "updates.none": "Zatiaľ žiadne aktualizácie.",
   "updates.subtitle": "Čo je nové v jednotlivých verziách.",

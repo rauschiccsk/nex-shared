@@ -337,6 +337,55 @@ interface ThemeToggleProps {
  */
 declare function ThemeToggle({ theme, onToggle, toLightLabel, toDarkLabel, toLightTitle, toDarkTitle, }: ThemeToggleProps): react.JSX.Element;
 
+/**
+ * v0.47.0 (DEV-642) — the colour themes an app offers beside light and dark.
+ *
+ * The Director, 06.12.2026, next to a screenshot of Claude Code: „Prvý chcel by som mať aj v kokpite ale aj v našich
+ * aplikáciach toršku živšie farby, dajú totiž prehľadnešiu obrazzovku … Avšak nechcem zahodiť túto farebnú kombináciu
+ * čo máme, len by som chcel pridať ako ďaľšie nastavenie (theme).“ and „Tých theme časom budeme mať viac. Chcel by som,
+ * aby "tmavé" a "svetlé" zostali tak ako sú, a aby bolo možné potom upresniť themu.“
+ *
+ * Light or dark stays the mode (the `dark` class, `ThemeToggle`); a theme is the set of colours on top of it, said by
+ * `data-theme` on `<html>`, each with a light and a dark form in `tokens.css`. „Základná“ is the colours as they were —
+ * the default, so whoever chooses nothing sees nothing change. A new theme is one block of colours in `tokens.css` and
+ * one entry here; every app offers it then without a change of its screens. The server keeps the person's choice as a
+ * word; a word this list does not know reads as „Základná“.
+ */
+interface ThemeOption {
+    readonly id: string;
+    /** The key of its name in the catalogs. */
+    readonly label: string;
+}
+declare const THEMES: readonly [{
+    readonly id: "zakladna";
+    readonly label: "theme.zakladna";
+}, {
+    readonly id: "ziva";
+    readonly label: "theme.ziva";
+}];
+type ThemeId = (typeof THEMES)[number]["id"];
+declare const DEFAULT_THEME: ThemeId;
+/** The theme a stored word means: one of `THEMES`, else „Základná“ (none chosen, or one this version does not know). */
+declare function themeOf(id: string | null | undefined): ThemeId;
+/** Put the person's theme on the page — the colours of `tokens.css` follow `data-theme` on `<html>`. */
+declare function applyTheme(id: string | null | undefined, root?: HTMLElement): void;
+
+interface ThemePickerProps {
+    /** The person's theme now (a word the server kept; an unknown one reads as „Základná“). */
+    theme: string | null | undefined;
+    /** The person chose another theme. */
+    onChange: (theme: ThemeId) => void;
+    disabled?: boolean;
+    /** `compact` for the top bar beside the light/dark switch; the full width of a form field otherwise. */
+    compact?: boolean;
+}
+/**
+ * v0.47.0 (DEV-642) — the choice of a colour theme. In the top bar beside `ThemeToggle` (the Director: „pridaj aby
+ * okrem v Nastaveniach bolo možné vybrať theme aj vedľa režimu hore - miesto tam je“) and in Moje konto; both show and
+ * change the same choice, which the app keeps with the person.
+ */
+declare function ThemePicker({ theme, onChange, disabled, compact }: ThemePickerProps): react.JSX.Element;
+
 interface NavIconProps {
     /** A full-Unicode emoji glyph (e.g. "🏠"). The system color-emoji font renders
         it fully colored — no CSS needed (Director directive 2026-05-15). */
@@ -1152,9 +1201,14 @@ declare const sk: {
     "system.unknownError": string;
     "table.empty": string;
     "theme.dark": string;
+    "theme.failed": string;
+    "theme.hint": string;
+    "theme.label": string;
     "theme.light": string;
     "theme.toDark": string;
     "theme.toLight": string;
+    "theme.zakladna": string;
+    "theme.ziva": string;
     "updates.none": string;
     "updates.subtitle": string;
     "updates.subtitleFor": string;
@@ -1409,8 +1463,13 @@ interface MyAccountPanelProps {
     /** Keep the person's choice (the app stores it with the person and re-renders in it). A rejection surfaces as the
      *  server's own sentence, else a general one. */
     onLanguageChange?: (language: Language) => Promise<void> | void;
+    /** v0.47.0 (DEV-642) — the person's colour theme now (a word the app kept; unknown reads as „Základná“). */
+    theme?: string | null;
+    /** Keep the person's theme; with it the panel offers the choice (the same one as beside the light/dark switch in the
+     *  top bar). A rejection surfaces as the server's own sentence, else a general one. */
+    onThemeChange?: (theme: ThemeId) => Promise<void> | void;
 }
-declare function MyAccountPanel({ user, roleLabel, onSaveProfile, onChangePassword, onTestTelegram, passwordMinLength, telegram: showTelegram, languages, language, onLanguageChange, askCurrentPassword, }: MyAccountPanelProps): react.JSX.Element;
+declare function MyAccountPanel({ user, roleLabel, onSaveProfile, onChangePassword, onTestTelegram, passwordMinLength, telegram: showTelegram, languages, language, onLanguageChange, theme, onThemeChange, askCurrentPassword, }: MyAccountPanelProps): react.JSX.Element;
 
 interface SessionsPanelProps {
     sessions: UserSessionRead[];
@@ -1523,4 +1582,4 @@ declare function SavedNotice(): react.JSX.Element;
  *  matter, the order of a list does. */
 declare function hasChanges(saved: unknown, draft: unknown): boolean;
 
-export { type AgentDraft, AgentsPanel, type AgentsPanelProps, type ApiClient, type ApiClientConfig, ApiError, type ApiErrorEnvelope, type AppMessages, AppShell, type AppShellProps, type AuthConfig, type AuthMode, type AuthModule, Badge, type BadgeProps, type BadgeVariant, Brand, type BrandProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, CodeBlock, type CodeBlockProps, CompactRowsContext, DEFAULT_LANGUAGE, DataTable, type DataTableAlign, type DataTableColumn, type DataTableProps, DensityContext, type FieldWidth, FormActions, type FormActionsProps, FormField, type FormFieldProps, FormGrid, type FormGridProps, Header, type HeaderProps, type HttpMethod, I18nProvider, type I18nProviderProps, IconButton, type IconButtonProps, Input, type InputProps, LANGUAGES, LAUNCH_WINDOW_PREFIX, LAUNCH_WINDOW_SAVE_DELAY_MS, LAUNCH_WINDOW_STORAGE_KEY, type Language, type LaunchWindow, type LoginAuthModule, type LoginAuthState, type LoginCreds, LoginForm, type LoginFormProps, type Message, type MessageKey, type MessageParams, MyAccountPanel, type MyAccountPanelProps, type MyAccountUser, NavIcon, type NavIconProps, NavItem, type NavItemProps, Page, type PageProps, type PageWidth, PasswordInput, type PasswordInputProps, type PlacementStorage, ProtectedRoute, type ProtectedRouteProps, type ReleaseNote, ReleaseNotes, type ReleaseNotesProps, type RequestOptions, ResizeHandle, type ResizeHandleProps, type RowActionProps, RowDeleteButton, RowEditButton, SAVED_NOTICE_MS, SIDEBAR_DEFAULT_WIDTH, SIDEBAR_WIDTH_KEY_PREFIX, SaveBar, type SaveBarProps, SavedNotice, SectionDivider, SectionLabel, type SectionLabelProps, Select, type SelectProps, type ServerChange, SessionsPanel, type SessionsPanelProps, type SettingChoice, type SettingsCategory, type SettingsKitConfig, SettingsShell, type SettingsShellProps, type SettingsTabId, ShellContext, type ShellState, Sidebar, type SidebarProps, StatusBadge, type StatusBadgeProps, type StatusBadgeStatus, type SystemSettingRead, type SystemSettingValueType, SystemSettingsPanel, type SystemSettingsPanelProps, ThemeToggle, type ThemeToggleProps, type TokenLaunchAuthModule, type TokenLaunchAuthState, type Translate, UserCard, type UserCardProps, type UserFieldSchema, UserForm, type UserFormData, type UserFormProps, type UserRead, type UserSessionRead, UsersPanel, type UsersPanelProps, WIDE_SCREEN_QUERY, type WindowPlacement, accountRefusal, announceSaved, createApiClient, createAuthStore, createTranslator, currentLanguage, currentTranslator, fieldWidthClass, fitToScreen, formatDateTime, hasChanges, inputWidth, isLanguage, languageToReport, localeOf, onServerChange, passwordRefusal, personLanguage, readRememberedWidth, refusalSentence, registerAuthCallback, rememberLaunchWindow, rememberWidth, useCompactRows, useDense, useLanguage, useRememberedSidebarWidth, useShell, useT, useWideScreen };
+export { type AgentDraft, AgentsPanel, type AgentsPanelProps, type ApiClient, type ApiClientConfig, ApiError, type ApiErrorEnvelope, type AppMessages, AppShell, type AppShellProps, type AuthConfig, type AuthMode, type AuthModule, Badge, type BadgeProps, type BadgeVariant, Brand, type BrandProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, CodeBlock, type CodeBlockProps, CompactRowsContext, DEFAULT_LANGUAGE, DEFAULT_THEME, DataTable, type DataTableAlign, type DataTableColumn, type DataTableProps, DensityContext, type FieldWidth, FormActions, type FormActionsProps, FormField, type FormFieldProps, FormGrid, type FormGridProps, Header, type HeaderProps, type HttpMethod, I18nProvider, type I18nProviderProps, IconButton, type IconButtonProps, Input, type InputProps, LANGUAGES, LAUNCH_WINDOW_PREFIX, LAUNCH_WINDOW_SAVE_DELAY_MS, LAUNCH_WINDOW_STORAGE_KEY, type Language, type LaunchWindow, type LoginAuthModule, type LoginAuthState, type LoginCreds, LoginForm, type LoginFormProps, type Message, type MessageKey, type MessageParams, MyAccountPanel, type MyAccountPanelProps, type MyAccountUser, NavIcon, type NavIconProps, NavItem, type NavItemProps, Page, type PageProps, type PageWidth, PasswordInput, type PasswordInputProps, type PlacementStorage, ProtectedRoute, type ProtectedRouteProps, type ReleaseNote, ReleaseNotes, type ReleaseNotesProps, type RequestOptions, ResizeHandle, type ResizeHandleProps, type RowActionProps, RowDeleteButton, RowEditButton, SAVED_NOTICE_MS, SIDEBAR_DEFAULT_WIDTH, SIDEBAR_WIDTH_KEY_PREFIX, SaveBar, type SaveBarProps, SavedNotice, SectionDivider, SectionLabel, type SectionLabelProps, Select, type SelectProps, type ServerChange, SessionsPanel, type SessionsPanelProps, type SettingChoice, type SettingsCategory, type SettingsKitConfig, SettingsShell, type SettingsShellProps, type SettingsTabId, ShellContext, type ShellState, Sidebar, type SidebarProps, StatusBadge, type StatusBadgeProps, type StatusBadgeStatus, type SystemSettingRead, type SystemSettingValueType, SystemSettingsPanel, type SystemSettingsPanelProps, THEMES, type ThemeId, type ThemeOption, ThemePicker, type ThemePickerProps, ThemeToggle, type ThemeToggleProps, type TokenLaunchAuthModule, type TokenLaunchAuthState, type Translate, UserCard, type UserCardProps, type UserFieldSchema, UserForm, type UserFormData, type UserFormProps, type UserRead, type UserSessionRead, UsersPanel, type UsersPanelProps, WIDE_SCREEN_QUERY, type WindowPlacement, accountRefusal, announceSaved, applyTheme, createApiClient, createAuthStore, createTranslator, currentLanguage, currentTranslator, fieldWidthClass, fitToScreen, formatDateTime, hasChanges, inputWidth, isLanguage, languageToReport, localeOf, onServerChange, passwordRefusal, personLanguage, readRememberedWidth, refusalSentence, registerAuthCallback, rememberLaunchWindow, rememberWidth, themeOf, useCompactRows, useDense, useLanguage, useRememberedSidebarWidth, useShell, useT, useWideScreen };

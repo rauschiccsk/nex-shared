@@ -41,6 +41,10 @@ export { UserCard } from "./UserCard";
 export type { UserCardProps } from "./UserCard";
 
 export { ThemeToggle } from "./ThemeToggle";
+export { ThemePicker } from "./ThemePicker";
+export type { ThemePickerProps } from "./ThemePicker";
+export { THEMES, DEFAULT_THEME, themeOf, applyTheme } from "./themes";
+export type { ThemeId, ThemeOption } from "./themes";
 export type { ThemeToggleProps } from "./ThemeToggle";
 
 export { NavIcon } from "./NavIcon";

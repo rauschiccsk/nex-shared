@@ -111,11 +111,11 @@ function VersionCard({ note, defaultOpen }: VersionCardProps) {
       <details open={defaultOpen} className="group">
         <summary className="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer select-none list-none hover:bg-[var(--color-surface-hover)] transition-colors">
           <span className="flex items-baseline gap-2">
-            <span className="text-base font-bold text-primary-500">
+            <span className="text-base font-bold text-[var(--color-role-version,var(--color-primary-500))]">
               {note.version}
             </span>
             {date && (
-              <span className="text-sm text-[var(--color-text-muted)]">— {date}</span>
+              <span className="text-sm text-role-time">— {date}</span>
             )}
           </span>
           <svg

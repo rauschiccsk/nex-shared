@@ -120,10 +120,15 @@ export const hu: Record<MessageKey, Message> = {
 
   "table.empty": "Nincs adat",
 
-  "theme.dark": "Sötét téma",
-  "theme.light": "Világos téma",
-  "theme.toDark": "Váltás sötét témára",
-  "theme.toLight": "Váltás világos témára",
+  "theme.dark": "Sötét mód",
+  "theme.failed": "A témát nem sikerült módosítani. Próbáld újra.",
+  "theme.hint": "Az alkalmazás színei. A világos és a sötét mód között a jobb felső gomb vált.",
+  "theme.label": "Téma",
+  "theme.light": "Világos mód",
+  "theme.toDark": "Váltás sötét módra",
+  "theme.toLight": "Váltás világos módra",
+  "theme.zakladna": "Alap",
+  "theme.ziva": "Élénk",
 
   "updates.none": "Még nincsenek frissítések.",
   "updates.subtitle": "Az egyes verziók újdonságai.",

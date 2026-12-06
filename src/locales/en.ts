@@ -126,10 +126,15 @@ export const en: Record<MessageKey, Message> = {
 
   "table.empty": "No data",
 
-  "theme.dark": "Dark theme",
-  "theme.light": "Light theme",
-  "theme.toDark": "Switch to the dark theme",
-  "theme.toLight": "Switch to the light theme",
+  "theme.dark": "Dark mode",
+  "theme.failed": "The theme could not be changed. Try again.",
+  "theme.hint": "The colours of the app. The button at the top right switches between light and dark mode.",
+  "theme.label": "Theme",
+  "theme.light": "Light mode",
+  "theme.toDark": "Switch to dark mode",
+  "theme.toLight": "Switch to light mode",
+  "theme.zakladna": "Basic",
+  "theme.ziva": "Vivid",
 
   "updates.none": "No updates yet.",
   "updates.subtitle": "What is new in each version.",

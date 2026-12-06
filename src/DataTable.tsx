@@ -75,7 +75,7 @@ export function DataTable<Row>({
     >
       <table className="w-full text-sm">
         <thead className="bg-[var(--color-surface-hover)]">
-          <tr className="text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]">
+          <tr className="text-[10px] uppercase tracking-widest text-role-heading">
             {columns.map((col) => (
               <th
                 key={col.key}

@@ -234,7 +234,7 @@ export function UsersPanel({
       <div className="rounded-xl border border-[var(--color-border-default)] overflow-x-auto" data-scroll-x>
         <table className="w-full text-sm">
           <thead className="bg-[var(--color-surface-hover)]">
-            <tr className="text-[10px] uppercase tracking-widest text-[var(--color-text-muted)]">
+            <tr className="text-[10px] uppercase tracking-widest text-role-heading">
               {showNames && <th className="px-4 py-2.5 text-left font-semibold">{t("users.col.name")}</th>}
               {showUsername && <th className="px-4 py-2.5 text-left font-semibold">{t("user.username")}</th>}
               <th className="px-4 py-2.5 text-left font-semibold">{t("user.email")}</th>
@@ -251,12 +251,12 @@ export function UsersPanel({
               return (
                 <tr key={u.id} className="hover:bg-[var(--color-surface-hover)] transition-colors">
                   {showNames && (
-                    <td className="px-4 py-3 text-sm text-[var(--color-text-secondary)]">
+                    <td className="px-4 py-3 text-sm text-[var(--color-role-name,var(--color-text-secondary))]">
                       {fullName || <span className="text-[var(--color-text-muted)]">—</span>}
                     </td>
                   )}
                   {showUsername && (
-                    <td className="px-4 py-3 text-sm font-medium text-[var(--color-text-primary)] font-mono">{u.username}</td>
+                    <td className="px-4 py-3 text-sm font-medium text-[var(--color-role-code,var(--color-text-primary))] font-mono">{u.username}</td>
                   )}
                   <td className="px-4 py-3 text-xs text-[var(--color-text-secondary)]">{u.email}</td>
                   <td className="px-4 py-3">
