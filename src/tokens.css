@@ -209,8 +209,9 @@ html.dark {
  * `-version`, `-time` (a date and a time), `-code` (a path, an identifier), `-number` (a count, an amount), `-heading`
  * (the head of a column) and `-link`. A role variable is defined by a theme only; „Základná“ (no `data-theme`, or
  * `zakladna`) defines none, so every role falls back to the colour that place had — nothing changes there. „Živá“ gives
- * each role its own hue (none of the four of the states) and the states a stronger band. A theme has a light and a dark
- * form; a new theme is one more pair of blocks here and one entry in `themes.ts`. */
+ * a name, a version and a link each a hue of its own, far from the states', and a date, a number, a code and a heading
+ * a stronger neutral; states keep soft bands with strong words. A theme has a light and a dark form; a new theme is one
+ * more pair of blocks here and one entry in `themes.ts`. */
 @utility text-role-name {
   color: var(--color-role-name, var(--color-text-primary));
 }
@@ -235,52 +236,57 @@ html.dark {
 
 /* Živá — light. */
 html[data-theme="ziva"] {
-  --color-role-name: #8250df;
-  --color-role-version: #bf3989;
-  --color-role-time: #953800;
-  --color-role-code: #0550ae;
-  --color-role-number: #0a3069;
+  /* v0.47.1 — a hue only for a name (blue), a version (purple) and a link (the brand violet), each at least 35° from
+     the others and from every state; a date, a number, a code and a heading stand out by a stronger neutral. The first
+     palette (v0.47.0) put an orange date above an amber warning, a pink version beside a red error and a purple name
+     beside a violet link — an independent review of every page found them read as one. */
+  --color-role-name: #0a5eb0;
+  --color-role-version: #a21caf;
+  --color-role-time: #424a53;
+  --color-role-code: #57606a;
+  --color-role-number: #1f2328;
   --color-role-heading: #24292f;
   --color-role-link: #5b4ce0;
 
-  --color-state-success-bg: #aceebb;
+  /* Soft bands, strong words: small grey text inside a band stays readable. */
+  --color-state-success-bg: #dafbe1;
   --color-state-success-fg: #116329;
-  --color-state-warning-bg: #ffdf5d;
-  --color-state-warning-fg: #6a3f00;
-  --color-state-error-bg: #ffcecb;
-  --color-state-error-fg: #82071e;
-  --color-state-info-bg: #b6e3ff;
-  --color-state-info-fg: #0a3069;
+  --color-state-warning-bg: #fff8c5;
+  --color-state-warning-fg: #7d4e00;
+  --color-state-error-bg: #ffebe9;
+  --color-state-error-fg: #a40e26;
+  --color-state-info-bg: #d4f5ee;
+  --color-state-info-fg: #055d52;
 
   --color-status-success: #1a7f37;
   --color-status-error: #cf222e;
   --color-status-warning: #9a6700;
-  --color-status-info: #0969da;
+  --color-status-info: #0a7f6f;
 }
 
 /* Živá — dark: the hues of a terminal like Claude Code's on the dark surfaces of „Základná“. */
 html.dark[data-theme="ziva"] {
-  --color-role-name: #d2a8ff;
-  --color-role-version: #ff9bce;
-  --color-role-time: #ffa657;
-  --color-role-code: #79c0ff;
+  --color-role-name: #6cb8ff;
+  --color-role-version: #eaa2f5;
+  --color-role-time: #c9d1d9;
+  --color-role-code: #b1bac4;
   --color-role-number: #f0f6fc;
-  --color-role-heading: #a5d6ff;
+  --color-role-heading: #e6edf3;
   --color-role-link: #8b7ffd;
 
-  --color-state-success-bg: rgb(46 160 67 / 0.3);
+  --color-state-success-bg: rgb(46 160 67 / 0.2);
   --color-state-success-fg: #7ee787;
-  --color-state-warning-bg: rgb(210 153 34 / 0.3);
+  --color-state-warning-bg: rgb(210 153 34 / 0.2);
   --color-state-warning-fg: #f2cc60;
-  --color-state-error-bg: rgb(248 81 73 / 0.3);
+  --color-state-error-bg: rgb(248 81 73 / 0.2);
   --color-state-error-fg: #ffa198;
-  --color-state-info-bg: rgb(34 211 238 / 0.25);
-  --color-state-info-fg: #67e8f9;
+  --color-state-info-bg: rgb(52 196 166 / 0.18);
+  --color-state-info-fg: #6ee7c8;
 
   --color-status-success: #56d364;
   --color-status-error: #ff7b72;
   --color-status-warning: #e3b341;
-  --color-status-info: #39c5cf;
+  --color-status-info: #34c4a6;
 }
 
 @layer base {

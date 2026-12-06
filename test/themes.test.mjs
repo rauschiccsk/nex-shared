@@ -107,6 +107,39 @@ test("⚠️ „Živá“ has a light and a dark form, each with its own hue for
   }
 });
 
+/** Hue (0–360) and chroma (0–1: how far from grey) of a #rrggbb colour. */
+function hueOf(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { hue: (h * 60 + 360) % 360, chroma: d };
+}
+const apart = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
+
+test("⚠️ in „Živá“ a role with a hue is at least 35° from the link, the states and every other hued role", () => {
+  // v0.47.1 — the review of every page of the cockpit (06.12.2026): an orange date read as part of the amber warning
+  // under it, a pink version as part of the red error beside it, a purple name as a link.
+  for (const selector of ['html[data-theme="ziva"]', 'html.dark[data-theme="ziva"]']) {
+    const colours = block(selector);
+    const hued = ["name", "version", "time", "code", "number", "heading"]
+      .map((role) => ({ role, ...hueOf(colours[`--color-role-${role}`]) }))
+      .filter((c) => c.chroma >= 0.2);
+    assert.ok(hued.length >= 2, `${selector}: Živá must colour something`);
+    const others = [
+      ["link", colours["--color-role-link"]],
+      ...["success", "error", "warning", "info"].map((s) => [s, colours[`--color-status-${s}`]]),
+    ].map(([name, hex]) => ({ name, hue: hueOf(hex).hue }));
+    for (const role of hued) {
+      for (const other of [...others, ...hued.filter((h) => h !== role).map((h) => ({ name: h.role, hue: h.hue }))]) {
+        assert.ok(apart(role.hue, other.hue) >= 35, `${selector}: ${role.role} is ${Math.round(apart(role.hue, other.hue))}° from ${other.name}`);
+      }
+    }
+  }
+});
+
 test("the library's own texts take their role: the head of a table, the version", () => {
   const table = render(h(DataTable, { columns: [{ key: "a", header: "Zákazník", render: () => "x" }], rows: [{ id: 1 }], getRowKey: (r) => r.id }));
   assert.match(table, /<tr class="[^"]*text-role-heading">/);

@@ -18,6 +18,14 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.47.1
+- `[oprava]` `[vzhľad]` **Živá nemýli farbou** (DEV-643). Nezávislá previerka všetkých obrazoviek kokpitu našla tri
+  dvojice, ktoré sa čítali ako jedno: oranžový dátum nad žltým varovaním, ružová verzia vedľa červenej chyby a fialový
+  názov vedľa fialového odkazu. Vlastný odtieň má teraz len názov (modrá), verzia (fialovo-ružová) a odkaz (fialová
+  značky) — každý aspoň 35° od ostatných aj od farieb stavov, čo stráži skúška; dátum, číslo, kód a nadpis vynikajú
+  výraznejšou neutrálnou farbou. Pásy stavov sú jemnejšie, aby drobný sivý text v nich ostal čitateľný (4,1–4,5 : 1).
+  Základná sa nemení.
+
 ## v0.47.0
 - `[nové]` **Téma farieb popri svetlom a tmavom režime.** `THEMES`, `themeOf`, `applyTheme` (téma ide na stránku ako
   `data-theme` na `<html>`) a `ThemePicker` — výber v hornej lište vedľa `ThemeToggle` (`compact`) aj v „Moje konto“
