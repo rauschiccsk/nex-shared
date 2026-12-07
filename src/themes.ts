@@ -7,10 +7,14 @@
  * aby "tmavé" a "svetlé" zostali tak ako sú, a aby bolo možné potom upresniť themu.“
  *
  * Light or dark stays the mode (the `dark` class, `ThemeToggle`); a theme is the set of colours on top of it, said by
- * `data-theme` on `<html>`, each with a light and a dark form in `tokens.css`. „Základná“ is the colours as they were —
+ * `data-theme` on `<html>`, each with a light and a dark form in `tokens.css`. „Šedé“ is the colours as they were —
  * the default, so whoever chooses nothing sees nothing change. A new theme is one block of colours in `tokens.css` and
  * one entry here; every app offers it then without a change of its screens. The server keeps the person's choice as a
- * word; a word this list does not know reads as „Základná“.
+ * word; a word this list does not know reads as „Šedé“.
+ *
+ * v0.48.0 (DEV-656) — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“ and „názvy budú:
+ * "Šedé", "Tlmené", "Ostré"“. „Základná“ is „Šedé“ and „Živá“ is „Tlmené“, their colours unchanged; the words the apps
+ * kept before (`zakladna`, `ziva`) read as the theme they became (`LEGACY_THEMES`), so nobody's choice is lost.
  */
 
 export interface ThemeOption {
@@ -20,17 +24,21 @@ export interface ThemeOption {
 }
 
 export const THEMES = [
-  { id: "zakladna", label: "theme.zakladna" },
-  { id: "ziva", label: "theme.ziva" },
+  { id: "sede", label: "theme.sede" },
+  { id: "tlmene", label: "theme.tlmene" },
 ] as const satisfies readonly ThemeOption[];
 
 export type ThemeId = (typeof THEMES)[number]["id"];
 
-export const DEFAULT_THEME: ThemeId = "zakladna";
+export const DEFAULT_THEME: ThemeId = "sede";
 
-/** The theme a stored word means: one of `THEMES`, else „Základná“ (none chosen, or one this version does not know). */
+/** v0.48.0 (DEV-656) — the words of v0.47, which the apps still keep for whoever chose before the rename. */
+const LEGACY_THEMES: Readonly<Record<string, ThemeId>> = { zakladna: "sede", ziva: "tlmene" };
+
+/** The theme a stored word means: one of `THEMES`, a word of v0.47 as the theme it became, else „Šedé“ (none chosen,
+ *  or one this version does not know). */
 export function themeOf(id: string | null | undefined): ThemeId {
-  return THEMES.find((theme) => theme.id === id)?.id ?? DEFAULT_THEME;
+  return THEMES.find((theme) => theme.id === id)?.id ?? (id ? LEGACY_THEMES[id] : undefined) ?? DEFAULT_THEME;
 }
 
 /** Put the person's theme on the page — the colours of `tokens.css` follow `data-theme` on `<html>`. */

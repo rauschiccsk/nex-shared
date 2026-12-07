@@ -2,7 +2,7 @@ import { useT } from "./i18n";
 import { THEMES, themeOf, type ThemeId } from "./themes";
 
 export interface ThemePickerProps {
-  /** The person's theme now (a word the server kept; an unknown one reads as „Základná“). */
+  /** The person's theme now (a word the server kept; an unknown one reads as „Šedé“). */
   theme: string | null | undefined;
   /** The person chose another theme. */
   onChange: (theme: ThemeId) => void;

@@ -155,8 +155,8 @@ var en = {
   "theme.light": "Light mode",
   "theme.toDark": "Switch to dark mode",
   "theme.toLight": "Switch to light mode",
-  "theme.zakladna": "Basic",
-  "theme.ziva": "Vivid",
+  "theme.sede": "Grey",
+  "theme.tlmene": "Muted",
   "updates.none": "No updates yet.",
   "updates.subtitle": "What is new in each version.",
   "updates.subtitleFor": "What is new in each version of {app}.",
@@ -315,8 +315,8 @@ var hu = {
   "theme.light": "Vil\xE1gos m\xF3d",
   "theme.toDark": "V\xE1lt\xE1s s\xF6t\xE9t m\xF3dra",
   "theme.toLight": "V\xE1lt\xE1s vil\xE1gos m\xF3dra",
-  "theme.zakladna": "Alap",
-  "theme.ziva": "\xC9l\xE9nk",
+  "theme.sede": "Sz\xFCrke",
+  "theme.tlmene": "Visszafogott",
   "updates.none": "M\xE9g nincsenek friss\xEDt\xE9sek.",
   "updates.subtitle": "Az egyes verzi\xF3k \xFAjdons\xE1gai.",
   "updates.subtitleFor": "{app}: az egyes verzi\xF3k \xFAjdons\xE1gai.",
@@ -483,8 +483,8 @@ var sk = {
   "theme.light": "Svetl\xFD re\u017Eim",
   "theme.toDark": "Prepn\xFA\u0165 na tmav\xFD re\u017Eim",
   "theme.toLight": "Prepn\xFA\u0165 na svetl\xFD re\u017Eim",
-  "theme.zakladna": "Z\xE1kladn\xE1",
-  "theme.ziva": "\u017Div\xE1",
+  "theme.sede": "\u0160ed\xE9",
+  "theme.tlmene": "Tlmen\xE9",
   "updates.none": "Zatia\u013E \u017Eiadne aktualiz\xE1cie.",
   "updates.subtitle": "\u010Co je nov\xE9 v jednotliv\xFDch verzi\xE1ch.",
   "updates.subtitleFor": "\u010Co je nov\xE9 v jednotliv\xFDch verzi\xE1ch {app}.",
@@ -1227,12 +1227,13 @@ function ThemeToggle({
 
 // src/themes.ts
 var THEMES = [
-  { id: "zakladna", label: "theme.zakladna" },
-  { id: "ziva", label: "theme.ziva" }
+  { id: "sede", label: "theme.sede" },
+  { id: "tlmene", label: "theme.tlmene" }
 ];
-var DEFAULT_THEME = "zakladna";
+var DEFAULT_THEME = "sede";
+var LEGACY_THEMES = { zakladna: "sede", ziva: "tlmene" };
 function themeOf(id) {
-  return THEMES.find((theme) => theme.id === id)?.id ?? DEFAULT_THEME;
+  return THEMES.find((theme) => theme.id === id)?.id ?? (id ? LEGACY_THEMES[id] : void 0) ?? DEFAULT_THEME;
 }
 function applyTheme(id, root = document.documentElement) {
   root.dataset.theme = themeOf(id);

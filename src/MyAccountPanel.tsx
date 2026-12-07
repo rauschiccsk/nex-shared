@@ -80,7 +80,7 @@ export interface MyAccountPanelProps {
   /** Keep the person's choice (the app stores it with the person and re-renders in it). A rejection surfaces as the
    *  server's own sentence, else a general one. */
   onLanguageChange?: (language: Language) => Promise<void> | void;
-  /** v0.47.0 (DEV-642) — the person's colour theme now (a word the app kept; unknown reads as „Základná“). */
+  /** v0.47.0 (DEV-642) — the person's colour theme now (a word the app kept; unknown reads as „Šedé“). */
   theme?: string | null;
   /** Keep the person's theme; with it the panel offers the choice (the same one as beside the light/dark switch in the
    *  top bar). A rejection surfaces as the server's own sentence, else a general one. */

@@ -346,10 +346,14 @@ declare function ThemeToggle({ theme, onToggle, toLightLabel, toDarkLabel, toLig
  * aby "tmavé" a "svetlé" zostali tak ako sú, a aby bolo možné potom upresniť themu.“
  *
  * Light or dark stays the mode (the `dark` class, `ThemeToggle`); a theme is the set of colours on top of it, said by
- * `data-theme` on `<html>`, each with a light and a dark form in `tokens.css`. „Základná“ is the colours as they were —
+ * `data-theme` on `<html>`, each with a light and a dark form in `tokens.css`. „Šedé“ is the colours as they were —
  * the default, so whoever chooses nothing sees nothing change. A new theme is one block of colours in `tokens.css` and
  * one entry here; every app offers it then without a change of its screens. The server keeps the person's choice as a
- * word; a word this list does not know reads as „Základná“.
+ * word; a word this list does not know reads as „Šedé“.
+ *
+ * v0.48.0 (DEV-656) — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“ and „názvy budú:
+ * "Šedé", "Tlmené", "Ostré"“. „Základná“ is „Šedé“ and „Živá“ is „Tlmené“, their colours unchanged; the words the apps
+ * kept before (`zakladna`, `ziva`) read as the theme they became (`LEGACY_THEMES`), so nobody's choice is lost.
  */
 interface ThemeOption {
     readonly id: string;
@@ -357,21 +361,22 @@ interface ThemeOption {
     readonly label: string;
 }
 declare const THEMES: readonly [{
-    readonly id: "zakladna";
-    readonly label: "theme.zakladna";
+    readonly id: "sede";
+    readonly label: "theme.sede";
 }, {
-    readonly id: "ziva";
-    readonly label: "theme.ziva";
+    readonly id: "tlmene";
+    readonly label: "theme.tlmene";
 }];
 type ThemeId = (typeof THEMES)[number]["id"];
 declare const DEFAULT_THEME: ThemeId;
-/** The theme a stored word means: one of `THEMES`, else „Základná“ (none chosen, or one this version does not know). */
+/** The theme a stored word means: one of `THEMES`, a word of v0.47 as the theme it became, else „Šedé“ (none chosen,
+ *  or one this version does not know). */
 declare function themeOf(id: string | null | undefined): ThemeId;
 /** Put the person's theme on the page — the colours of `tokens.css` follow `data-theme` on `<html>`. */
 declare function applyTheme(id: string | null | undefined, root?: HTMLElement): void;
 
 interface ThemePickerProps {
-    /** The person's theme now (a word the server kept; an unknown one reads as „Základná“). */
+    /** The person's theme now (a word the server kept; an unknown one reads as „Šedé“). */
     theme: string | null | undefined;
     /** The person chose another theme. */
     onChange: (theme: ThemeId) => void;
@@ -1207,8 +1212,8 @@ declare const sk: {
     "theme.light": string;
     "theme.toDark": string;
     "theme.toLight": string;
-    "theme.zakladna": string;
-    "theme.ziva": string;
+    "theme.sede": string;
+    "theme.tlmene": string;
     "updates.none": string;
     "updates.subtitle": string;
     "updates.subtitleFor": string;
@@ -1463,7 +1468,7 @@ interface MyAccountPanelProps {
     /** Keep the person's choice (the app stores it with the person and re-renders in it). A rejection surfaces as the
      *  server's own sentence, else a general one. */
     onLanguageChange?: (language: Language) => Promise<void> | void;
-    /** v0.47.0 (DEV-642) — the person's colour theme now (a word the app kept; unknown reads as „Základná“). */
+    /** v0.47.0 (DEV-642) — the person's colour theme now (a word the app kept; unknown reads as „Šedé“). */
     theme?: string | null;
     /** Keep the person's theme; with it the panel offers the choice (the same one as beside the light/dark switch in the
      *  top bar). A rejection surfaces as the server's own sentence, else a general one. */

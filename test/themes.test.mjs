@@ -38,31 +38,46 @@ function block(selector) {
   return Object.fromEntries([...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 }
 
-test("„Základná“ is the default and a word the list does not know reads as it", () => {
+test("„Šedé“ is the default and a word the list does not know reads as it", () => {
   assert.deepEqual(
     THEMES.map((t) => t.id),
-    ["zakladna", "ziva"],
+    ["sede", "tlmene"],
   );
-  assert.equal(DEFAULT_THEME, "zakladna");
-  assert.equal(themeOf("ziva"), "ziva");
-  assert.equal(themeOf("neon"), "zakladna");
-  assert.equal(themeOf(null), "zakladna");
+  assert.equal(DEFAULT_THEME, "sede");
+  assert.equal(themeOf("tlmene"), "tlmene");
+  assert.equal(themeOf("neon"), "sede");
+  assert.equal(themeOf(null), "sede");
+});
+
+// DEV-656 — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“ and „názvy budú: "Šedé",
+// "Tlmené", "Ostré"“. The apps keep the person's choice as the word of v0.47 — it must keep its colours.
+test("⚠️ a word kept before the rename keeps the person's colours — „zakladna“ is Šedé, „ziva“ is Tlmené", () => {
+  assert.equal(themeOf("zakladna"), "sede");
+  assert.equal(themeOf("ziva"), "tlmene");
+  const root = { dataset: {} };
+  applyTheme("ziva", root);
+  assert.equal(root.dataset.theme, "tlmene");
+  applyTheme("zakladna", root);
+  assert.equal(root.dataset.theme, "sede");
+  assert.match(render(h(ThemePicker, { theme: "ziva", onChange: () => {} })), /<option value="tlmene" selected="">Tlmené<\/option>/);
 });
 
 test("the theme goes on the page as data-theme on <html>", () => {
   const root = { dataset: {} };
-  applyTheme("ziva", root);
-  assert.equal(root.dataset.theme, "ziva");
+  applyTheme("tlmene", root);
+  assert.equal(root.dataset.theme, "tlmene");
   applyTheme("neon", root);
-  assert.equal(root.dataset.theme, "zakladna");
+  assert.equal(root.dataset.theme, "sede");
 });
 
 test("the picker offers every theme by its name in the app's language, the person's chosen", () => {
-  const sk = render(h(ThemePicker, { theme: "ziva", onChange: () => {} }));
+  const sk = render(h(ThemePicker, { theme: "tlmene", onChange: () => {} }));
   assert.match(sk, /<select aria-label="Téma"/);
-  assert.match(sk, /<option value="zakladna">Základná<\/option><option value="ziva" selected="">Živá<\/option>/);
+  assert.match(sk, /<option value="sede">Šedé<\/option><option value="tlmene" selected="">Tlmené<\/option>/);
   const en = render(h(ThemePicker, { theme: "neon", onChange: () => {} }), "en");
-  assert.match(en, /<option value="zakladna" selected="">Basic<\/option><option value="ziva">Vivid<\/option>/);
+  assert.match(en, /<option value="sede" selected="">Grey<\/option><option value="tlmene">Muted<\/option>/);
+  const hu = render(h(ThemePicker, { theme: "sede", onChange: () => {} }), "hu");
+  assert.match(hu, /<option value="sede" selected="">Szürke<\/option><option value="tlmene">Visszafogott<\/option>/);
 });
 
 test("Moje konto offers the same choice when the app keeps it", () => {
@@ -72,10 +87,10 @@ test("Moje konto offers the same choice when the app keeps it", () => {
     onSaveProfile: async () => {},
     onChangePassword: async () => {},
   };
-  const offered = render(h(MyAccountPanel, { ...props, theme: "ziva", onThemeChange: () => {} }));
+  const offered = render(h(MyAccountPanel, { ...props, theme: "tlmene", onThemeChange: () => {} }));
   assert.match(offered, /<h3[^>]*>Téma<\/h3>/);
   assert.match(offered, /Svetlý či tmavý režim prepína tlačidlo vpravo hore\./);
-  assert.match(offered, /<option value="ziva" selected="">Živá<\/option>/);
+  assert.match(offered, /<option value="tlmene" selected="">Tlmené<\/option>/);
   assert.doesNotMatch(render(h(MyAccountPanel, props)), /aria-label="Téma"/);
 });
 
@@ -87,7 +102,7 @@ test("light and dark are the mode — the switch no longer calls them a theme", 
   assert.match(light, /aria-label="Prepnúť na tmavý režim"/);
 });
 
-test("⚠️ „Základná“ defines no role — every role falls back to the colour its place had", () => {
+test("⚠️ „Šedé“ defines no role — every role falls back to the colour its place had", () => {
   const outsideThemes = TOKENS.replace(/html(\.dark)?\[data-theme="[a-z]+"\] \{[^}]*\}/g, "");
   assert.doesNotMatch(outsideThemes, /--color-role-[a-z]+\s*:/);
   for (const role of ROLES) {
@@ -95,8 +110,8 @@ test("⚠️ „Základná“ defines no role — every role falls back to the c
   }
 });
 
-test("⚠️ „Živá“ has a light and a dark form, each with its own hue for every role, none a state's", () => {
-  for (const selector of ['html[data-theme="ziva"]', 'html.dark[data-theme="ziva"]']) {
+test("⚠️ „Tlmené“ has a light and a dark form, each with its own hue for every role, none a state's", () => {
+  for (const selector of ['html[data-theme="tlmene"]', 'html.dark[data-theme="tlmene"]']) {
     const colours = block(selector);
     const roles = ROLES.map((role) => colours[`--color-role-${role}`]);
     assert.ok(roles.every(Boolean), `${selector}: a role without its colour`);
@@ -119,15 +134,15 @@ function hueOf(hex) {
 }
 const apart = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
-test("⚠️ in „Živá“ a role with a hue is at least 35° from the link, the states and every other hued role", () => {
+test("⚠️ in „Tlmené“ a role with a hue is at least 35° from the link, the states and every other hued role", () => {
   // v0.47.1 — the review of every page of the cockpit (06.12.2026): an orange date read as part of the amber warning
   // under it, a pink version as part of the red error beside it, a purple name as a link.
-  for (const selector of ['html[data-theme="ziva"]', 'html.dark[data-theme="ziva"]']) {
+  for (const selector of ['html[data-theme="tlmene"]', 'html.dark[data-theme="tlmene"]']) {
     const colours = block(selector);
     const hued = ["name", "version", "time", "code", "number", "heading"]
       .map((role) => ({ role, ...hueOf(colours[`--color-role-${role}`]) }))
       .filter((c) => c.chroma >= 0.2);
-    assert.ok(hued.length >= 2, `${selector}: Živá must colour something`);
+    assert.ok(hued.length >= 2, `${selector}: Tlmené must colour something`);
     const others = [
       ["link", colours["--color-role-link"]],
       ...["success", "error", "warning", "info"].map((s) => [s, colours[`--color-status-${s}`]]),

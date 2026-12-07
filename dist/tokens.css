@@ -207,8 +207,8 @@ html.dark {
  *
  * Text is coloured by what it IS, not only by how important it is: `text-role-name` (a customer, a project, a person),
  * `-version`, `-time` (a date and a time), `-code` (a path, an identifier), `-number` (a count, an amount), `-heading`
- * (the head of a column) and `-link`. A role variable is defined by a theme only; „Základná“ (no `data-theme`, or
- * `zakladna`) defines none, so every role falls back to the colour that place had — nothing changes there. „Živá“ gives
+ * (the head of a column) and `-link`. A role variable is defined by a theme only; „Šedé“ (no `data-theme`, or
+ * `sede`) defines none, so every role falls back to the colour that place had — nothing changes there. „Tlmené“ gives
  * a name, a version and a link each a hue of its own, far from the states', and a date, a number, a code and a heading
  * a stronger neutral; states keep soft bands with strong words. A theme has a light and a dark form; a new theme is one
  * more pair of blocks here and one entry in `themes.ts`. */
@@ -234,8 +234,8 @@ html.dark {
   color: var(--color-role-link, var(--color-text-link));
 }
 
-/* Živá — light. */
-html[data-theme="ziva"] {
+/* Tlmené (v0.47 „Živá“, renamed in v0.48.0 — DEV-656) — light. */
+html[data-theme="tlmene"] {
   /* v0.47.1 — a hue only for a name (blue), a version (purple) and a link (the brand violet), each at least 35° from
      the others and from every state; a date, a number, a code and a heading stand out by a stronger neutral. The first
      palette (v0.47.0) put an orange date above an amber warning, a pink version beside a red error and a purple name
@@ -264,8 +264,8 @@ html[data-theme="ziva"] {
   --color-status-info: #0a7f6f;
 }
 
-/* Živá — dark: the hues of a terminal like Claude Code's on the dark surfaces of „Základná“. */
-html.dark[data-theme="ziva"] {
+/* Tlmené — dark: soft hues on the dark surfaces of „Šedé“. */
+html.dark[data-theme="tlmene"] {
   --color-role-name: #6cb8ff;
   --color-role-version: #eaa2f5;
   --color-role-time: #c9d1d9;

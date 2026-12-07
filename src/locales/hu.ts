@@ -127,8 +127,8 @@ export const hu: Record<MessageKey, Message> = {
   "theme.light": "Világos mód",
   "theme.toDark": "Váltás sötét módra",
   "theme.toLight": "Váltás világos módra",
-  "theme.zakladna": "Alap",
-  "theme.ziva": "Élénk",
+  "theme.sede": "Szürke",
+  "theme.tlmene": "Visszafogott",
 
   "updates.none": "Még nincsenek frissítések.",
   "updates.subtitle": "Az egyes verziók újdonságai.",
