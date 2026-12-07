@@ -291,9 +291,11 @@ html.dark[data-theme="tlmene"] {
 
 /* Ostré (v0.48.0, DEV-657) — light. The Director, 07.12.2026, beside the cockpit in „Živá“ and Claude Code: „Je tam
    výrazný rozdiel, čo sa týka ostrosti farieb … Následne vytvoreme ostrejšie farby ako je to v Claude toto nazveme
-   "Ostré"“. Black text on white, saturated hues for the name (blue), the version (magenta), the link (violet) and the
-   code (olive), solid saturated bands. Every hued role at least 35° from the states and the other roles; every text
-   at least 4.5 : 1, the grey inside a band too — the tests hold it. */
+   "Ostré"“. Black text on white, saturated hues for the name (blue), the version (magenta) and the link (violet), a
+   pure red error, solid saturated bands. Every hued role at least 35° from the states and the other roles and 55° from
+   the error, none green; every text at least 4.5 : 1, the grey inside a band too — the tests hold it. v0.48.1: the
+   code is a strong neutral (a green path under „Zlyhalo“ read as success) and the error pure red (a coral error beside
+   a magenta version read as one) — the independent review of every page of the cockpit. */
 html[data-theme="ostre"] {
   --color-canvas: #ffffff;
   --color-surface: #ffffff;
@@ -312,7 +314,7 @@ html[data-theme="ostre"] {
   --color-role-name: #0a46ff;
   --color-role-version: #b000b0;
   --color-role-time: #2b2b2b;
-  --color-role-code: #437000;
+  --color-role-code: #3d3d3d;
   --color-role-number: #000000;
   --color-role-heading: #141414;
   --color-role-link: #6a1ee6;
@@ -320,17 +322,17 @@ html[data-theme="ostre"] {
 
   --color-state-success-bg: #b8f5c8;
   --color-state-success-fg: #00661f;
-  --color-state-warning-bg: #ffe066;
-  --color-state-warning-fg: #6b4700;
-  --color-state-error-bg: #ffc2c7;
-  --color-state-error-fg: #a8001c;
+  --color-state-warning-bg: #ffe680;
+  --color-state-warning-fg: #8a5a00;
+  --color-state-error-bg: #ffc7c2;
+  --color-state-error-fg: #b00000;
   --color-state-info-bg: #a8f0f8;
   --color-state-info-fg: #00616b;
   --color-state-muted-bg: #ebebeb;
   --color-state-muted-fg: #333333;
 
   --color-status-success: #007f29;
-  --color-status-error: #d9001b;
+  --color-status-error: #d90000;
   --color-status-warning: #946000;
   --color-status-info: #007a82;
 }
@@ -349,31 +351,31 @@ html.dark[data-theme="ostre"] {
 
   --color-text-primary: #ffffff;
   --color-text-secondary: #e0e0e0;
-  --color-text-muted: #b0b0b0;
+  --color-text-muted: #bdbdbd;
   --color-text-inverse: #0a0a0a;
 
   --color-role-name: #5585ff;
   --color-role-version: #f04bf0;
   --color-role-time: #d9d9d9;
-  --color-role-code: #a6e84a;
+  --color-role-code: #c8c8c8;
   --color-role-number: #ffffff;
   --color-role-heading: #f2f2f2;
   --color-role-link: #a978ff;
   --color-text-link: #a978ff;
 
-  --color-state-success-bg: #0a4a1e;
+  --color-state-success-bg: #0b5621;
   --color-state-success-fg: #3ee07a;
-  --color-state-warning-bg: #4d3800;
+  --color-state-warning-bg: #614600;
   --color-state-warning-fg: #ffcc33;
-  --color-state-error-bg: #5c0a12;
-  --color-state-error-fg: #ff6b7a;
-  --color-state-info-bg: #004a55;
+  --color-state-error-bg: #6b0d0d;
+  --color-state-error-fg: #ff7a7a;
+  --color-state-info-bg: #00466b;
   --color-state-info-fg: #38eef5;
   --color-state-muted-bg: #2e2e2e;
   --color-state-muted-fg: #d9d9d9;
 
   --color-status-success: #3ee07a;
-  --color-status-error: #ff5c6c;
+  --color-status-error: #ff4545;
   --color-status-warning: #ffc21a;
   --color-status-info: #20e0e8;
 }

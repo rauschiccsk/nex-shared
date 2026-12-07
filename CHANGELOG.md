@@ -18,6 +18,13 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.48.1
+- `[oprava]` `[vzhľad]` **Ostré nemýli farbou** (DEV-657). Nezávislá previerka všetkých obrazoviek kokpitu v Ostrých
+  našla zelenú cestu (commit pod „Zlyhalo“) čítanú ako úspech a purpurovú verziu vedľa koralovej chyby čítanú ako jedno.
+  Kód je teraz výrazná neutrálna farba, chyba čisto červená; tmavé pásy stavov sú sýtejšie a varovanie vo svetlej
+  podobe výraznejšie. Skúška stráži vo všetkých farebných témach, že žiadna farebná úloha nie je zelená a každá je
+  aspoň 55° od chyby. Šedé a Tlmené sa nemenia.
+
 ## v0.48.0
 - `[vzhľad]` `[API]` **Témy sa volajú Šedé, Tlmené a Ostré** (DEV-656). „Základná“ je „Šedé“ a „Živá“ je „Tlmené“ —
   ich farby sa nemenia (anglicky Grey a Muted, maďarsky Szürke a Visszafogott). Slová tém sú `sede`, `tlmene`, `ostre`;

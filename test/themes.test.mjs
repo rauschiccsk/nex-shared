@@ -159,6 +159,21 @@ test("⚠️ in every colour theme a role with a hue is at least 35° from the l
   }
 });
 
+// DEV-657 — the independent review of every page of the cockpit in „Ostré“ (07.12.2026): a magenta version beside a coral
+// error read as one pink cluster, and a green path (a commit under „Zlyhalo“) read as success.
+test("⚠️ in every colour theme the error is at least 55° from every hued role and no role is green", () => {
+  for (const selector of COLOURED) {
+    const colours = block(selector);
+    const error = hueOf(colours["--color-status-error"]).hue;
+    for (const role of ["name", "version", "time", "code", "number", "heading", "link"]) {
+      const { hue, chroma } = hueOf(colours[`--color-role-${role}`]);
+      if (chroma < 0.2) continue;
+      assert.ok(apart(hue, error) >= 55, `${selector}: ${role} is ${Math.round(apart(hue, error))}° from the error`);
+      assert.ok(hue < 60 || hue > 180, `${selector}: ${role} is green (${Math.round(hue)}°) — green says success`);
+    }
+  }
+});
+
 /** WCAG relative luminance and contrast of two #rrggbb colours. */
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
