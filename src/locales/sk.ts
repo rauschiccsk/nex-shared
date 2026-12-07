@@ -135,6 +135,7 @@ export const sk = {
   "theme.toLight": "Prepnúť na svetlý režim",
   "theme.sede": "Šedé",
   "theme.tlmene": "Tlmené",
+  "theme.ostre": "Ostré",
 
   "updates.none": "Zatiaľ žiadne aktualizácie.",
   "updates.subtitle": "Čo je nové v jednotlivých verziách.",

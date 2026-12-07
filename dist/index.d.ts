@@ -354,6 +354,8 @@ declare function ThemeToggle({ theme, onToggle, toLightLabel, toDarkLabel, toLig
  * v0.48.0 (DEV-656) — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“ and „názvy budú:
  * "Šedé", "Tlmené", "Ostré"“. „Základná“ is „Šedé“ and „Živá“ is „Tlmené“, their colours unchanged; the words the apps
  * kept before (`zakladna`, `ziva`) read as the theme they became (`LEGACY_THEMES`), so nobody's choice is lost.
+ * v0.48.0 (DEV-657) — „Ostré“: the saturated colours of Claude Code on black and white („Následne vytvoreme ostrejšie
+ * farby ako je to v Claude toto nazveme "Ostré"“).
  */
 interface ThemeOption {
     readonly id: string;
@@ -366,6 +368,9 @@ declare const THEMES: readonly [{
 }, {
     readonly id: "tlmene";
     readonly label: "theme.tlmene";
+}, {
+    readonly id: "ostre";
+    readonly label: "theme.ostre";
 }];
 type ThemeId = (typeof THEMES)[number]["id"];
 declare const DEFAULT_THEME: ThemeId;
@@ -1214,6 +1219,7 @@ declare const sk: {
     "theme.toLight": string;
     "theme.sede": string;
     "theme.tlmene": string;
+    "theme.ostre": string;
     "updates.none": string;
     "updates.subtitle": string;
     "updates.subtitleFor": string;

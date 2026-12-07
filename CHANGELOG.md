@@ -18,6 +18,17 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.48.0
+- `[vzhľad]` `[API]` **Témy sa volajú Šedé, Tlmené a Ostré** (DEV-656). „Základná“ je „Šedé“ a „Živá“ je „Tlmené“ —
+  ich farby sa nemenia (anglicky Grey a Muted, maďarsky Szürke a Visszafogott). Slová tém sú `sede`, `tlmene`, `ostre`;
+  slová `zakladna` a `ziva`, ktoré aplikácie uložili pred premenovaním, `themeOf` číta ako Šedé a Tlmené, takže nikto
+  o svoju voľbu nepríde. Aplikácia, ktorá v kóde či skúškach menuje staré slovo, ho premenuje.
+- `[nové]` `[vzhľad]` **Téma Ostré** (DEV-657) — sýte farby ako v Claude Code. V tmavej podobe takmer čierne neutrálne
+  plochy, čisto biely text, sýta modrá pre názov, purpurová pre verziu, fialová pre odkaz, olivovozelená pre kód a plné
+  sýte pásy stavov s jasnými slovami; vo svetlej podobe čierny text na bielom s tými istými odtieňmi. Každý odtieň je
+  aspoň 35° od stavov aj od ostatných, každý text aspoň 4,5 : 1 (aj sivý v páse) a názov, verzia aj odkaz sú sýtejšie
+  než v Tlmených — strážia to skúšky. Anglicky Vivid, maďarsky Élénk.
+
 ## v0.47.1
 - `[oprava]` `[vzhľad]` **Živá nemýli farbou** (DEV-643). Nezávislá previerka všetkých obrazoviek kokpitu našla tri
   dvojice, ktoré sa čítali ako jedno: oranžový dátum nad žltým varovaním, ružová verzia vedľa červenej chyby a fialový

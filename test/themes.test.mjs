@@ -41,7 +41,7 @@ function block(selector) {
 test("„Šedé“ is the default and a word the list does not know reads as it", () => {
   assert.deepEqual(
     THEMES.map((t) => t.id),
-    ["sede", "tlmene"],
+    ["sede", "tlmene", "ostre"],
   );
   assert.equal(DEFAULT_THEME, "sede");
   assert.equal(themeOf("tlmene"), "tlmene");
@@ -73,11 +73,11 @@ test("the theme goes on the page as data-theme on <html>", () => {
 test("the picker offers every theme by its name in the app's language, the person's chosen", () => {
   const sk = render(h(ThemePicker, { theme: "tlmene", onChange: () => {} }));
   assert.match(sk, /<select aria-label="Téma"/);
-  assert.match(sk, /<option value="sede">Šedé<\/option><option value="tlmene" selected="">Tlmené<\/option>/);
+  assert.match(sk, /<option value="sede">Šedé<\/option><option value="tlmene" selected="">Tlmené<\/option><option value="ostre">Ostré<\/option>/);
   const en = render(h(ThemePicker, { theme: "neon", onChange: () => {} }), "en");
-  assert.match(en, /<option value="sede" selected="">Grey<\/option><option value="tlmene">Muted<\/option>/);
+  assert.match(en, /<option value="sede" selected="">Grey<\/option><option value="tlmene">Muted<\/option><option value="ostre">Vivid<\/option>/);
   const hu = render(h(ThemePicker, { theme: "sede", onChange: () => {} }), "hu");
-  assert.match(hu, /<option value="sede" selected="">Szürke<\/option><option value="tlmene">Visszafogott<\/option>/);
+  assert.match(hu, /<option value="sede" selected="">Szürke<\/option><option value="tlmene">Visszafogott<\/option><option value="ostre">Élénk<\/option>/);
 });
 
 test("Moje konto offers the same choice when the app keeps it", () => {
@@ -110,8 +110,12 @@ test("⚠️ „Šedé“ defines no role — every role falls back to the colou
   }
 });
 
-test("⚠️ „Tlmené“ has a light and a dark form, each with its own hue for every role, none a state's", () => {
-  for (const selector of ['html[data-theme="tlmene"]', 'html.dark[data-theme="tlmene"]']) {
+/** Every theme that colours text — all but „Šedé“ — in its light and its dark form. */
+const COLOURED = THEMES.filter((t) => t.id !== DEFAULT_THEME).flatMap((t) => [`html[data-theme="${t.id}"]`, `html.dark[data-theme="${t.id}"]`]);
+
+test("⚠️ every colour theme has a light and a dark form, each with its own colour for every role, none a state's", () => {
+  assert.equal(COLOURED.length, 4);
+  for (const selector of COLOURED) {
     const colours = block(selector);
     const roles = ROLES.map((role) => colours[`--color-role-${role}`]);
     assert.ok(roles.every(Boolean), `${selector}: a role without its colour`);
@@ -134,15 +138,15 @@ function hueOf(hex) {
 }
 const apart = (a, b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
 
-test("⚠️ in „Tlmené“ a role with a hue is at least 35° from the link, the states and every other hued role", () => {
+test("⚠️ in every colour theme a role with a hue is at least 35° from the link, the states and every other hued role", () => {
   // v0.47.1 — the review of every page of the cockpit (06.12.2026): an orange date read as part of the amber warning
   // under it, a pink version as part of the red error beside it, a purple name as a link.
-  for (const selector of ['html[data-theme="tlmene"]', 'html.dark[data-theme="tlmene"]']) {
+  for (const selector of COLOURED) {
     const colours = block(selector);
     const hued = ["name", "version", "time", "code", "number", "heading"]
       .map((role) => ({ role, ...hueOf(colours[`--color-role-${role}`]) }))
       .filter((c) => c.chroma >= 0.2);
-    assert.ok(hued.length >= 2, `${selector}: Tlmené must colour something`);
+    assert.ok(hued.length >= 2, `${selector}: a colour theme must colour something`);
     const others = [
       ["link", colours["--color-role-link"]],
       ...["success", "error", "warning", "info"].map((s) => [s, colours[`--color-status-${s}`]]),
@@ -151,6 +155,65 @@ test("⚠️ in „Tlmené“ a role with a hue is at least 35° from the link, 
       for (const other of [...others, ...hued.filter((h) => h !== role).map((h) => ({ name: h.role, hue: h.hue }))]) {
         assert.ok(apart(role.hue, other.hue) >= 35, `${selector}: ${role.role} is ${Math.round(apart(role.hue, other.hue))}° from ${other.name}`);
       }
+    }
+  }
+});
+
+/** WCAG relative luminance and contrast of two #rrggbb colours. */
+function luminance(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+const OSTRE = ['html[data-theme="ostre"]', 'html.dark[data-theme="ostre"]'];
+const STATES = ["success", "error", "warning", "info"];
+
+// DEV-657 — the Director, 07.12.2026, beside the cockpit in „Živá“ and Claude Code: „Je tam výrazný rozdiel, čo sa týka
+// ostrosti farieb … Následne vytvoreme ostrejšie farby ako je to v Claude toto nazveme "Ostré"“.
+test("⚠️ „Ostré“ reads — every role, every state's word and the grey text inside a band at least 4.5 : 1", () => {
+  for (const selector of OSTRE) {
+    const c = block(selector);
+    for (const role of ROLES) {
+      for (const bg of ["canvas", "surface", "surface-elevated", "surface-hover"]) {
+        const ratio = contrast(c[`--color-role-${role}`], c[`--color-${bg}`]);
+        assert.ok(ratio >= 4.5, `${selector}: ${role} on ${bg} is ${ratio.toFixed(2)} : 1`);
+      }
+    }
+    for (const state of STATES) {
+      for (const fg of [`state-${state}-fg`, "text-primary", "text-secondary", "text-muted"]) {
+        const ratio = contrast(c[`--color-${fg}`], c[`--color-state-${state}-bg`]);
+        assert.ok(ratio >= 4.5, `${selector}: ${fg} on the ${state} band is ${ratio.toFixed(2)} : 1`);
+      }
+      for (const word of [`status-${state}`, `state-${state}-fg`]) {
+        const ratio = contrast(c[`--color-${word}`], c["--color-canvas"]);
+        assert.ok(ratio >= 4.5, `${selector}: ${word} on the canvas is ${ratio.toFixed(2)} : 1`);
+      }
+    }
+  }
+});
+
+test("⚠️ „Ostré“ is sharper than „Tlmené“ — solid bands, black and white, the name, the version and the link more saturated", () => {
+  for (const [form, ostre, tlmene] of [
+    ["light", 'html[data-theme="ostre"]', 'html[data-theme="tlmene"]'],
+    ["dark", 'html.dark[data-theme="ostre"]', 'html.dark[data-theme="tlmene"]'],
+  ]) {
+    const c = block(ostre);
+    const soft = block(tlmene);
+    for (const state of STATES) {
+      assert.match(c[`--color-state-${state}-bg`], /^#[0-9a-f]{6}$/, `${form}: the ${state} band is not solid`);
+    }
+    assert.equal(c["--color-text-primary"], form === "dark" ? "#ffffff" : "#000000", `${form}: text is not pure`);
+    for (const surface of ["canvas", "surface", "surface-elevated"]) {
+      const hex = c[`--color-${surface}`];
+      assert.ok(hex.slice(1, 3) === hex.slice(3, 5) && hex.slice(3, 5) === hex.slice(5, 7), `${form}: ${surface} ${hex} is tinted`);
+    }
+    if (form === "dark") assert.ok(luminance(c["--color-canvas"]) < luminance("#0e1116"), "dark: the canvas is not darker than Šedé's");
+    for (const role of ["name", "version", "link"]) {
+      const [sharp, muted] = [c, soft].map((colours) => hueOf(colours[`--color-role-${role}`]).chroma);
+      assert.ok(sharp > muted, `${form}: the ${role} of Ostré is not more saturated than Tlmené's`);
     }
   }
 });

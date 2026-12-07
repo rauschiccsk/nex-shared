@@ -15,6 +15,8 @@
  * v0.48.0 (DEV-656) — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“ and „názvy budú:
  * "Šedé", "Tlmené", "Ostré"“. „Základná“ is „Šedé“ and „Živá“ is „Tlmené“, their colours unchanged; the words the apps
  * kept before (`zakladna`, `ziva`) read as the theme they became (`LEGACY_THEMES`), so nobody's choice is lost.
+ * v0.48.0 (DEV-657) — „Ostré“: the saturated colours of Claude Code on black and white („Následne vytvoreme ostrejšie
+ * farby ako je to v Claude toto nazveme "Ostré"“).
  */
 
 export interface ThemeOption {
@@ -26,6 +28,7 @@ export interface ThemeOption {
 export const THEMES = [
   { id: "sede", label: "theme.sede" },
   { id: "tlmene", label: "theme.tlmene" },
+  { id: "ostre", label: "theme.ostre" },
 ] as const satisfies readonly ThemeOption[];
 
 export type ThemeId = (typeof THEMES)[number]["id"];

@@ -157,6 +157,7 @@ var en = {
   "theme.toLight": "Switch to light mode",
   "theme.sede": "Grey",
   "theme.tlmene": "Muted",
+  "theme.ostre": "Vivid",
   "updates.none": "No updates yet.",
   "updates.subtitle": "What is new in each version.",
   "updates.subtitleFor": "What is new in each version of {app}.",
@@ -317,6 +318,7 @@ var hu = {
   "theme.toLight": "V\xE1lt\xE1s vil\xE1gos m\xF3dra",
   "theme.sede": "Sz\xFCrke",
   "theme.tlmene": "Visszafogott",
+  "theme.ostre": "\xC9l\xE9nk",
   "updates.none": "M\xE9g nincsenek friss\xEDt\xE9sek.",
   "updates.subtitle": "Az egyes verzi\xF3k \xFAjdons\xE1gai.",
   "updates.subtitleFor": "{app}: az egyes verzi\xF3k \xFAjdons\xE1gai.",
@@ -485,6 +487,7 @@ var sk = {
   "theme.toLight": "Prepn\xFA\u0165 na svetl\xFD re\u017Eim",
   "theme.sede": "\u0160ed\xE9",
   "theme.tlmene": "Tlmen\xE9",
+  "theme.ostre": "Ostr\xE9",
   "updates.none": "Zatia\u013E \u017Eiadne aktualiz\xE1cie.",
   "updates.subtitle": "\u010Co je nov\xE9 v jednotliv\xFDch verzi\xE1ch.",
   "updates.subtitleFor": "\u010Co je nov\xE9 v jednotliv\xFDch verzi\xE1ch {app}.",
@@ -1228,7 +1231,8 @@ function ThemeToggle({
 // src/themes.ts
 var THEMES = [
   { id: "sede", label: "theme.sede" },
-  { id: "tlmene", label: "theme.tlmene" }
+  { id: "tlmene", label: "theme.tlmene" },
+  { id: "ostre", label: "theme.ostre" }
 ];
 var DEFAULT_THEME = "sede";
 var LEGACY_THEMES = { zakladna: "sede", ziva: "tlmene" };
