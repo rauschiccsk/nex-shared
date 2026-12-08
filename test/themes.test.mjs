@@ -4,7 +4,7 @@
 // a "svetlé" zostali tak ako sú, a aby bolo možné potom upresniť themu“ and „aby okrem v Nastaveniach bolo možné vybrať
 // theme aj vedľa režimu hore“.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { createElement as h } from "react";
@@ -237,4 +237,145 @@ test("the library's own texts take their role: the head of a table, the version"
   const table = render(h(DataTable, { columns: [{ key: "a", header: "Zákazník", render: () => "x" }], rows: [{ id: 1 }], getRowKey: (r) => r.id }));
   assert.match(table, /<tr class="[^"]*text-role-heading">/);
   assert.match(renderToStaticMarkup(h(Brand, { initials: "NM", name: "NEX Manager", version: "1.9.0" })), /text-role-version/);
+});
+
+// ── v0.50.0 (DEV-683) — every theme a whole palette ──────────────────────────────────────────────────────────────────
+// The Director, 08.12.2026, beside three screenshots of the cockpit in „Šedé“, „Tlmené“ and „Ostré“: „Medzi Šedým a
+// Stlmeným žiadny rozdiel, a Osté mení sa len farba pozadia. Veľký zmysel v tom takto nevidím.“ — „Tlmené“ set 19
+// colours (seven words and the states), „Ostré“ 34; neither the accent, and „Tlmené“ not a single surface or text.
+
+const GROUPS = {
+  surfaces: ["canvas", "surface", "surface-elevated", "surface-hover", "surface-active"],
+  borders: ["border-default", "border-strong", "border-subtle"],
+  text: ["text-primary", "text-secondary", "text-muted", "text-inverse", "text-link", "text-error"],
+  accent: ["accent-primary", "accent-primary-hover", "accent-primary-active", "accent-focus", "accent-text", "version-text"],
+  states: [
+    ...["success", "warning", "error", "info", "muted"].flatMap((s) => [`state-${s}-bg`, `state-${s}-fg`]),
+    ...STATES.map((s) => `status-${s}`),
+  ],
+  roles: ROLES.map((role) => `role-${role}`),
+  levels: ["level-1", "level-2", "level-3"],
+  decision: ["decision", "decision-solid", "decision-solid-hover"],
+  buttons: ["success-solid", "success-solid-hover", "danger-solid", "danger-solid-hover"],
+  ramp: [...["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map((step) => `primary-${step}`), "primary"],
+  categories: [1, 2, 3, 4, 5].flatMap((n) => [`category-${n}`, `category-${n}-solid`]),
+};
+const SEDE = { light: block("@theme"), dark: block("html.dark") };
+const THEMED = THEMES.filter((t) => t.id !== DEFAULT_THEME).flatMap((t) => [
+  ["light", `html[data-theme="${t.id}"]`],
+  ["dark", `html.dark[data-theme="${t.id}"]`],
+]);
+
+test("⚠️ every theme but „Šedé“ sets every colour of every group, in its light and its dark form", () => {
+  assert.equal(THEMED.length, 4);
+  for (const [, selector] of THEMED) {
+    const colours = block(selector);
+    for (const [group, names] of Object.entries(GROUPS)) {
+      const missing = names.filter((name) => !colours[`--color-${name}`]);
+      assert.deepEqual(missing, [], `${selector}: ${group} without ${missing.join(", ")}`);
+    }
+  }
+});
+
+test("⚠️ „Šedé“ sets every colour but the roles — the levels, the decision and the categories as those places had them", () => {
+  for (const [form, colours] of Object.entries(SEDE)) {
+    for (const [group, names] of Object.entries(GROUPS)) {
+      if (group === "roles") continue;
+      if (group === "ramp" && form === "dark") continue; // Šedé's violet ramp is one for both modes (`@theme`)
+      const missing = names.filter((name) => !colours[`--color-${name}`]);
+      assert.deepEqual(missing, [], `Šedé ${form}: ${group} without ${missing.join(", ")}`);
+    }
+  }
+  assert.deepEqual(
+    GROUPS.levels.map((name) => SEDE.dark[`--color-${name}`]),
+    ["#d8b4fe", "#fde047", "#93c5fd"],
+    "the plan of the cockpit in Šedé — purple, yellow, blue, as it was",
+  );
+});
+
+test("⚠️ every theme differs from „Šedé“ at first glance — its canvas, its text, its accent and something in every group", () => {
+  for (const [form, selector] of THEMED) {
+    const colours = block(selector);
+    const sede = SEDE[form];
+    for (const name of ["canvas", "text-primary", "accent-primary"]) {
+      assert.notEqual(colours[`--color-${name}`], sede[`--color-${name}`], `${selector}: ${name} is Šedé's`);
+    }
+    for (const [group, names] of Object.entries(GROUPS)) {
+      if (group === "roles") continue; // Šedé has none — every role of a theme is its own
+      // A colour Šedé sets once for both modes (its ramp, in `@theme`) is compared with that one.
+      const own = names.filter((name) => colours[`--color-${name}`] !== (sede[`--color-${name}`] ?? SEDE.light[`--color-${name}`]));
+      assert.ok(own.length > 0, `${selector}: ${group} is all Šedé's`);
+    }
+  }
+});
+
+test("⚠️ every theme but „Šedé“ reads — each word at least 4.5 : 1 on each surface, white on its buttons too", () => {
+  const words = [
+    "text-primary",
+    "text-secondary",
+    "text-muted",
+    "text-link",
+    "text-error",
+    "accent-text",
+    ...GROUPS.roles,
+    ...GROUPS.levels,
+    "decision",
+    ...[1, 2, 3, 4, 5].map((n) => `category-${n}`),
+    ...STATES.map((s) => `status-${s}`),
+    ...STATES.map((s) => `state-${s}-fg`),
+  ];
+  for (const [, selector] of THEMED) {
+    const c = block(selector);
+    for (const word of words) {
+      for (const bg of ["canvas", "surface", "surface-elevated", "surface-hover"]) {
+        const ratio = contrast(c[`--color-${word}`], c[`--color-${bg}`]);
+        assert.ok(ratio >= 4.5, `${selector}: ${word} on ${bg} is ${ratio.toFixed(2)} : 1`);
+      }
+    }
+    // The apps' buttons are `bg-primary-600 hover:bg-primary-500` under white text.
+    const buttons = ["accent-primary", "accent-primary-hover", "accent-primary-active", "decision-solid", "decision-solid-hover", ...GROUPS.buttons];
+    for (const button of [...buttons, "primary-600", "primary-500"]) {
+      const ratio = contrast("#ffffff", c[`--color-${button}`]);
+      assert.ok(ratio >= 4.5, `${selector}: white on ${button} is ${ratio.toFixed(2)} : 1`);
+    }
+    // A word of the ramp: `text-primary-700` in light, `dark:text-primary-400` in dark.
+    const word = selector.startsWith("html.dark") ? "primary-400" : "primary-700";
+    for (const bg of ["canvas", "surface", "surface-elevated", "surface-hover"]) {
+      const ratio = contrast(c[`--color-${word}`], c[`--color-${bg}`]);
+      assert.ok(ratio >= 4.5, `${selector}: ${word} on ${bg} is ${ratio.toFixed(2)} : 1`);
+    }
+  }
+});
+
+test("⚠️ in every theme the levels of a tree are 35° apart and the categories 30°", () => {
+  for (const [selector, c] of [["Šedé light", SEDE.light], ["Šedé dark", SEDE.dark], ...THEMED.map(([, s]) => [s, block(s)])]) {
+    for (const [names, least] of [
+      [GROUPS.levels, 35],
+      [[1, 2, 3, 4, 5].map((n) => `category-${n}`), 30],
+    ]) {
+      const hues = names.map((name) => ({ name, hue: hueOf(c[`--color-${name}`]).hue }));
+      for (const a of hues) {
+        for (const b of hues.filter((h) => h !== a)) {
+          assert.ok(apart(a.hue, b.hue) >= least, `${selector}: ${a.name} is ${Math.round(apart(a.hue, b.hue))}° from ${b.name}`);
+        }
+      }
+    }
+  }
+});
+
+// The independent review of the three themes (08.12.2026): in „Tlmené“ and „Ostré“ the teal dot of „prebieha“ (info)
+// read as the green of „v poriadku“ (success) — 34° apart in „Tlmené“ light.
+test("⚠️ in every theme success and info are at least 55° apart — „v poriadku“ never reads as „prebieha“", () => {
+  for (const [selector, c] of [["Šedé light", SEDE.light], ["Šedé dark", SEDE.dark], ...THEMED.map(([, s]) => [s, block(s)])]) {
+    for (const [a, b] of [["status-success", "status-info"], ["state-success-fg", "state-info-fg"]]) {
+      const gap = apart(hueOf(c[`--color-${a}`]).hue, hueOf(c[`--color-${b}`]).hue);
+      assert.ok(gap >= 55, `${selector}: ${a} is ${Math.round(gap)}° from ${b}`);
+    }
+  }
+});
+
+test("⚠️ the library's own words in the accent take its word colour, not the button's", () => {
+  const sources = readdirSync(new URL("../src/", import.meta.url)).filter((f) => f.endsWith(".tsx"));
+  const found = sources.filter((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").includes("text-[var(--color-accent-primary)]"));
+  assert.deepEqual(found, []);
 });

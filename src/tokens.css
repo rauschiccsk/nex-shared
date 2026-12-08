@@ -117,9 +117,35 @@
   --color-accent-primary-hover: #4a3dc0; /* primary-700 */
   --color-accent-primary-active: #3c3299; /* primary-800 */
   --color-accent-focus: #6d5efc; /* primary-500 — focus ring */
+  --color-accent-text: #5b4ce0; /* v0.50.0 (DEV-683) — the accent as a word on a surface (an active menu item, a link-like label): readable 4.5 : 1 */
 
   /* === Version text (header version chip) === */
   --color-version-text: #7c6ffb; /* violet — light */
+
+  /* === v0.50.0 (DEV-683) — colours by meaning on the big parts of a screen, in every theme. In „Šedé“ the colours
+     those places had: the levels of a tree (epic, feature, task of the cockpit's plan — purple, yellow, blue), the
+     Manažér's decision (purple; the solid one under white text), and five categories to tell items apart (amber, green,
+     purple, rose, cyan; the solid one for a band and its edge). === */
+  --color-level-1: #7e22ce; /* purple-700 */
+  --color-level-2: #a16207; /* yellow-700 */
+  --color-level-3: #1d4ed8; /* blue-700 */
+  --color-decision: #7e22ce; /* purple-700 */
+  --color-decision-solid: #9333ea; /* purple-600 */
+  --color-decision-solid-hover: #a855f7; /* purple-500 */
+  --color-success-solid: #15803d; /* v0.50.0 (DEV-683) — a solid button under white text: success (green-700), danger (red-600) */
+  --color-success-solid-hover: #16a34a;
+  --color-danger-solid: #dc2626;
+  --color-danger-solid-hover: #b91c1c;
+  --color-category-1: #b45309; /* amber-700 */
+  --color-category-2: #15803d; /* green-700 */
+  --color-category-3: #7e22ce; /* purple-700 */
+  --color-category-4: #be123c; /* rose-700 */
+  --color-category-5: #0e7490; /* cyan-700 */
+  --color-category-1-solid: #d97706; /* amber-600 */
+  --color-category-2-solid: #16a34a; /* green-600 */
+  --color-category-3-solid: #9333ea; /* purple-600 */
+  --color-category-4-solid: #e11d48; /* rose-600 */
+  --color-category-5-solid: #0891b2; /* cyan-600 */
 
   /* === Status (light) === */
   --color-state-success-bg: #dcfce7; /* green-100 */
@@ -177,8 +203,31 @@ html.dark {
   --color-accent-primary-hover: #8b7ffd; /* primary-400 */
   --color-accent-primary-active: #5b4ce0; /* primary-600 */
   --color-accent-focus: #8b7ffd; /* primary-400 — focus ring */
+  --color-accent-text: #8b7ffd;
 
   --color-version-text: #b5a8fe; /* violet — dark */
+
+  /* v0.50.0 (DEV-683) — the levels, the Manažér's decision and the categories as those places had them in dark. */
+  --color-level-1: #d8b4fe; /* purple-300 */
+  --color-level-2: #fde047; /* yellow-300 */
+  --color-level-3: #93c5fd; /* blue-300 */
+  --color-decision: #c084fc; /* purple-400 */
+  --color-decision-solid: #9333ea; /* purple-600 */
+  --color-decision-solid-hover: #a855f7; /* purple-500 */
+  --color-success-solid: #15803d;
+  --color-success-solid-hover: #16a34a;
+  --color-danger-solid: #dc2626;
+  --color-danger-solid-hover: #b91c1c;
+  --color-category-1: #fbbf24; /* amber-400 */
+  --color-category-2: #4ade80; /* green-400 */
+  --color-category-3: #c084fc; /* purple-400 */
+  --color-category-4: #fb7185; /* rose-400 */
+  --color-category-5: #22d3ee; /* cyan-400 */
+  --color-category-1-solid: #d97706;
+  --color-category-2-solid: #16a34a;
+  --color-category-3-solid: #9333ea;
+  --color-category-4-solid: #e11d48;
+  --color-category-5-solid: #0891b2;
 
   --color-state-success-bg: rgb(34 197 94 / 0.15);
   --color-state-success-fg: #86efac;
@@ -211,7 +260,12 @@ html.dark {
  * `sede`) defines none, so every role falls back to the colour that place had — nothing changes there. „Tlmené“ gives
  * a name, a version and a link each a hue of its own, far from the states', and a date, a number, a code and a heading
  * a stronger neutral; states keep soft bands with strong words. A theme has a light and a dark form; a new theme is one
- * more pair of blocks here and one entry in `themes.ts`. */
+ * more pair of blocks here and one entry in `themes.ts`.
+ *
+ * v0.50.0 (DEV-683) — a theme is a whole palette: its surfaces, borders, text, accent, states, roles, the levels of a
+ * tree, the Manažér's decision and the categories (the groups of `test/themes.test.mjs`), each word at least 4.5 : 1.
+ * The Director, 08.12.2026, beside the cockpit in the three themes: „Medzi Šedým a Stlmeným žiadny rozdiel, a Osté
+ * mení sa len farba pozadia. Veľký zmysel v tom takto nevidím.“ „Šedé“ keeps every colour it had. */
 @utility text-role-name {
   color: var(--color-role-name, var(--color-text-primary));
 }
@@ -236,6 +290,66 @@ html.dark {
 
 /* Tlmené (v0.47 „Živá“, renamed in v0.48.0 — DEV-656) — light. */
 html[data-theme="tlmene"] {
+  /* v0.50.0 (DEV-683) — a whole palette, not seven words: the Director, 08.12.2026, beside the cockpit in the three
+     themes: „Medzi Šedým a Stlmeným žiadny rozdiel … Veľký zmysel v tom takto nevidím.“ Lavender-tinted surfaces, an
+     ink-blue text, a soft indigo accent; the levels, the decision and the categories in soft hues. */
+  --color-canvas: #e9ebf5;
+  --color-surface: #f3f4fa;
+  --color-surface-elevated: #fafbfe;
+  --color-surface-hover: #e1e4f2;
+  --color-surface-active: #d4d9ee;
+  --color-border-default: #cbd0e6;
+  --color-border-strong: #8088ad;
+  --color-border-subtle: #e1e4f2;
+
+  --color-text-primary: #1f2335;
+  --color-text-secondary: #3b4262;
+  --color-text-muted: #50577a;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #5b4ce0;
+  --color-text-error: #a40e26;
+
+  --color-accent-primary: #4a62b8;
+  --color-accent-primary-hover: #3d509a;
+  --color-accent-primary-active: #33427c;
+  --color-accent-focus: #5a70c8;
+  --color-accent-text: #3d509a;
+  /* v0.50.0 (DEV-683) — its own primary ramp: the apps paint their buttons with it (`bg-primary-600`, `hover:bg-primary-500`), so a theme without one kept the violet of „Šedé“ on every button. */
+  --color-primary-50: #eef1fb;
+  --color-primary-100: #dfe5f8;
+  --color-primary-200: #c3cdf1;
+  --color-primary-300: #a3b3ea;
+  --color-primary-400: #8fa3ec;
+  --color-primary-500: #5a70c8;
+  --color-primary-600: #4a62b8;
+  --color-primary-700: #3d509a;
+  --color-primary-800: #33427c;
+  --color-primary-900: #2b3863;
+  --color-primary-950: #1b2340;
+  --color-primary: #5a70c8;
+  --color-version-text: #a21caf;
+
+  --color-level-1: #6b3fb0;
+  --color-level-2: #7d5400;
+  --color-level-3: #2c55b0;
+  --color-decision: #6b3fb0;
+  --color-decision-solid: #6b3fb0;
+  --color-decision-solid-hover: #5a329a;
+  --color-success-solid: #2f7034;
+  --color-success-solid-hover: #265c2a;
+  --color-danger-solid: #b3263a;
+  --color-danger-solid-hover: #962032;
+  --color-category-1: #865b12;
+  --color-category-2: #3b6e1c;
+  --color-category-3: #6b3fb0;
+  --color-category-4: #ab2b4c;
+  --color-category-5: #0b6585;
+  --color-category-1-solid: #865b12;
+  --color-category-2-solid: #3b6e1c;
+  --color-category-3-solid: #6b3fb0;
+  --color-category-4-solid: #ab2b4c;
+  --color-category-5-solid: #0b6585;
+
   /* v0.47.1 — a hue only for a name (blue), a version (purple) and a link (the brand violet), each at least 35° from
      the others and from every state; a date, a number, a code and a heading stand out by a stronger neutral. The first
      palette (v0.47.0) put an orange date above an amber warning, a pink version beside a red error and a purple name
@@ -249,41 +363,105 @@ html[data-theme="tlmene"] {
   --color-role-link: #5b4ce0;
 
   /* Soft bands, strong words: small grey text inside a band stays readable. */
-  --color-state-success-bg: #dafbe1;
-  --color-state-success-fg: #116329;
+  --color-state-success-bg: #e3f2d3;
+  --color-state-success-fg: #2f5d14;
   --color-state-warning-bg: #fff8c5;
   --color-state-warning-fg: #7d4e00;
   --color-state-error-bg: #ffebe9;
   --color-state-error-fg: #a40e26;
   --color-state-info-bg: #d4f5ee;
   --color-state-info-fg: #055d52;
+  --color-state-muted-bg: #e1e4f2;
+  --color-state-muted-fg: #3b4262;
 
-  --color-status-success: #1a7f37;
-  --color-status-error: #cf222e;
-  --color-status-warning: #9a6700;
-  --color-status-info: #0a7f6f;
+  /* v0.50.0 — a shade darker, so each word reads on the tinted surfaces too (4.5 : 1); the success a yellow-green, so
+     it never reads as the teal of „prebieha“ (info) — the independent review, 08.12.2026. */
+  --color-status-success: #3b6e1c;
+  --color-status-error: #c4202b;
+  --color-status-warning: #8a5c00;
+  --color-status-info: #08705f;
 }
 
 /* Tlmené — dark: soft hues on the dark surfaces of „Šedé“. */
 html.dark[data-theme="tlmene"] {
+  /* v0.50.0 (DEV-683) — a soft indigo night, lighter than Šedé's near-black so it shows at first glance: tinted
+     surfaces, lavender text, a soft indigo accent. */
+  --color-canvas: #1f2335;
+  --color-surface: #24283b;
+  --color-surface-elevated: #292e42;
+  --color-surface-hover: #2f354d;
+  --color-surface-active: #3b4261;
+  --color-border-default: #3b4261;
+  --color-border-strong: #737aa2;
+  --color-border-subtle: #292e42;
+
+  --color-text-primary: #c0caf5;
+  --color-text-secondary: #a9b1d6;
+  --color-text-muted: #9aa3cc;
+  --color-text-inverse: #1f2335;
+  --color-text-link: #a199ff;
+  --color-text-error: #ffa198;
+
+  --color-accent-primary: #4a62b8;
+  --color-accent-primary-hover: #5a70c8;
+  --color-accent-primary-active: #3d509a;
+  --color-accent-focus: #8fa3ec;
+  --color-accent-text: #8fa3ec;
+  --color-primary-50: #eef1fb;
+  --color-primary-100: #dfe5f8;
+  --color-primary-200: #c3cdf1;
+  --color-primary-300: #a3b3ea;
+  --color-primary-400: #8fa3ec;
+  --color-primary-500: #5a70c8;
+  --color-primary-600: #4a62b8;
+  --color-primary-700: #3d509a;
+  --color-primary-800: #33427c;
+  --color-primary-900: #2b3863;
+  --color-primary-950: #1b2340;
+  --color-primary: #5a70c8;
+  --color-version-text: #eaa2f5;
+
+  --color-level-1: #bb9af7;
+  --color-level-2: #e0af68;
+  --color-level-3: #7aa2f7;
+  --color-decision: #bb9af7;
+  --color-decision-solid: #7a52c7;
+  --color-decision-solid-hover: #6a45b3;
+  --color-success-solid: #3d7a3a;
+  --color-success-solid-hover: #346a32;
+  --color-danger-solid: #b8334a;
+  --color-danger-solid-hover: #a02c40;
+  --color-category-1: #e0af68;
+  --color-category-2: #9ece6a;
+  --color-category-3: #bb9af7;
+  --color-category-4: #f7768e;
+  --color-category-5: #7dcfff;
+  --color-category-1-solid: #e0af68;
+  --color-category-2-solid: #9ece6a;
+  --color-category-3-solid: #bb9af7;
+  --color-category-4-solid: #f7768e;
+  --color-category-5-solid: #7dcfff;
+
   --color-role-name: #6cb8ff;
   --color-role-version: #eaa2f5;
   --color-role-time: #c9d1d9;
   --color-role-code: #b1bac4;
   --color-role-number: #f0f6fc;
   --color-role-heading: #e6edf3;
-  --color-role-link: #8b7ffd;
+  --color-role-link: #a199ff; /* v0.50.0 — #8b7ffd read 4.19 : 1 on the hover surface */
 
-  --color-state-success-bg: rgb(46 160 67 / 0.2);
-  --color-state-success-fg: #7ee787;
+  --color-state-success-bg: rgb(158 206 106 / 0.18);
+  --color-state-success-fg: #b5dd8a;
   --color-state-warning-bg: rgb(210 153 34 / 0.2);
   --color-state-warning-fg: #f2cc60;
   --color-state-error-bg: rgb(248 81 73 / 0.2);
   --color-state-error-fg: #ffa198;
   --color-state-info-bg: rgb(52 196 166 / 0.18);
   --color-state-info-fg: #6ee7c8;
+  --color-state-muted-bg: #3b4261;
+  --color-state-muted-fg: #c0caf5;
 
-  --color-status-success: #56d364;
+  --color-status-success: #9ece6a; /* v0.50.0 — a yellow-green, far from the teal of info */
   --color-status-error: #ff7b72;
   --color-status-warning: #e3b341;
   --color-status-info: #34c4a6;
@@ -310,6 +488,49 @@ html[data-theme="ostre"] {
   --color-text-secondary: #1f1f1f;
   --color-text-muted: #4a4a4a;
   --color-text-inverse: #ffffff;
+  --color-text-error: #b00000;
+
+  /* v0.50.0 (DEV-683) — its own accent: a pure vivid blue, not the violet of „Šedé“; the levels, the decision and the
+     categories saturated. */
+  --color-accent-primary: #0f4ff0;
+  --color-accent-primary-hover: #0a3fc4;
+  --color-accent-primary-active: #08339c;
+  --color-accent-focus: #2f66ff;
+  --color-accent-text: #0a3fc4;
+  --color-primary-50: #eef3ff;
+  --color-primary-100: #dbe6ff;
+  --color-primary-200: #b8ccff;
+  --color-primary-300: #8aabff;
+  --color-primary-400: #6b93ff;
+  --color-primary-500: #2f66ff;
+  --color-primary-600: #0f4ff0;
+  --color-primary-700: #0a3fc4;
+  --color-primary-800: #08339c;
+  --color-primary-900: #072a7d;
+  --color-primary-950: #04184a;
+  --color-primary: #2f66ff;
+  --color-version-text: #b000b0;
+
+  --color-level-1: #8000d6;
+  --color-level-2: #7a5200;
+  --color-level-3: #0040e6;
+  --color-decision: #8000d6;
+  --color-decision-solid: #8000d6;
+  --color-decision-solid-hover: #6a00b3;
+  --color-success-solid: #00661f;
+  --color-success-solid-hover: #00521a;
+  --color-danger-solid: #d90000;
+  --color-danger-solid-hover: #b00000;
+  --color-category-1: #7a5200;
+  --color-category-2: #00661f;
+  --color-category-3: #8000d6;
+  --color-category-4: #c2003f;
+  --color-category-5: #00616b;
+  --color-category-1-solid: #7a5200;
+  --color-category-2-solid: #00661f;
+  --color-category-3-solid: #8000d6;
+  --color-category-4-solid: #c2003f;
+  --color-category-5-solid: #00616b;
 
   --color-role-name: #0a46ff;
   --color-role-version: #b000b0;
@@ -320,8 +541,8 @@ html[data-theme="ostre"] {
   --color-role-link: #6a1ee6;
   --color-text-link: #6a1ee6;
 
-  --color-state-success-bg: #b8f5c8;
-  --color-state-success-fg: #00661f;
+  --color-state-success-bg: #d8f5b8;
+  --color-state-success-fg: #2a6100;
   --color-state-warning-bg: #ffe680;
   --color-state-warning-fg: #8a5a00;
   --color-state-error-bg: #ffc7c2;
@@ -331,10 +552,10 @@ html[data-theme="ostre"] {
   --color-state-muted-bg: #ebebeb;
   --color-state-muted-fg: #333333;
 
-  --color-status-success: #007f29;
+  --color-status-success: #2e7300; /* v0.50.0 — a yellow-green, far from the teal of info */
   --color-status-error: #d90000;
   --color-status-warning: #946000;
-  --color-status-info: #007a82;
+  --color-status-info: #007079; /* v0.50.0 — #007a82 read 4.49 : 1 on the hover surface */
 }
 
 /* Ostré — dark: a terminal like Claude Code's — near-black neutral surfaces, pure white text, saturated hues and deep
@@ -353,6 +574,47 @@ html.dark[data-theme="ostre"] {
   --color-text-secondary: #e0e0e0;
   --color-text-muted: #bdbdbd;
   --color-text-inverse: #0a0a0a;
+  --color-text-error: #ff7a7a;
+
+  --color-accent-primary: #0f4ff0;
+  --color-accent-primary-hover: #2f66ff;
+  --color-accent-primary-active: #0a3fc4;
+  --color-accent-focus: #6b93ff;
+  --color-accent-text: #6b93ff;
+  --color-primary-50: #eef3ff;
+  --color-primary-100: #dbe6ff;
+  --color-primary-200: #b8ccff;
+  --color-primary-300: #8aabff;
+  --color-primary-400: #6b93ff;
+  --color-primary-500: #2f66ff;
+  --color-primary-600: #0f4ff0;
+  --color-primary-700: #0a3fc4;
+  --color-primary-800: #08339c;
+  --color-primary-900: #072a7d;
+  --color-primary-950: #04184a;
+  --color-primary: #2f66ff;
+  --color-version-text: #f04bf0;
+
+  --color-level-1: #d27bff;
+  --color-level-2: #ffd60a;
+  --color-level-3: #4d8dff;
+  --color-decision: #d27bff;
+  --color-decision-solid: #9000e0;
+  --color-decision-solid-hover: #7a00c0;
+  --color-success-solid: #00802a;
+  --color-success-solid-hover: #006b23;
+  --color-danger-solid: #e00000;
+  --color-danger-solid-hover: #b80000;
+  --color-category-1: #ffc21a;
+  --color-category-2: #3ee07a;
+  --color-category-3: #d27bff;
+  --color-category-4: #ff5c8f;
+  --color-category-5: #20e0e8;
+  --color-category-1-solid: #ffc21a;
+  --color-category-2-solid: #3ee07a;
+  --color-category-3-solid: #d27bff;
+  --color-category-4-solid: #ff5c8f;
+  --color-category-5-solid: #20e0e8;
 
   --color-role-name: #5585ff;
   --color-role-version: #f04bf0;
@@ -363,8 +625,8 @@ html.dark[data-theme="ostre"] {
   --color-role-link: #a978ff;
   --color-text-link: #a978ff;
 
-  --color-state-success-bg: #0b5621;
-  --color-state-success-fg: #3ee07a;
+  --color-state-success-bg: #23460a;
+  --color-state-success-fg: #9ef05a;
   --color-state-warning-bg: #614600;
   --color-state-warning-fg: #ffcc33;
   --color-state-error-bg: #6b0d0d;
@@ -374,7 +636,7 @@ html.dark[data-theme="ostre"] {
   --color-state-muted-bg: #2e2e2e;
   --color-state-muted-fg: #d9d9d9;
 
-  --color-status-success: #3ee07a;
+  --color-status-success: #8ae234; /* v0.50.0 — a yellow-green, far from the cyan of info */
   --color-status-error: #ff4545;
   --color-status-warning: #ffc21a;
   --color-status-info: #20e0e8;

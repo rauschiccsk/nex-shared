@@ -18,6 +18,23 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.50.0
+- `[vzhľad]` `[nové]` **Každá téma je celá paleta** (DEV-683). Tlmené a Ostré už nemenia len pár slov: každá určuje
+  plochy, okraje, text, akcent (tlačidlá, vybraná položka, zameranie), stavy aj roly, vo svetlej aj tmavej forme.
+  Tlmené má jemne indigové plochy, levanduľový text a mäkký indigový akcent; Ostré čiernu a bielu so sýtym modrým
+  akcentom. Šedé ostáva bez zmeny. Nové tokeny pre veľké časti obrazoviek, vo všetkých témach: úrovne stromu
+  `--color-level-1..3`, rozhodnutie Manažéra `--color-decision` (text) a `--color-decision-solid(-hover)` (tlačidlo
+  pod bielym textom), plné tlačidlá úspechu a nebezpečnej akcie `--color-success-solid(-hover)` a
+  `--color-danger-solid(-hover)` a päť kategórií na rozlíšenie položiek `--color-category-1..5` s `-solid` pre pásik a okraj;
+  v Šedom majú farby, aké tie miesta mali v kokpite. Skúšky strážia úplnosť palety, odlišnosť od Šedého v každej
+  skupine, kontrast 4,5 : 1 každého slova na každej ploche a bieleho textu na tlačidlách a odstup odtieňov úrovní
+  a kategórií. Každá téma má aj vlastnú stupnicu `--color-primary-50..950` (tlačidlá aplikácií `bg-primary-600`
+  už nie sú vo všetkých témach fialové) a `--color-accent-text` — akcent ako slovo na ploche (vybraná položka ponuky,
+  odkazový nápis), vždy 4,5 : 1; `NavItem` a ostatné slová knižnice v akcente ho používajú. Zelená „v poriadku“ je
+  v Tlmenom a Ostrom žltozelená, aby sa nečítala ako tyrkysová „prebieha“ (skúška: úspech a informácia aspoň 55° od
+  seba). Drobné úpravy: v Tlmenom tmavom odkaz `#a199ff`, v Tlmenom svetlom stavové slová o odtieň tmavšie, v Ostrom
+  svetlom informácia `#007079` — kvôli kontrastu na plochách.
+
 ## v0.49.0
 - `[vzhľad]` `[nové]` **Systémové nastavenia v kartách a so stavom farbou** (DEV-678, DEV-679). Kategórie sú karty
   (keď nastavenia má viac ako jedna) s počtom nastavení a znakom pri neuloženej úprave či chybe; vybraná karta je

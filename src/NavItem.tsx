@@ -77,7 +77,7 @@ export function NavItem({
   const color = disabled
     ? "text-[var(--color-text-muted)] opacity-40 cursor-not-allowed"
     : active
-      ? "bg-primary-600/10 text-[var(--color-accent-primary)]"
+      ? "bg-primary-600/10 text-[var(--color-accent-text)]"
       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]";
 
   // DEV-563: with a hint the hover names the entry and says what it is for — on the whole row and on the label alike, so

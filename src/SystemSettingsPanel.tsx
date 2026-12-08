@@ -64,7 +64,7 @@ const STATE_STYLE: Record<RowState, { edge: string; badge: string }> = {
   },
   changed: {
     edge: "border-l-[var(--color-accent-primary)]",
-    badge: "border border-[var(--color-accent-primary)] text-[var(--color-accent-primary)]",
+    badge: "border border-[var(--color-accent-primary)] text-[var(--color-accent-text)]",
   },
   default: {
     edge: "border-l-[var(--color-border-default)]",
@@ -205,7 +205,7 @@ export function SystemSettingsPanel({
                     onClick={() => choose(cat.id)}
                     className={
                       selected
-                        ? "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-[var(--color-accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-primary)]"
+                        ? "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-[var(--color-accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-text)]"
                         : "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-transparent px-3 py-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                     }
                   >
@@ -234,7 +234,7 @@ export function SystemSettingsPanel({
                       <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">{labelOf(cat)}</h3>
                       {cat.description && <p className="mt-0.5 text-[11px] text-[var(--color-text-muted)]">{cat.description}</p>}
                     </div>
-                    <span data-count="changed" className="shrink-0 text-[11px] font-medium text-[var(--color-accent-primary)]">
+                    <span data-count="changed" className="shrink-0 text-[11px] font-medium text-[var(--color-accent-text)]">
                       {t("system.changedCount", { changed, total: rows.length })}
                     </span>
                   </header>

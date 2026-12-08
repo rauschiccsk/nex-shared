@@ -1041,7 +1041,7 @@ function NavItem({
   const height = dense ? compact ? "h-[26px]" : "h-7" : "h-[35px]";
   const base = `flex items-center gap-2.5 ${height} rounded-lg text-sm transition-colors w-full`;
   const px = collapsed ? "px-0 justify-center" : "px-3";
-  const color = disabled ? "text-[var(--color-text-muted)] opacity-40 cursor-not-allowed" : active ? "bg-primary-600/10 text-[var(--color-accent-primary)]" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]";
+  const color = disabled ? "text-[var(--color-text-muted)] opacity-40 cursor-not-allowed" : active ? "bg-primary-600/10 text-[var(--color-accent-text)]" : "text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text-primary)]";
   const named = hint ? `${label} \u2014 ${hint}` : label;
   const tooltip = disabled ? disabledTitle ?? label : hint || collapsed ? named : void 0;
   const className = `${base} ${px} ${color} relative`;
@@ -2386,7 +2386,7 @@ var STATE_STYLE = {
   },
   changed: {
     edge: "border-l-[var(--color-accent-primary)]",
-    badge: "border border-[var(--color-accent-primary)] text-[var(--color-accent-primary)]"
+    badge: "border border-[var(--color-accent-primary)] text-[var(--color-accent-text)]"
   },
   default: {
     edge: "border-l-[var(--color-border-default)]",
@@ -2496,7 +2496,7 @@ function SystemSettingsPanel({
             "aria-selected": selected,
             "data-category": cat.id,
             onClick: () => choose(cat.id),
-            className: selected ? "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-[var(--color-accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-primary)]" : "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-transparent px-3 py-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+            className: selected ? "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-[var(--color-accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-text)]" : "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-transparent px-3 py-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
             children: [
               /* @__PURE__ */ jsx32("span", { children: labelOf(cat) }),
               /* @__PURE__ */ jsx32("span", { className: "rounded-full bg-[var(--color-surface)] px-1.5 text-[10px] text-[var(--color-text-muted)]", children: rows.length }),
@@ -2522,7 +2522,7 @@ function SystemSettingsPanel({
               /* @__PURE__ */ jsx32("h3", { className: "text-sm font-semibold text-[var(--color-text-primary)]", children: labelOf(cat) }),
               cat.description && /* @__PURE__ */ jsx32("p", { className: "mt-0.5 text-[11px] text-[var(--color-text-muted)]", children: cat.description })
             ] }),
-            /* @__PURE__ */ jsx32("span", { "data-count": "changed", className: "shrink-0 text-[11px] font-medium text-[var(--color-accent-primary)]", children: t("system.changedCount", { changed: changed2, total: rows.length }) })
+            /* @__PURE__ */ jsx32("span", { "data-count": "changed", className: "shrink-0 text-[11px] font-medium text-[var(--color-accent-text)]", children: t("system.changedCount", { changed: changed2, total: rows.length }) })
           ] }),
           /* @__PURE__ */ jsx32("div", { className: "rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]", children: rows.map((s) => {
             const draft = drafts[s.key] ?? s.value;
