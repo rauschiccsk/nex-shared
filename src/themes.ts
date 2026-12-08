@@ -20,6 +20,8 @@
  * v0.50.0 (DEV-683) — every theme other than „Šedé“ is a whole palette (surfaces, text, accent, states, roles, levels,
  * the Manažér's decision, categories) in `tokens.css`: „Tlmené“ soft indigo, „Ostré“ black and white with a vivid blue
  * accent. The Director, 08.12.2026: „Medzi Šedým a Stlmeným žiadny rozdiel, a Osté mení sa len farba pozadia.“
+ * v0.51.0 (DEV-686) — „Tlmené“ is gone. The Director, 08.12.2026, after seeing it: „Nastavenie Tlmené je zle čitateľné,
+ * prosím vyhodiť nevidím v tom zmysel. Zostane Šedé a Ostré“. Whoever had it has „Šedé“ (`LEGACY_THEMES`).
  */
 
 export interface ThemeOption {
@@ -30,7 +32,6 @@ export interface ThemeOption {
 
 export const THEMES = [
   { id: "sede", label: "theme.sede" },
-  { id: "tlmene", label: "theme.tlmene" },
   { id: "ostre", label: "theme.ostre" },
 ] as const satisfies readonly ThemeOption[];
 
@@ -38,13 +39,12 @@ export type ThemeId = (typeof THEMES)[number]["id"];
 
 export const DEFAULT_THEME: ThemeId = "sede";
 
-/** v0.48.0 (DEV-656) — the words of v0.47, which the apps still keep for whoever chose before the rename. */
-const LEGACY_THEMES: Readonly<Record<string, ThemeId>> = { zakladna: "sede", ziva: "tlmene" };
-
-/** The theme a stored word means: one of `THEMES`, a word of v0.47 as the theme it became, else „Šedé“ (none chosen,
- *  or one this version does not know). */
+/** The theme a stored word means: one of `THEMES`, else „Šedé“ — none chosen, or a word this version does not know.
+ *  v0.51.0 (DEV-686): the words the apps still keep from earlier versions — `zakladna` (v0.47, now „Šedé“), `ziva`
+ *  (v0.47) and `tlmene` („Tlmené“, gone) — are all such words, so the list of old words v0.48 kept is no longer
+ *  needed: whoever chose one of them has „Šedé“. */
 export function themeOf(id: string | null | undefined): ThemeId {
-  return THEMES.find((theme) => theme.id === id)?.id ?? (id ? LEGACY_THEMES[id] : undefined) ?? DEFAULT_THEME;
+  return THEMES.find((theme) => theme.id === id)?.id ?? DEFAULT_THEME;
 }
 
 /** Put the person's theme on the page — the colours of `tokens.css` follow `data-theme` on `<html>`. */

@@ -41,43 +41,45 @@ function block(selector) {
 test("„Šedé“ is the default and a word the list does not know reads as it", () => {
   assert.deepEqual(
     THEMES.map((t) => t.id),
-    ["sede", "tlmene", "ostre"],
+    ["sede", "ostre"],
   );
   assert.equal(DEFAULT_THEME, "sede");
-  assert.equal(themeOf("tlmene"), "tlmene");
+  assert.equal(themeOf("ostre"), "ostre");
   assert.equal(themeOf("neon"), "sede");
   assert.equal(themeOf(null), "sede");
 });
 
-// DEV-656 — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“ and „názvy budú: "Šedé",
-// "Tlmené", "Ostré"“. The apps keep the person's choice as the word of v0.47 — it must keep its colours.
-test("⚠️ a word kept before the rename keeps the person's colours — „zakladna“ is Šedé, „ziva“ is Tlmené", () => {
-  assert.equal(themeOf("zakladna"), "sede");
-  assert.equal(themeOf("ziva"), "tlmene");
-  const root = { dataset: {} };
-  applyTheme("ziva", root);
-  assert.equal(root.dataset.theme, "tlmene");
-  applyTheme("zakladna", root);
-  assert.equal(root.dataset.theme, "sede");
-  assert.match(render(h(ThemePicker, { theme: "ziva", onChange: () => {} })), /<option value="tlmene" selected="">Tlmené<\/option>/);
+// DEV-656 — the Director, 07.12.2026: „…to čo je teraz "Základné" premenujeme na "Šedé"“. The apps keep the person's
+// choice as a word of an earlier version — it must still mean a theme. DEV-686 (v0.51.0) — „Tlmené“ is gone: the
+// Director, 08.12.2026: „Nastavenie Tlmené je zle čitateľné, prosím vyhodiť nevidím v tom zmysel. Zostane Šedé a Ostré“;
+// whoever had it — or its word of v0.47, „ziva“ — has „Šedé“.
+test("⚠️ a word kept before reads as a theme there is — „zakladna“, „ziva“ and „tlmene“ are Šedé", () => {
+  for (const word of ["zakladna", "ziva", "tlmene"]) {
+    assert.equal(themeOf(word), "sede", word);
+    const root = { dataset: {} };
+    applyTheme(word, root);
+    assert.equal(root.dataset.theme, "sede", word);
+    assert.match(render(h(ThemePicker, { theme: word, onChange: () => {} })), /<option value="sede" selected="">Šedé<\/option>/);
+  }
+  assert.doesNotMatch(TOKENS, /data-theme="tlmene"/);
 });
 
 test("the theme goes on the page as data-theme on <html>", () => {
   const root = { dataset: {} };
-  applyTheme("tlmene", root);
-  assert.equal(root.dataset.theme, "tlmene");
+  applyTheme("ostre", root);
+  assert.equal(root.dataset.theme, "ostre");
   applyTheme("neon", root);
   assert.equal(root.dataset.theme, "sede");
 });
 
 test("the picker offers every theme by its name in the app's language, the person's chosen", () => {
-  const sk = render(h(ThemePicker, { theme: "tlmene", onChange: () => {} }));
+  const sk = render(h(ThemePicker, { theme: "ostre", onChange: () => {} }));
   assert.match(sk, /<select aria-label="Téma"/);
-  assert.match(sk, /<option value="sede">Šedé<\/option><option value="tlmene" selected="">Tlmené<\/option><option value="ostre">Ostré<\/option>/);
+  assert.match(sk, /<option value="sede">Šedé<\/option><option value="ostre" selected="">Ostré<\/option><\/select>/);
   const en = render(h(ThemePicker, { theme: "neon", onChange: () => {} }), "en");
-  assert.match(en, /<option value="sede" selected="">Grey<\/option><option value="tlmene">Muted<\/option><option value="ostre">Vivid<\/option>/);
+  assert.match(en, /<option value="sede" selected="">Grey<\/option><option value="ostre">Vivid<\/option><\/select>/);
   const hu = render(h(ThemePicker, { theme: "sede", onChange: () => {} }), "hu");
-  assert.match(hu, /<option value="sede" selected="">Szürke<\/option><option value="tlmene">Visszafogott<\/option><option value="ostre">Élénk<\/option>/);
+  assert.match(hu, /<option value="sede" selected="">Szürke<\/option><option value="ostre">Élénk<\/option><\/select>/);
 });
 
 test("Moje konto offers the same choice when the app keeps it", () => {
@@ -87,10 +89,10 @@ test("Moje konto offers the same choice when the app keeps it", () => {
     onSaveProfile: async () => {},
     onChangePassword: async () => {},
   };
-  const offered = render(h(MyAccountPanel, { ...props, theme: "tlmene", onThemeChange: () => {} }));
+  const offered = render(h(MyAccountPanel, { ...props, theme: "ostre", onThemeChange: () => {} }));
   assert.match(offered, /<h3[^>]*>Téma<\/h3>/);
   assert.match(offered, /Svetlý či tmavý režim prepína tlačidlo vpravo hore\./);
-  assert.match(offered, /<option value="tlmene" selected="">Tlmené<\/option>/);
+  assert.match(offered, /<option value="ostre" selected="">Ostré<\/option>/);
   assert.doesNotMatch(render(h(MyAccountPanel, props)), /aria-label="Téma"/);
 });
 
@@ -114,7 +116,7 @@ test("⚠️ „Šedé“ defines no role — every role falls back to the colou
 const COLOURED = THEMES.filter((t) => t.id !== DEFAULT_THEME).flatMap((t) => [`html[data-theme="${t.id}"]`, `html.dark[data-theme="${t.id}"]`]);
 
 test("⚠️ every colour theme has a light and a dark form, each with its own colour for every role, none a state's", () => {
-  assert.equal(COLOURED.length, 4);
+  assert.equal(COLOURED.length, 2);
   for (const selector of COLOURED) {
     const colours = block(selector);
     const roles = ROLES.map((role) => colours[`--color-role-${role}`]);
@@ -210,13 +212,12 @@ test("⚠️ „Ostré“ reads — every role, every state's word and the grey 
   }
 });
 
-test("⚠️ „Ostré“ is sharper than „Tlmené“ — solid bands, black and white, the name, the version and the link more saturated", () => {
-  for (const [form, ostre, tlmene] of [
-    ["light", 'html[data-theme="ostre"]', 'html[data-theme="tlmene"]'],
-    ["dark", 'html.dark[data-theme="ostre"]', 'html.dark[data-theme="tlmene"]'],
+test("⚠️ „Ostré“ is sharp — solid bands, pure black and white, neutral surfaces, a canvas darker than Šedé's", () => {
+  for (const [form, ostre] of [
+    ["light", 'html[data-theme="ostre"]'],
+    ["dark", 'html.dark[data-theme="ostre"]'],
   ]) {
     const c = block(ostre);
-    const soft = block(tlmene);
     for (const state of STATES) {
       assert.match(c[`--color-state-${state}-bg`], /^#[0-9a-f]{6}$/, `${form}: the ${state} band is not solid`);
     }
@@ -227,8 +228,7 @@ test("⚠️ „Ostré“ is sharper than „Tlmené“ — solid bands, black a
     }
     if (form === "dark") assert.ok(luminance(c["--color-canvas"]) < luminance("#0e1116"), "dark: the canvas is not darker than Šedé's");
     for (const role of ["name", "version", "link"]) {
-      const [sharp, muted] = [c, soft].map((colours) => hueOf(colours[`--color-role-${role}`]).chroma);
-      assert.ok(sharp > muted, `${form}: the ${role} of Ostré is not more saturated than Tlmené's`);
+      assert.ok(hueOf(c[`--color-role-${role}`]).chroma >= 0.5, `${form}: the ${role} of Ostré is not saturated`);
     }
   }
 });
@@ -258,7 +258,7 @@ const GROUPS = {
   decision: ["decision", "decision-solid", "decision-solid-hover"],
   buttons: ["success-solid", "success-solid-hover", "danger-solid", "danger-solid-hover"],
   ramp: [...["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map((step) => `primary-${step}`), "primary"],
-  categories: [1, 2, 3, 4, 5].flatMap((n) => [`category-${n}`, `category-${n}-solid`]),
+  categories: [1, 2, 3, 4, 5, 6].flatMap((n) => [`category-${n}`, `category-${n}-solid`]),
 };
 const SEDE = { light: block("@theme"), dark: block("html.dark") };
 const THEMED = THEMES.filter((t) => t.id !== DEFAULT_THEME).flatMap((t) => [
@@ -267,7 +267,7 @@ const THEMED = THEMES.filter((t) => t.id !== DEFAULT_THEME).flatMap((t) => [
 ]);
 
 test("⚠️ every theme but „Šedé“ sets every colour of every group, in its light and its dark form", () => {
-  assert.equal(THEMED.length, 4);
+  assert.equal(THEMED.length, 2);
   for (const [, selector] of THEMED) {
     const colours = block(selector);
     for (const [group, names] of Object.entries(GROUPS)) {
@@ -320,7 +320,7 @@ test("⚠️ every theme but „Šedé“ reads — each word at least 4.5 : 1 o
     ...GROUPS.roles,
     ...GROUPS.levels,
     "decision",
-    ...[1, 2, 3, 4, 5].map((n) => `category-${n}`),
+    ...[1, 2, 3, 4, 5, 6].map((n) => `category-${n}`),
     ...STATES.map((s) => `status-${s}`),
     ...STATES.map((s) => `state-${s}-fg`),
   ];
@@ -351,7 +351,7 @@ test("⚠️ in every theme the levels of a tree are 35° apart and the categori
   for (const [selector, c] of [["Šedé light", SEDE.light], ["Šedé dark", SEDE.dark], ...THEMED.map(([, s]) => [s, block(s)])]) {
     for (const [names, least] of [
       [GROUPS.levels, 35],
-      [[1, 2, 3, 4, 5].map((n) => `category-${n}`), 30],
+      [[1, 2, 3, 4, 5, 6].map((n) => `category-${n}`), 30],
     ]) {
       const hues = names.map((name) => ({ name, hue: hueOf(c[`--color-${name}`]).hue }));
       for (const a of hues) {
@@ -393,4 +393,15 @@ test("⚠️ no part of the library writes a colour of Tailwind's palette — ev
     (readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").match(palette) ?? []).map((c) => `${f}: ${c}`),
   );
   assert.deepEqual(found, []);
+});
+
+// DEV-685 — the Director, 08.12.2026, beside Riadiace centrum after 5.28.1: „Poradca z modrej farby sa stal zelený prosím
+// dať tam modrú farbu.“ The sixth category is Poradca's blue in every theme.
+test("⚠️ the sixth category is blue in every theme — Poradca's colour", () => {
+  for (const [selector, c] of [["Šedé light", SEDE.light], ["Šedé dark", SEDE.dark], ...THEMED.map(([, s]) => [s, block(s)])]) {
+    for (const name of ["category-6", "category-6-solid"]) {
+      const { hue, chroma } = hueOf(c[`--color-${name}`]);
+      assert.ok(hue >= 205 && hue <= 235 && chroma >= 0.3, `${selector}: ${name} ${c[`--color-${name}`]} is not blue (${Math.round(hue)}°)`);
+    }
+  }
 });

@@ -18,6 +18,15 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.51.0
+- `[vzhľad]` `[API]` **Téma Tlmené zaniká — ostávajú Šedé a Ostré** (DEV-686). Director: „Nastavenie Tlmené je zle
+  čitateľné, prosím vyhodiť nevidím v tom zmysel. Zostane Šedé a Ostré“. `THEMES` má `sede` a `ostre`, `ThemeId` už
+  nepozná `tlmene`; farby Tlmeného a jeho meno v katalógoch zmizli. Kto mal Tlmené (aj staré slovo `ziva` či
+  `zakladna`), má Šedé — `themeOf` číta každé slovo, ktoré nepozná, ako Šedé. Aplikácia, ktorá má vo vlastnom kóde
+  farby pre `data-theme="tlmene"`, ich môže pri povýšení zmazať — už sa nikdy nepoužijú.
+- `[nové]` **Šiesta kategória — modrá** (DEV-685): `--color-category-6` a `--color-category-6-solid` vo všetkých
+  témach; v kokpite farba Poradcu („Poradca z modrej farby sa stal zelený prosím dať tam modrú farbu.“).
+
 ## v0.50.1
 - `[oprava]` `[vzhľad]` **Aj súčasti knižnice berú farby z témy** (DEV-683). Tlačidlo nebezpečnej akcie (`Button`,
   `IconButton` variant `danger`) má `--color-danger-solid`, pole s chybou (`Input`, `Select`) okraj

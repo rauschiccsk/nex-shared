@@ -139,7 +139,6 @@ export const en: Record<MessageKey, Message> = {
   "theme.toDark": "Switch to dark mode",
   "theme.toLight": "Switch to light mode",
   "theme.sede": "Grey",
-  "theme.tlmene": "Muted",
   "theme.ostre": "Vivid",
 
   "updates.none": "No updates yet.",

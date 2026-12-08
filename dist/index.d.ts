@@ -359,6 +359,8 @@ declare function ThemeToggle({ theme, onToggle, toLightLabel, toDarkLabel, toLig
  * v0.50.0 (DEV-683) — every theme other than „Šedé“ is a whole palette (surfaces, text, accent, states, roles, levels,
  * the Manažér's decision, categories) in `tokens.css`: „Tlmené“ soft indigo, „Ostré“ black and white with a vivid blue
  * accent. The Director, 08.12.2026: „Medzi Šedým a Stlmeným žiadny rozdiel, a Osté mení sa len farba pozadia.“
+ * v0.51.0 (DEV-686) — „Tlmené“ is gone. The Director, 08.12.2026, after seeing it: „Nastavenie Tlmené je zle čitateľné,
+ * prosím vyhodiť nevidím v tom zmysel. Zostane Šedé a Ostré“. Whoever had it has „Šedé“ (`LEGACY_THEMES`).
  */
 interface ThemeOption {
     readonly id: string;
@@ -369,16 +371,15 @@ declare const THEMES: readonly [{
     readonly id: "sede";
     readonly label: "theme.sede";
 }, {
-    readonly id: "tlmene";
-    readonly label: "theme.tlmene";
-}, {
     readonly id: "ostre";
     readonly label: "theme.ostre";
 }];
 type ThemeId = (typeof THEMES)[number]["id"];
 declare const DEFAULT_THEME: ThemeId;
-/** The theme a stored word means: one of `THEMES`, a word of v0.47 as the theme it became, else „Šedé“ (none chosen,
- *  or one this version does not know). */
+/** The theme a stored word means: one of `THEMES`, else „Šedé“ — none chosen, or a word this version does not know.
+ *  v0.51.0 (DEV-686): the words the apps still keep from earlier versions — `zakladna` (v0.47, now „Šedé“), `ziva`
+ *  (v0.47) and `tlmene` („Tlmené“, gone) — are all such words, so the list of old words v0.48 kept is no longer
+ *  needed: whoever chose one of them has „Šedé“. */
 declare function themeOf(id: string | null | undefined): ThemeId;
 /** Put the person's theme on the page — the colours of `tokens.css` follow `data-theme` on `<html>`. */
 declare function applyTheme(id: string | null | undefined, root?: HTMLElement): void;
@@ -1226,7 +1227,6 @@ declare const sk: {
     "theme.toDark": string;
     "theme.toLight": string;
     "theme.sede": string;
-    "theme.tlmene": string;
     "theme.ostre": string;
     "updates.none": string;
     "updates.subtitle": string;
