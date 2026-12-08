@@ -130,7 +130,7 @@ export function LoginForm({
 
       {/* Error */}
       {error && (
-        <div className="rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-400">
+        <div className="rounded-lg bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-fg)]/30 p-3 text-sm text-[var(--color-state-error-fg)]">
           {error}
         </div>
       )}

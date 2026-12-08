@@ -25,7 +25,7 @@ const VARIANT: Record<ButtonVariant, string> = {
   primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
   secondary:
     "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-red-600 text-white hover:bg-red-500 active:bg-red-700",
+  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
   ghost:
     "bg-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]",
 };

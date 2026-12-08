@@ -17,7 +17,7 @@ const BASE =
   "bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
 
 export function Input({ invalid, width, className = "", ...rest }: InputProps) {
-  const border = invalid ? "border-red-500" : "border-[var(--color-border-default)]";
+  const border = invalid ? "border-[var(--color-status-error)]" : "border-[var(--color-border-default)]";
   const sized = fieldWidthClass(className, inputWidth(rest.type, width));
   return (
     <input

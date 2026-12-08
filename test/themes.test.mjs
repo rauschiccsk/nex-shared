@@ -379,3 +379,18 @@ test("⚠️ the library's own words in the accent take its word colour, not the
   const found = sources.filter((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").includes("text-[var(--color-accent-primary)]"));
   assert.deepEqual(found, []);
 });
+
+// v0.50.1 — the library's own parts take their colours from the theme too: after v0.50.0 the danger button
+// (`Button`, `IconButton`), a field with an error (`Input`, `Select`) and the error of `LoginForm` kept Tailwind's red,
+// which no theme changes — the check of NEX Studio Visual 5.28.0 found it in its live bundle.
+test("⚠️ no part of the library writes a colour of Tailwind's palette — every colour comes from the theme", () => {
+  const hue = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose";
+  const utility = "text|bg|border(?:-[trblxy])?|ring|ring-offset|from|via|to|fill|stroke|outline|decoration|divide|placeholder|accent|caret|shadow";
+  const palette = new RegExp(`(?<![\\w-])(?:${utility})-(?:${hue})-(?:50|[1-9]00|950)(?:/\\d+)?(?![\\w-])`, "g");
+  assert.deepEqual("bg-red-600 hover:border-l-amber-500/40 text-[var(--color-x)]".match(palette), ["bg-red-600", "border-l-amber-500/40"]);
+  const sources = readdirSync(new URL("../src/", import.meta.url)).filter((f) => /\.(ts|tsx)$/.test(f));
+  const found = sources.flatMap((f) =>
+    (readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8").match(palette) ?? []).map((c) => `${f}: ${c}`),
+  );
+  assert.deepEqual(found, []);
+});

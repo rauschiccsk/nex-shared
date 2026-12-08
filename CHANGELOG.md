@@ -18,6 +18,12 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.50.1
+- `[oprava]` `[vzhľad]` **Aj súčasti knižnice berú farby z témy** (DEV-683). Tlačidlo nebezpečnej akcie (`Button`,
+  `IconButton` variant `danger`) má `--color-danger-solid`, pole s chybou (`Input`, `Select`) okraj
+  `--color-status-error` a chyba prihlásenia (`LoginForm`) farby chybového stavu. Po v0.50.0 tu ostala červená palety
+  Tailwind, ktorú žiadna téma nemení. Skúška: v zdrojoch knižnice sa farba palety Tailwind neobjaví.
+
 ## v0.50.0
 - `[vzhľad]` `[nové]` **Každá téma je celá paleta** (DEV-683). Tlmené a Ostré už nemenia len pár slov: každá určuje
   plochy, okraje, text, akcent (tlačidlá, vybraná položka, zameranie), stavy aj roly, vo svetlej aj tmavej forme.

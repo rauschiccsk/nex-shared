@@ -4,7 +4,7 @@ var BASE = "inline-flex items-center justify-center gap-2 rounded-md font-medium
 var VARIANT = {
   primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
   secondary: "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-red-600 text-white hover:bg-red-500 active:bg-red-700",
+  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
   ghost: "bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]"
 };
 var SIZE = {
@@ -1322,7 +1322,7 @@ function inputWidth(type, width) {
 import { jsx as jsx17 } from "react/jsx-runtime";
 var BASE2 = "bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
 function Input({ invalid, width, className = "", ...rest }) {
-  const border = invalid ? "border-red-500" : "border-[var(--color-border-default)]";
+  const border = invalid ? "border-[var(--color-status-error)]" : "border-[var(--color-border-default)]";
   const sized = fieldWidthClass(className, inputWidth(rest.type, width));
   return /* @__PURE__ */ jsx17(
     "input",
@@ -1382,7 +1382,7 @@ function PasswordInput({ reveal = false, revealLabel, className = "", autoComple
 import { jsx as jsx19 } from "react/jsx-runtime";
 var BASE3 = "bg-[var(--color-surface)] border rounded-lg px-3 py-2 text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent-focus)]";
 function Select({ invalid, width = "auto", className = "", children, ...rest }) {
-  const border = invalid ? "border-red-500" : "border-[var(--color-border-default)]";
+  const border = invalid ? "border-[var(--color-status-error)]" : "border-[var(--color-border-default)]";
   const sized = fieldWidthClass(className, width);
   return /* @__PURE__ */ jsx19(
     "select",
@@ -1456,7 +1456,7 @@ var BASE7 = "inline-flex items-center justify-center rounded-md transition-color
 var VARIANT3 = {
   primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
   secondary: "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-red-600 text-white hover:bg-red-500 active:bg-red-700",
+  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
   ghost: "bg-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]"
 };
 var SIZE2 = {
@@ -2294,7 +2294,7 @@ function LoginForm({
         )
       ] })
     ] }),
-    error && /* @__PURE__ */ jsx30("div", { className: "rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-400", children: error }),
+    error && /* @__PURE__ */ jsx30("div", { className: "rounded-lg bg-[var(--color-state-error-bg)] border border-[var(--color-state-error-fg)]/30 p-3 text-sm text-[var(--color-state-error-fg)]", children: error }),
     /* @__PURE__ */ jsx30(Button, { type: "submit", variant: "primary", disabled, className: "w-full mt-2 gap-2", children: loading ? /* @__PURE__ */ jsxs15(Fragment10, { children: [
       /* @__PURE__ */ jsxs15("svg", { className: "w-4 h-4 animate-spin", fill: "none", viewBox: "0 0 24 24", children: [
         /* @__PURE__ */ jsx30("circle", { className: "opacity-25", cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "4" }),
