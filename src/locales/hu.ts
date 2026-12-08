@@ -107,6 +107,11 @@ export const hu: Record<MessageKey, Message> = {
 
   "system.appliesSoon": "A módosítás legkésőbb 30 másodpercen belül érvénybe lép.",
   "system.changed": "Módosítva",
+  "system.changedCount": "módosítva {changed} / {total}",
+  "system.stateChanged": "módosítva",
+  "system.stateDefault": "alapértelmezett",
+  "system.stateError": "hiba",
+  "system.stateUnsaved": "nincs mentve",
   "system.choicesUnavailable": "A választék most nem tölthető be — a beállítás egyelőre nem módosítható.",
   "system.defaultValue": "Alapértelmezett érték.",
   "system.description": "Az alkalmazás futása közben módosítható beállítások.",

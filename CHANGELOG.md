@@ -18,6 +18,13 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.49.0
+- `[vzhľad]` `[nové]` **Systémové nastavenia v kartách a so stavom farbou** (DEV-678, DEV-679). Kategórie sú karty
+  (keď nastavenia má viac ako jedna) s počtom nastavení a znakom pri neuloženej úprave či chybe; vybraná karta je
+  v adrese (`?kategoria=`), takže odkaz otvorí tú správnu. Hlavička kategórie nesie farbu akcentu témy a počet
+  „zmenené X z Y“. Každé nastavenie hovorí svoj stav farbou aj slovom — predvolené, zmenené, neuložené, chyba — z tokenov
+  témy (aj Ostré). Typ hodnoty (STRING, INT…) sa neukazuje, kľúč len raz a drobne. Zrušiť a Uložiť ostávajú podľa DEV-520.
+
 ## v0.48.1
 - `[oprava]` `[vzhľad]` **Ostré nemýli farbou** (DEV-657). Nezávislá previerka všetkých obrazoviek kokpitu v Ostrých
   našla zelenú cestu (commit pod „Zlyhalo“) čítanú ako úspech a purpurovú verziu vedľa koralovej chyby čítanú ako jedno.

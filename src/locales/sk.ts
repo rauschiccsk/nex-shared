@@ -113,6 +113,11 @@ export const sk = {
 
   "system.appliesSoon": "Zmena platí najneskôr do 30 sekúnd.",
   "system.changed": "Zmenené",
+  "system.changedCount": "zmenené {changed} z {total}",
+  "system.stateChanged": "zmenené",
+  "system.stateDefault": "predvolené",
+  "system.stateError": "chyba",
+  "system.stateUnsaved": "neuložené",
   "system.choicesUnavailable": "Ponuka sa teraz nedá načítať — nastavenie sa zatiaľ nedá zmeniť.",
   "system.defaultValue": "Predvolená hodnota.",
   "system.description": "Nastavenia, ktoré sa menia za behu aplikácie.",

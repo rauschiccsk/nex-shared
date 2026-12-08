@@ -113,6 +113,11 @@ export const en: Record<MessageKey, Message> = {
 
   "system.appliesSoon": "The change applies within 30 seconds at most.",
   "system.changed": "Changed",
+  "system.changedCount": "changed {changed} of {total}",
+  "system.stateChanged": "changed",
+  "system.stateDefault": "default",
+  "system.stateError": "error",
+  "system.stateUnsaved": "unsaved",
   "system.choicesUnavailable": "The choices cannot be loaded now — the setting cannot be changed for the moment.",
   "system.defaultValue": "Default value.",
   "system.description": "Settings that change while the app runs.",

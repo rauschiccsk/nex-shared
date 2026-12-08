@@ -137,6 +137,11 @@ var en = {
   "sidebar.width": "Side panel width",
   "system.appliesSoon": "The change applies within 30 seconds at most.",
   "system.changed": "Changed",
+  "system.changedCount": "changed {changed} of {total}",
+  "system.stateChanged": "changed",
+  "system.stateDefault": "default",
+  "system.stateError": "error",
+  "system.stateUnsaved": "unsaved",
   "system.choicesUnavailable": "The choices cannot be loaded now \u2014 the setting cannot be changed for the moment.",
   "system.defaultValue": "Default value.",
   "system.description": "Settings that change while the app runs.",
@@ -298,6 +303,11 @@ var hu = {
   "sidebar.width": "Oldals\xE1v sz\xE9less\xE9ge",
   "system.appliesSoon": "A m\xF3dos\xEDt\xE1s legk\xE9s\u0151bb 30 m\xE1sodpercen bel\xFCl \xE9rv\xE9nybe l\xE9p.",
   "system.changed": "M\xF3dos\xEDtva",
+  "system.changedCount": "m\xF3dos\xEDtva {changed} / {total}",
+  "system.stateChanged": "m\xF3dos\xEDtva",
+  "system.stateDefault": "alap\xE9rtelmezett",
+  "system.stateError": "hiba",
+  "system.stateUnsaved": "nincs mentve",
   "system.choicesUnavailable": "A v\xE1laszt\xE9k most nem t\xF6lthet\u0151 be \u2014 a be\xE1ll\xEDt\xE1s egyel\u0151re nem m\xF3dos\xEDthat\xF3.",
   "system.defaultValue": "Alap\xE9rtelmezett \xE9rt\xE9k.",
   "system.description": "Az alkalmaz\xE1s fut\xE1sa k\xF6zben m\xF3dos\xEDthat\xF3 be\xE1ll\xEDt\xE1sok.",
@@ -467,6 +477,11 @@ var sk = {
   "sidebar.width": "\u0160\xEDrka bo\u010Dn\xE9ho panela",
   "system.appliesSoon": "Zmena plat\xED najnesk\xF4r do 30 sek\xFAnd.",
   "system.changed": "Zmenen\xE9",
+  "system.changedCount": "zmenen\xE9 {changed} z {total}",
+  "system.stateChanged": "zmenen\xE9",
+  "system.stateDefault": "predvolen\xE9",
+  "system.stateError": "chyba",
+  "system.stateUnsaved": "neulo\u017Een\xE9",
   "system.choicesUnavailable": "Ponuka sa teraz ned\xE1 na\u010D\xEDta\u0165 \u2014 nastavenie sa zatia\u013E ned\xE1 zmeni\u0165.",
   "system.defaultValue": "Predvolen\xE1 hodnota.",
   "system.description": "Nastavenia, ktor\xE9 sa menia za behu aplik\xE1cie.",
@@ -2360,6 +2375,35 @@ var OTHER_CATEGORY = {
   description: "",
   prefixes: []
 };
+var STATE_STYLE = {
+  error: {
+    edge: "border-l-[var(--color-state-error-fg)]",
+    badge: "bg-[var(--color-state-error-bg)] text-[var(--color-state-error-fg)]"
+  },
+  unsaved: {
+    edge: "border-l-[var(--color-state-warning-fg)]",
+    badge: "bg-[var(--color-state-warning-bg)] text-[var(--color-state-warning-fg)]"
+  },
+  changed: {
+    edge: "border-l-[var(--color-accent-primary)]",
+    badge: "border border-[var(--color-accent-primary)] text-[var(--color-accent-primary)]"
+  },
+  default: {
+    edge: "border-l-[var(--color-border-default)]",
+    badge: "bg-[var(--color-state-muted-bg,var(--color-surface))] text-[var(--color-state-muted-fg,var(--color-text-muted))]"
+  }
+};
+var TAB_PARAM = "kategoria";
+function tabInAddress() {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get(TAB_PARAM);
+}
+function putTabInAddress(id) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  url.searchParams.set(TAB_PARAM, id);
+  window.history.replaceState(window.history.state, "", url.toString());
+}
 function SystemSettingsPanel({
   settings,
   categories,
@@ -2399,6 +2443,19 @@ function SystemSettingsPanel({
     }
     return groups;
   }, [settings, categories]);
+  function stateOf(s) {
+    if (saveErrors[s.key]) return "error";
+    if ((drafts[s.key] ?? s.value) !== (savedNow[s.key] ?? s.value)) return "unsaved";
+    return s.is_default && !(s.key in savedNow) ? "default" : "changed";
+  }
+  const shown2 = [...categories, OTHER_CATEGORY].filter((cat) => (groupedSettings[cat.id] ?? []).length > 0);
+  const [tab, setTab] = useState11(() => tabInAddress());
+  const active = shown2.find((cat) => cat.id === tab) ?? shown2[0];
+  function choose(id) {
+    setTab(id);
+    putTabInAddress(id);
+  }
+  const labelOf = (cat) => cat.id === OTHER_CATEGORY.id ? t("system.otherCategory") : cat.label;
   async function handleSaveSetting(key) {
     const draft = (drafts[key] ?? "").toString();
     if (!draft.trim() && draft !== "0" && draft.toLowerCase() !== "false") return;
@@ -2425,25 +2482,63 @@ function SystemSettingsPanel({
     ] }),
     loadError && /* @__PURE__ */ jsx32("div", { className: "rounded-lg border border-[var(--color-state-error-bg)] bg-[var(--color-state-error-bg)] px-3 py-2 text-xs text-[var(--color-state-error-fg)] mb-4", children: loadError }),
     loading && !loadError && /* @__PURE__ */ jsx32("div", { className: "text-xs text-[var(--color-text-muted)]", children: t("common.loading") }),
-    !loading && !loadError && /* @__PURE__ */ jsxs17("div", { className: "space-y-6", children: [
-      [...categories, OTHER_CATEGORY].map((cat) => {
+    !loading && !loadError && /* @__PURE__ */ jsxs17("div", { className: "space-y-4", children: [
+      shown2.length > 1 && /* @__PURE__ */ jsx32("div", { role: "tablist", "aria-label": t("system.title"), className: "flex flex-wrap gap-1 border-b border-[var(--color-border-default)]", children: shown2.map((cat) => {
         const rows = groupedSettings[cat.id] ?? [];
-        if (rows.length === 0) return null;
-        return /* @__PURE__ */ jsxs17("section", { children: [
-          /* @__PURE__ */ jsx32("h3", { className: "text-xs font-semibold text-[var(--color-text-secondary)] uppercase tracking-widest mb-1", children: cat.id === OTHER_CATEGORY.id ? t("system.otherCategory") : cat.label }),
-          cat.description && /* @__PURE__ */ jsx32("p", { className: "text-[11px] text-[var(--color-text-muted)] mb-2", children: cat.description }),
+        const states = rows.map(stateOf);
+        const mark = states.includes("error") ? "error" : states.includes("unsaved") ? "unsaved" : null;
+        const selected = cat.id === active?.id;
+        return /* @__PURE__ */ jsxs17(
+          "button",
+          {
+            type: "button",
+            role: "tab",
+            "aria-selected": selected,
+            "data-category": cat.id,
+            onClick: () => choose(cat.id),
+            className: selected ? "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-[var(--color-accent-primary)] px-3 py-1.5 text-xs font-semibold text-[var(--color-accent-primary)]" : "-mb-px flex items-center gap-1.5 rounded-t border-b-2 border-transparent px-3 py-1.5 text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]",
+            children: [
+              /* @__PURE__ */ jsx32("span", { children: labelOf(cat) }),
+              /* @__PURE__ */ jsx32("span", { className: "rounded-full bg-[var(--color-surface)] px-1.5 text-[10px] text-[var(--color-text-muted)]", children: rows.length }),
+              mark && /* @__PURE__ */ jsx32(
+                "span",
+                {
+                  "data-mark": mark,
+                  "aria-label": t(mark === "error" ? "system.stateError" : "system.stateUnsaved"),
+                  className: `h-2 w-2 rounded-full ${mark === "error" ? "bg-[var(--color-state-error-fg)]" : "bg-[var(--color-state-warning-fg)]"}`
+                }
+              )
+            ]
+          },
+          cat.id
+        );
+      }) }),
+      active && [active].map((cat) => {
+        const rows = groupedSettings[cat.id] ?? [];
+        const changed2 = rows.filter((r) => stateOf(r) !== "default").length;
+        return /* @__PURE__ */ jsxs17("section", { role: shown2.length > 1 ? "tabpanel" : void 0, "aria-label": labelOf(cat), children: [
+          /* @__PURE__ */ jsxs17("header", { className: "mb-2 flex items-start justify-between gap-3 rounded-lg border-l-4 border-[var(--color-accent-primary)] bg-[var(--color-surface)] px-3 py-2", children: [
+            /* @__PURE__ */ jsxs17("div", { className: "min-w-0", children: [
+              /* @__PURE__ */ jsx32("h3", { className: "text-sm font-semibold text-[var(--color-text-primary)]", children: labelOf(cat) }),
+              cat.description && /* @__PURE__ */ jsx32("p", { className: "mt-0.5 text-[11px] text-[var(--color-text-muted)]", children: cat.description })
+            ] }),
+            /* @__PURE__ */ jsx32("span", { "data-count": "changed", className: "shrink-0 text-[11px] font-medium text-[var(--color-accent-primary)]", children: t("system.changedCount", { changed: changed2, total: rows.length }) })
+          ] }),
           /* @__PURE__ */ jsx32("div", { className: "rounded-lg border border-[var(--color-border-default)] bg-[var(--color-canvas)] divide-y divide-[var(--color-border-default)]", children: rows.map((s) => {
             const draft = drafts[s.key] ?? s.value;
             const dirty = draft !== (savedNow[s.key] ?? s.value);
             const inputType = inputTypeFor(s.value_type);
             const saving = savingKey === s.key;
             const err = saveErrors[s.key];
-            return /* @__PURE__ */ jsxs17("div", { className: "p-4", children: [
+            const state = stateOf(s);
+            return /* @__PURE__ */ jsxs17("div", { "data-state": state, className: `border-l-4 p-4 ${STATE_STYLE[state].edge}`, children: [
               /* @__PURE__ */ jsxs17("div", { className: "flex items-start justify-between gap-4 mb-1", children: [
                 /* @__PURE__ */ jsxs17("div", { className: "min-w-0", children: [
-                  /* @__PURE__ */ jsx32("div", { className: s.label ? "text-sm font-medium text-[var(--color-text-primary)]" : "text-sm font-medium text-[var(--color-text-primary)] font-mono", children: s.label || s.key }),
-                  s.label && /* @__PURE__ */ jsx32("div", { className: "text-[10px] text-[var(--color-text-muted)] font-mono mt-0.5", children: s.key }),
-                  /* @__PURE__ */ jsx32("div", { className: "text-[10px] text-[var(--color-text-muted)] uppercase tracking-widest mt-0.5", children: s.value_type })
+                  /* @__PURE__ */ jsxs17("div", { className: "flex flex-wrap items-center gap-2", children: [
+                    /* @__PURE__ */ jsx32("span", { className: s.label ? "text-sm font-medium text-[var(--color-text-primary)]" : "text-sm font-medium text-[var(--color-text-primary)] font-mono", children: s.label || s.key }),
+                    /* @__PURE__ */ jsx32("span", { "data-badge": state, className: `rounded-full px-1.5 py-0.5 text-[10px] font-medium ${STATE_STYLE[state].badge}`, children: t(state === "error" ? "system.stateError" : state === "unsaved" ? "system.stateUnsaved" : state === "changed" ? "system.stateChanged" : "system.stateDefault") })
+                  ] }),
+                  s.label && /* @__PURE__ */ jsx32("div", { className: "text-[10px] text-[var(--color-text-muted)] font-mono mt-0.5", children: s.key })
                 ] }),
                 canEdit && /* @__PURE__ */ jsxs17("div", { className: "flex shrink-0 items-center gap-2", children: [
                   /* @__PURE__ */ jsx32(

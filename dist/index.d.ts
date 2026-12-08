@@ -1199,6 +1199,11 @@ declare const sk: {
     "sidebar.width": string;
     "system.appliesSoon": string;
     "system.changed": string;
+    "system.changedCount": string;
+    "system.stateChanged": string;
+    "system.stateDefault": string;
+    "system.stateError": string;
+    "system.stateUnsaved": string;
     "system.choicesUnavailable": string;
     "system.defaultValue": string;
     "system.description": string;
