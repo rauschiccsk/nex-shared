@@ -148,6 +148,13 @@
   --color-category-4-solid: #e11d48; /* rose-600 */
   --color-category-5-solid: #0891b2; /* cyan-600 */
   --color-category-6-solid: #3b82f6; /* blue-500 */
+  /* DEV-700 — the messages of a conversation: the person's and the agent's, never a button's colour. */
+  --color-chat-own-bg: #ede9fe;
+  --color-chat-own-fg: #1e1b4b;
+  --color-chat-own-border: #c4b5fd;
+  --color-chat-agent-bg: #ffffff;
+  --color-chat-agent-fg: #0f172a;
+  --color-chat-agent-border: #e2e8f0;
 
   /* === Status (light) === */
   --color-state-success-bg: #dcfce7; /* green-100 */
@@ -232,6 +239,13 @@ html.dark {
   --color-category-4-solid: #e11d48;
   --color-category-5-solid: #0891b2;
   --color-category-6-solid: #3b82f6;
+  /* DEV-700 — the messages of a conversation: the person's and the agent's, never a button's colour. */
+  --color-chat-own-bg: #231f47;
+  --color-chat-own-fg: #e6e9ee;
+  --color-chat-own-border: #4c43a8;
+  --color-chat-agent-bg: #161b22;
+  --color-chat-agent-fg: #e6e9ee;
+  --color-chat-agent-border: #2a323d;
 
   --color-state-success-bg: rgb(34 197 94 / 0.15);
   --color-state-success-fg: #86efac;
@@ -361,6 +375,13 @@ html[data-theme="ostre"] {
   --color-category-4-solid: #c2003f;
   --color-category-5-solid: #00616b;
   --color-category-6-solid: #0040e6;
+  /* DEV-700 — the messages of a conversation: the person's and the agent's, never a button's colour. */
+  --color-chat-own-bg: #e5edff;
+  --color-chat-own-fg: #000000;
+  --color-chat-own-border: #6f95f7;
+  --color-chat-agent-bg: #f2f2f2;
+  --color-chat-agent-fg: #000000;
+  --color-chat-agent-border: #b3b3b3;
 
   --color-role-name: #0a46ff;
   --color-role-version: #b000b0;
@@ -447,6 +468,13 @@ html.dark[data-theme="ostre"] {
   --color-category-4-solid: #ff5c8f;
   --color-category-5-solid: #20e0e8;
   --color-category-6-solid: #4d8dff;
+  /* DEV-700 — the messages of a conversation: the person's and the agent's, never a button's colour. */
+  --color-chat-own-bg: #0d1a3d;
+  --color-chat-own-fg: #ffffff;
+  --color-chat-own-border: #3d6ef5;
+  --color-chat-agent-bg: #1a1a1a;
+  --color-chat-agent-fg: #ffffff;
+  --color-chat-agent-border: #4d4d4d;
 
   --color-role-name: #5585ff;
   --color-role-version: #f04bf0;

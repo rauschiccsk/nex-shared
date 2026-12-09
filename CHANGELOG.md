@@ -18,6 +18,14 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.52.0
+- `[nové]` **Farby správ rozhovoru** (DEV-700): `--color-chat-own-bg`, `-fg`, `-border` (správa človeka) a
+  `--color-chat-agent-bg`, `-fg`, `-border` (správa agenta) v každej téme a režime. Director pri NEX Finance: „Prompt
+  ktorý som zadal má takú istú farbu ako tlačidlo, je to mätúce.“ Plná farba akcentu patrí tlačidlám; správa človeka je
+  jemne tónovaná plocha. Stráž: text správ má kontrast aspoň 4,5 : 1 a plocha správy človeka je od každého plného
+  tlačidla (akcent, rozhodnutie, úspech, nebezpečná akcia) aspoň 2,5 : 1. Používa ich súčasť rozhovoru šablóny
+  nex-app-kit v0.33.0 (`ChatMessage`).
+
 ## v0.51.0
 - `[vzhľad]` `[API]` **Téma Tlmené zaniká — ostávajú Šedé a Ostré** (DEV-686). Director: „Nastavenie Tlmené je zle
   čitateľné, prosím vyhodiť nevidím v tom zmysel. Zostane Šedé a Ostré“. `THEMES` má `sede` a `ostre`, `ThemeId` už

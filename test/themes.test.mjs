@@ -259,6 +259,8 @@ const GROUPS = {
   buttons: ["success-solid", "success-solid-hover", "danger-solid", "danger-solid-hover"],
   ramp: [...["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"].map((step) => `primary-${step}`), "primary"],
   categories: [1, 2, 3, 4, 5, 6].flatMap((n) => [`category-${n}`, `category-${n}-solid`]),
+  // DEV-700: the messages of a conversation — the person's and the agent's.
+  chat: ["own", "agent"].flatMap((who) => [`chat-${who}-bg`, `chat-${who}-fg`, `chat-${who}-border`]),
 };
 const SEDE = { light: block("@theme"), dark: block("html.dark") };
 const THEMED = THEMES.filter((t) => t.id !== DEFAULT_THEME).flatMap((t) => [
@@ -402,6 +404,25 @@ test("⚠️ the sixth category is blue in every theme — Poradca's colour", ()
     for (const name of ["category-6", "category-6-solid"]) {
       const { hue, chroma } = hueOf(c[`--color-${name}`]);
       assert.ok(hue >= 205 && hue <= 235 && chroma >= 0.3, `${selector}: ${name} ${c[`--color-${name}`]} is not blue (${Math.round(hue)}°)`);
+    }
+  }
+});
+
+// DEV-700 — 09.12.2026 NEX Finance, Dynamické výkazy: the person's message stood in the accent with white words, as the
+// buttons „Nový rozhovor“ and „Odoslať“ beside it. The Director: „Prompt ktorý som zadal má takú istú farbu ako
+// tlačidlo, je to mätúce.“
+test("⚠️ a message of a conversation reads and is never a button — in every theme and mode", () => {
+  const BUTTONS = ["accent-primary", "primary-600", "decision-solid", "success-solid", "danger-solid"];
+  for (const [label, c] of [["Šedé light", SEDE.light], ["Šedé dark", SEDE.dark], ...THEMED.map(([, s]) => [s, block(s)])]) {
+    const colour = (name) => c[`--color-${name}`] ?? SEDE.light[`--color-${name}`];
+    for (const who of ["own", "agent"]) {
+      const ratio = contrast(colour(`chat-${who}-fg`), colour(`chat-${who}-bg`));
+      assert.ok(ratio >= 4.5, `${label}: the ${who} message's words ${ratio.toFixed(2)} : 1`);
+    }
+    assert.notEqual(colour("chat-own-bg"), colour("chat-agent-bg"), `${label}: the person's and the agent's alike`);
+    for (const button of BUTTONS) {
+      const ratio = contrast(colour("chat-own-bg"), colour(button));
+      assert.ok(ratio >= 2.5, `${label}: the person's message ${ratio.toFixed(2)} : 1 from the button colour ${button}`);
     }
   }
 });
