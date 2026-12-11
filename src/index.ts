@@ -60,6 +60,8 @@ export type { SelectProps } from "./Select";
 
 export { Card } from "./Card";
 export type { CardProps } from "./Card";
+export { ProgressBar } from "./ProgressBar";
+export type { ProgressBarProps } from "./ProgressBar";
 
 export { Badge } from "./Badge";
 export type { BadgeProps, BadgeVariant } from "./Badge";

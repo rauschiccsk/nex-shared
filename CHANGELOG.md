@@ -18,6 +18,17 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.53.0
+- `[vzhľad]` **Zmenené nastavenie je zelené** (DEV-726): v `SystemSettingsPanel` má stav „zmenené“ pruh vľavo a štítok
+  v zelenej farbe témy (`--color-state-success-fg`, podklad `--color-state-success-bg`) a rovnako počet zmenených
+  v hlavičke kategórie — doteraz farba akcentu (v NEX Inboxe fialová). Director pri skúške NEX Inbox 2.1.0: „…všetko
+  funguje, len farebné označenie je fialové, chcel by som aby to bolo zelené.“ Chyba ostáva červená, neuložená zmena
+  žltá, predvolená hodnota sivá.
+- `[nové]` **`ProgressBar` — jeden pruh priebehu pre kokpit aj aplikácie** (DEV-730): riadok nad pruhom (čo je hotové
+  vľavo, percentá vpravo) a zelená výplň; `failed` ju zafarbí na červeno. Doteraz ho mal len NEX Studio Visual; šablóna
+  nex-app-kit ho od v0.34.0 používa pri práci na pozadí. Director: „…indikátor by som chcel zelenou farbou a s percentami
+  ako už máme vo viacerých miestach“.
+
 ## v0.52.0
 - `[nové]` **Farby správ rozhovoru** (DEV-700): `--color-chat-own-bg`, `-fg`, `-border` (správa človeka) a
   `--color-chat-agent-bg`, `-fg`, `-border` (správa agenta) v každej téme a režime. Director pri NEX Finance: „Prompt

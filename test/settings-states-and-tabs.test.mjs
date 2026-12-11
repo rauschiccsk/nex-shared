@@ -54,8 +54,8 @@ test("each setting says its state in colour and word: default, changed", () => {
 
   assert.match(html, /data-state="default"[^>]*border-l-\[var\(--color-border-default\)\]/);
   assert.match(html, /data-badge="default"[^>]*>predvolené</);
-  assert.match(html, /data-state="changed"[^>]*border-l-\[var\(--color-accent-primary\)\]/);
-  assert.match(html, /data-badge="changed"[^>]*>zmenené</);
+  assert.match(html, /data-state="changed"[^>]*border-l-\[var\(--color-state-success-fg\)\]/);
+  assert.match(html, /data-badge="changed"[^>]*bg-\[var\(--color-state-success-bg\)\][^>]*>zmenené</);
 });
 
 test("the head of the category is in the accent of the theme and counts what is changed", () => {
@@ -63,6 +63,8 @@ test("the head of the category is in the accent of the theme and counts what is 
 
   assert.match(html, /border-l-4 border-\[var\(--color-accent-primary\)\]/);
   assert.match(html, /data-count="changed"[^>]*>zmenené 1 z 2</);
+  // DEV-726 — the count of changed settings is green like the changed rows.
+  assert.match(html, /data-count="changed"[^>]*text-\[var\(--color-state-success-fg\)\]/);
 });
 
 test("categories with settings are tabs in their order with their counts; the first one is open", () => {

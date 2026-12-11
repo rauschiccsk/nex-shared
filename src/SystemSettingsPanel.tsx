@@ -62,9 +62,11 @@ const STATE_STYLE: Record<RowState, { edge: string; badge: string }> = {
     edge: "border-l-[var(--color-state-warning-fg)]",
     badge: "bg-[var(--color-state-warning-bg)] text-[var(--color-state-warning-fg)]",
   },
+  // DEV-726 — a changed setting in green: „…všetko funguje, len farebné označenie je fialové, chcel by som aby to bolo
+  // zelené.“ (the Director, 11.12.2026, NEX Inbox 2.1.0). The accent stays for actions and the category's heading.
   changed: {
-    edge: "border-l-[var(--color-accent-primary)]",
-    badge: "border border-[var(--color-accent-primary)] text-[var(--color-accent-text)]",
+    edge: "border-l-[var(--color-state-success-fg)]",
+    badge: "bg-[var(--color-state-success-bg)] text-[var(--color-state-success-fg)]",
   },
   default: {
     edge: "border-l-[var(--color-border-default)]",
@@ -234,7 +236,7 @@ export function SystemSettingsPanel({
                       <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">{labelOf(cat)}</h3>
                       {cat.description && <p className="mt-0.5 text-[11px] text-[var(--color-text-muted)]">{cat.description}</p>}
                     </div>
-                    <span data-count="changed" className="shrink-0 text-[11px] font-medium text-[var(--color-accent-text)]">
+                    <span data-count="changed" className="shrink-0 text-[11px] font-medium text-[var(--color-state-success-fg)]">
                       {t("system.changedCount", { changed, total: rows.length })}
                     </span>
                   </header>
