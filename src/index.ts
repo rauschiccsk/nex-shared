@@ -54,6 +54,8 @@ export { Input } from "./Input";
 export type { InputProps } from "./Input";
 export { PasswordInput } from "./PasswordInput";
 export type { PasswordInputProps } from "./PasswordInput";
+export { DateInput, formatDateInput, parseDateInput } from "./DateInput";
+export type { DateInputProps, DateProblem, DateRead } from "./DateInput";
 
 export { Select } from "./Select";
 export type { SelectProps } from "./Select";

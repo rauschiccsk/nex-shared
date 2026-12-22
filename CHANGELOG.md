@@ -18,6 +18,17 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.54.0
+- `[nové]` **`DateInput` — pole dátumu v tvare dd.mm.rrrr s kalendárom** (DEV-860). Aplikácie zadávali dátum poľom
+  prehliadača (`type="date"`), ktorého tvar určuje jazyk prehliadača: po slovensky „07. 12. 2026“, po anglicky
+  „12/07/2026“ — v NEX Inboxe 2.3.0 pod vetou, ktorá písala „07.12.2026“ (takých polí je 53 v deviatich aplikáciách).
+  `DateInput` ukazuje a prijíma dátum v tvare dd.mm.rrrr v každom jazyku; prijme aj „7.12.2026“, „7. 12. 2026“ či
+  „07122026“ a po opustení poľa ho ukáže ako 07.12.2026. Tlačidlo na konci poľa otvorí kalendár prehliadača.
+  Aplikácia dostane dátum ako rrrr-mm-dd (`value`, `onChange`) ako z poľa prehliadača — a len skutočný dátum: nesprávny
+  tvar, neexistujúci deň (31.02.) a dátum mimo `min`/`max` pole neprijme, povie vetou prečo a formulár sa dovtedy
+  nedá odoslať. Rozbor a zápis dátumu sú aj samostatne (`parseDateInput`, `formatDateInput`). Výmena v aplikácii:
+  `<Input type="date" value={v} onChange={(e) => set(e.target.value)} />` → `<DateInput value={v} onChange={set} />`.
+
 ## v0.53.1
 - `[oprava]` `[vzhľad]` **Zašednuté tlačidlo povie pri nabehnutí myšou, prečo sa nedá použiť** (DEV-858). `Button`,
   `IconButton` a triedy `.btn`, `.btn-primary`, `.btn-secondary` po zašednutí vypínali myš

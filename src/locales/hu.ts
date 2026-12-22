@@ -16,6 +16,13 @@ export const hu: Record<MessageKey, Message> = {
   "common.saving": "Mentés…",
   "common.yes": "Igen",
 
+  "dateInput.placeholder": "nn.hh.éééé",
+  "dateInput.pick": "Dátum kiválasztása a naptárból",
+  "dateInput.form": "A dátumot nn.hh.éééé formában adja meg, például 07.12.2026.",
+  "dateInput.day": "Ilyen nap nincs a naptárban.",
+  "dateInput.early": "A legkorábbi lehetséges dátum: {min}.",
+  "dateInput.late": "A legkésőbbi lehetséges dátum: {max}.",
+
   "account.changePassword": "Jelszó módosítása",
   "account.currentPassword": "Jelenlegi jelszó",
   "account.details": "Saját adataim",

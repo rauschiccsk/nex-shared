@@ -436,6 +436,32 @@ interface PasswordInputProps extends Omit<InputProps, "type"> {
 }
 declare function PasswordInput({ reveal, revealLabel, className, autoComplete, ...rest }: PasswordInputProps): react.JSX.Element;
 
+/** Why a typed text is not taken: not a date's form, no such day, before `min`, after `max`. */
+type DateProblem = "form" | "day" | "early" | "late";
+type DateRead = {
+    iso: string;
+    problem: null;
+} | {
+    iso: null;
+    problem: DateProblem;
+};
+interface DateInputProps extends Omit<InputProps, "type" | "value" | "defaultValue" | "onChange" | "min" | "max" | "width"> {
+    /** The date as yyyy-mm-dd; "" for none. */
+    value: string;
+    /** A real date as yyyy-mm-dd, or "" when the field is emptied — never what is not a date. */
+    onChange: (value: string) => void;
+    /** The earliest and the latest date the field takes, as yyyy-mm-dd. */
+    min?: string;
+    max?: string;
+    /** How wide the field is; a date's width by default. A width in `className` wins. */
+    width?: FieldWidth;
+}
+/** A date as yyyy-mm-dd the way the field shows it — dd.mm.yyyy; "" for none or for what is not such a date. */
+declare function formatDateInput(iso: string | null | undefined): string;
+/** What a person typed, read as a date between `min` and `max` (yyyy-mm-dd). An empty text is no date (""). */
+declare function parseDateInput(text: string, min?: string, max?: string): DateRead;
+declare function DateInput({ value, onChange, min, max, width, className, invalid, disabled, onBlur, ...rest }: DateInputProps): react.JSX.Element;
+
 interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "width"> {
     /** Mark the field invalid → red border + `aria-invalid`. */
     invalid?: boolean;
@@ -1135,6 +1161,12 @@ declare const sk: {
     "common.saved": string;
     "common.saving": string;
     "common.yes": string;
+    "dateInput.placeholder": string;
+    "dateInput.pick": string;
+    "dateInput.form": string;
+    "dateInput.day": string;
+    "dateInput.early": string;
+    "dateInput.late": string;
     "account.changePassword": string;
     "account.currentPassword": string;
     "account.details": string;
@@ -1623,4 +1655,4 @@ declare function SavedNotice(): react.JSX.Element;
  *  matter, the order of a list does. */
 declare function hasChanges(saved: unknown, draft: unknown): boolean;
 
-export { type AgentDraft, AgentsPanel, type AgentsPanelProps, type ApiClient, type ApiClientConfig, ApiError, type ApiErrorEnvelope, type AppMessages, AppShell, type AppShellProps, type AuthConfig, type AuthMode, type AuthModule, Badge, type BadgeProps, type BadgeVariant, Brand, type BrandProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, CodeBlock, type CodeBlockProps, CompactRowsContext, DEFAULT_LANGUAGE, DEFAULT_THEME, DataTable, type DataTableAlign, type DataTableColumn, type DataTableProps, DensityContext, type FieldWidth, FormActions, type FormActionsProps, FormField, type FormFieldProps, FormGrid, type FormGridProps, Header, type HeaderProps, type HttpMethod, I18nProvider, type I18nProviderProps, IconButton, type IconButtonProps, Input, type InputProps, LANGUAGES, LAUNCH_WINDOW_PREFIX, LAUNCH_WINDOW_SAVE_DELAY_MS, LAUNCH_WINDOW_STORAGE_KEY, type Language, type LaunchWindow, type LoginAuthModule, type LoginAuthState, type LoginCreds, LoginForm, type LoginFormProps, type Message, type MessageKey, type MessageParams, MyAccountPanel, type MyAccountPanelProps, type MyAccountUser, NavIcon, type NavIconProps, NavItem, type NavItemProps, Page, type PageProps, type PageWidth, PasswordInput, type PasswordInputProps, type PlacementStorage, ProgressBar, type ProgressBarProps, ProtectedRoute, type ProtectedRouteProps, type ReleaseNote, ReleaseNotes, type ReleaseNotesProps, type RequestOptions, ResizeHandle, type ResizeHandleProps, type RowActionProps, RowDeleteButton, RowEditButton, SAVED_NOTICE_MS, SIDEBAR_DEFAULT_WIDTH, SIDEBAR_WIDTH_KEY_PREFIX, SaveBar, type SaveBarProps, SavedNotice, SectionDivider, SectionLabel, type SectionLabelProps, Select, type SelectProps, type ServerChange, SessionsPanel, type SessionsPanelProps, type SettingChoice, type SettingsCategory, type SettingsKitConfig, SettingsShell, type SettingsShellProps, type SettingsTabId, ShellContext, type ShellState, Sidebar, type SidebarProps, StatusBadge, type StatusBadgeProps, type StatusBadgeStatus, type SystemSettingRead, type SystemSettingValueType, SystemSettingsPanel, type SystemSettingsPanelProps, THEMES, type ThemeId, type ThemeOption, ThemePicker, type ThemePickerProps, ThemeToggle, type ThemeToggleProps, type TokenLaunchAuthModule, type TokenLaunchAuthState, type Translate, UserCard, type UserCardProps, type UserFieldSchema, UserForm, type UserFormData, type UserFormProps, type UserRead, type UserSessionRead, UsersPanel, type UsersPanelProps, WIDE_SCREEN_QUERY, type WindowPlacement, accountRefusal, announceSaved, applyTheme, createApiClient, createAuthStore, createTranslator, currentLanguage, currentTranslator, fieldWidthClass, fitToScreen, formatDateTime, hasChanges, inputWidth, isLanguage, languageToReport, localeOf, onServerChange, passwordRefusal, personLanguage, readRememberedWidth, refusalSentence, registerAuthCallback, rememberLaunchWindow, rememberWidth, themeOf, useCompactRows, useDense, useLanguage, useRememberedSidebarWidth, useShell, useT, useWideScreen };
+export { type AgentDraft, AgentsPanel, type AgentsPanelProps, type ApiClient, type ApiClientConfig, ApiError, type ApiErrorEnvelope, type AppMessages, AppShell, type AppShellProps, type AuthConfig, type AuthMode, type AuthModule, Badge, type BadgeProps, type BadgeVariant, Brand, type BrandProps, Button, type ButtonProps, type ButtonSize, type ButtonVariant, Card, type CardProps, CodeBlock, type CodeBlockProps, CompactRowsContext, DEFAULT_LANGUAGE, DEFAULT_THEME, DataTable, type DataTableAlign, type DataTableColumn, type DataTableProps, DateInput, type DateInputProps, type DateProblem, type DateRead, DensityContext, type FieldWidth, FormActions, type FormActionsProps, FormField, type FormFieldProps, FormGrid, type FormGridProps, Header, type HeaderProps, type HttpMethod, I18nProvider, type I18nProviderProps, IconButton, type IconButtonProps, Input, type InputProps, LANGUAGES, LAUNCH_WINDOW_PREFIX, LAUNCH_WINDOW_SAVE_DELAY_MS, LAUNCH_WINDOW_STORAGE_KEY, type Language, type LaunchWindow, type LoginAuthModule, type LoginAuthState, type LoginCreds, LoginForm, type LoginFormProps, type Message, type MessageKey, type MessageParams, MyAccountPanel, type MyAccountPanelProps, type MyAccountUser, NavIcon, type NavIconProps, NavItem, type NavItemProps, Page, type PageProps, type PageWidth, PasswordInput, type PasswordInputProps, type PlacementStorage, ProgressBar, type ProgressBarProps, ProtectedRoute, type ProtectedRouteProps, type ReleaseNote, ReleaseNotes, type ReleaseNotesProps, type RequestOptions, ResizeHandle, type ResizeHandleProps, type RowActionProps, RowDeleteButton, RowEditButton, SAVED_NOTICE_MS, SIDEBAR_DEFAULT_WIDTH, SIDEBAR_WIDTH_KEY_PREFIX, SaveBar, type SaveBarProps, SavedNotice, SectionDivider, SectionLabel, type SectionLabelProps, Select, type SelectProps, type ServerChange, SessionsPanel, type SessionsPanelProps, type SettingChoice, type SettingsCategory, type SettingsKitConfig, SettingsShell, type SettingsShellProps, type SettingsTabId, ShellContext, type ShellState, Sidebar, type SidebarProps, StatusBadge, type StatusBadgeProps, type StatusBadgeStatus, type SystemSettingRead, type SystemSettingValueType, SystemSettingsPanel, type SystemSettingsPanelProps, THEMES, type ThemeId, type ThemeOption, ThemePicker, type ThemePickerProps, ThemeToggle, type ThemeToggleProps, type TokenLaunchAuthModule, type TokenLaunchAuthState, type Translate, UserCard, type UserCardProps, type UserFieldSchema, UserForm, type UserFormData, type UserFormProps, type UserRead, type UserSessionRead, UsersPanel, type UsersPanelProps, WIDE_SCREEN_QUERY, type WindowPlacement, accountRefusal, announceSaved, applyTheme, createApiClient, createAuthStore, createTranslator, currentLanguage, currentTranslator, fieldWidthClass, fitToScreen, formatDateInput, formatDateTime, hasChanges, inputWidth, isLanguage, languageToReport, localeOf, onServerChange, parseDateInput, passwordRefusal, personLanguage, readRememberedWidth, refusalSentence, registerAuthCallback, rememberLaunchWindow, rememberWidth, themeOf, useCompactRows, useDense, useLanguage, useRememberedSidebarWidth, useShell, useT, useWideScreen };

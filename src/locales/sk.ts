@@ -14,6 +14,13 @@ export const sk = {
   "common.saving": "Ukladám…",
   "common.yes": "Áno",
 
+  "dateInput.placeholder": "dd.mm.rrrr",
+  "dateInput.pick": "Vybrať dátum z kalendára",
+  "dateInput.form": "Dátum zadajte v tvare dd.mm.rrrr, napríklad 07.12.2026.",
+  "dateInput.day": "Taký deň v kalendári nie je.",
+  "dateInput.early": "Najskorší možný dátum je {min}.",
+  "dateInput.late": "Najneskorší možný dátum je {max}.",
+
   "account.changePassword": "Zmeniť heslo",
   "account.currentPassword": "Súčasné heslo",
   "account.details": "Moje údaje",

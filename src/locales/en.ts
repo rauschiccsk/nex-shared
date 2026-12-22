@@ -16,6 +16,13 @@ export const en: Record<MessageKey, Message> = {
   "common.saving": "Saving…",
   "common.yes": "Yes",
 
+  "dateInput.placeholder": "dd.mm.yyyy",
+  "dateInput.pick": "Pick the date from the calendar",
+  "dateInput.form": "Enter the date as dd.mm.yyyy, for example 07.12.2026.",
+  "dateInput.day": "There is no such day in the calendar.",
+  "dateInput.early": "The earliest possible date is {min}.",
+  "dateInput.late": "The latest possible date is {max}.",
+
   "account.changePassword": "Change password",
   "account.currentPassword": "Current password",
   "account.details": "My details",
