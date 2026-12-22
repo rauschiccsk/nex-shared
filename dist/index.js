@@ -1,11 +1,11 @@
 // src/Button.tsx
 import { jsx } from "react/jsx-runtime";
-var BASE = "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus:outline-none disabled:opacity-50 disabled:pointer-events-none";
+var BASE = "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
 var VARIANT = {
-  primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
-  secondary: "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
-  ghost: "bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]"
+  primary: "bg-[var(--color-accent-primary)] text-white enabled:hover:bg-[var(--color-accent-primary-hover)]",
+  secondary: "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-active)]",
+  danger: "bg-[var(--color-danger-solid)] text-white enabled:hover:bg-[var(--color-danger-solid-hover)] enabled:active:bg-[var(--color-danger-solid-hover)]",
+  ghost: "bg-transparent text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-hover)]"
 };
 var SIZE = {
   sm: "px-3 py-1.5 text-xs",
@@ -1484,12 +1484,12 @@ function StatusBadge({
 
 // src/IconButton.tsx
 import { jsx as jsx24 } from "react/jsx-runtime";
-var BASE7 = "inline-flex items-center justify-center rounded-md transition-colors focus:outline-none disabled:opacity-50 disabled:pointer-events-none";
+var BASE7 = "inline-flex items-center justify-center rounded-md transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
 var VARIANT3 = {
-  primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
-  secondary: "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
-  ghost: "bg-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]"
+  primary: "bg-[var(--color-accent-primary)] text-white enabled:hover:bg-[var(--color-accent-primary-hover)]",
+  secondary: "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-active)]",
+  danger: "bg-[var(--color-danger-solid)] text-white enabled:hover:bg-[var(--color-danger-solid-hover)] enabled:active:bg-[var(--color-danger-solid-hover)]",
+  ghost: "bg-transparent text-[var(--color-text-muted)] enabled:hover:text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-hover)]"
 };
 var SIZE2 = {
   sm: "p-1.5",

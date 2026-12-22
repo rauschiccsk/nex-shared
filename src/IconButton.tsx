@@ -19,15 +19,15 @@ export interface IconButtonProps
 // padding (no horizontal label space) so it reads as a compact action button. The icon is
 // passed as a ReactNode by the consumer, keeping nex-shared free of any icon dependency.
 const BASE =
-  "inline-flex items-center justify-center rounded-md transition-colors focus:outline-none disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center rounded-md transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
+  primary: "bg-[var(--color-accent-primary)] text-white enabled:hover:bg-[var(--color-accent-primary-hover)]",
   secondary:
-    "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
+    "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-active)]",
+  danger: "bg-[var(--color-danger-solid)] text-white enabled:hover:bg-[var(--color-danger-solid-hover)] enabled:active:bg-[var(--color-danger-solid-hover)]",
   ghost:
-    "bg-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]",
+    "bg-transparent text-[var(--color-text-muted)] enabled:hover:text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-hover)]",
 };
 
 const SIZE: Record<ButtonSize, string> = {

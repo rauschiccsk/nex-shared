@@ -19,14 +19,14 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 // tokens (one indigo source); danger stays an inline red (a destructive action is mode-independent). `gap-2`
 // in BASE spaces an icon+label (Inbox embeds lucide icons in buttons).
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus:outline-none disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed";
 
 const VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)]",
+  primary: "bg-[var(--color-accent-primary)] text-white enabled:hover:bg-[var(--color-accent-primary-hover)]",
   secondary:
-    "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-active)]",
-  danger: "bg-[var(--color-danger-solid)] text-white hover:bg-[var(--color-danger-solid-hover)] active:bg-[var(--color-danger-solid-hover)]",
-  ghost: "bg-transparent text-[var(--color-text-primary)] hover:bg-[var(--color-surface-hover)]",
+    "bg-[var(--color-surface-hover)] text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-active)]",
+  danger: "bg-[var(--color-danger-solid)] text-white enabled:hover:bg-[var(--color-danger-solid-hover)] enabled:active:bg-[var(--color-danger-solid-hover)]",
+  ghost: "bg-transparent text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface-hover)]",
 };
 
 const SIZE: Record<ButtonSize, string> = {

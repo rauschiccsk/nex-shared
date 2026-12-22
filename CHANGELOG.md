@@ -18,6 +18,15 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.53.1
+- `[oprava]` `[vzhľad]` **Zašednuté tlačidlo povie pri nabehnutí myšou, prečo sa nedá použiť** (DEV-858). `Button`,
+  `IconButton` a triedy `.btn`, `.btn-primary`, `.btn-secondary` po zašednutí vypínali myš
+  (`disabled:pointer-events-none`), takže prehliadač dôvod z `title` neukázal v žiadnej aplikácii — v NEX Inboxe 2.3.0
+  ho nesú zašednuté „Načítať firmy“ a „Pripojiť VERTECO“ a nikto ho nevidel. Zašednuté tlačidlo teraz myš prijme, má
+  kurzor zákazu (`disabled:cursor-not-allowed`) a kliknutiu bráni skutočný `disabled` ako doteraz; farba pri nabehnutí
+  a stlačení platí len pre použiteľné tlačidlo (`enabled:hover:`, `enabled:active:`). Stráži to
+  `test/disabled-reason.test.mjs`.
+
 ## v0.53.0
 - `[vzhľad]` **Zmenené nastavenie je zelené** (DEV-726): v `SystemSettingsPanel` má stav „zmenené“ pruh vľavo a štítok
   v zelenej farbe témy (`--color-state-success-fg`, podklad `--color-state-success-bg`) a rovnako počet zmenených
