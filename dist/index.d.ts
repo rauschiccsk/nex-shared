@@ -446,10 +446,10 @@ type DateRead = {
     problem: DateProblem;
 };
 interface DateInputProps extends Omit<InputProps, "type" | "value" | "defaultValue" | "onChange" | "min" | "max" | "width"> {
-    /** The date as yyyy-mm-dd; "" for none. */
-    value: string;
-    /** A real date as yyyy-mm-dd, or "" when the field is emptied — never what is not a date. */
-    onChange: (value: string) => void;
+    /** The date as yyyy-mm-dd; "" for none; null while the field holds what is not a date (what `onChange` gave). */
+    value: string | null;
+    /** A real date as yyyy-mm-dd, "" when the field is emptied, null while it holds what is not a date — never the text. */
+    onChange: (value: string | null) => void;
     /** The earliest and the latest date the field takes, as yyyy-mm-dd. */
     min?: string;
     max?: string;
@@ -1160,6 +1160,7 @@ declare const sk: {
     "common.save": string;
     "common.saved": string;
     "common.saving": string;
+    "saveBar.invalid": string;
     "common.yes": string;
     "dateInput.placeholder": string;
     "dateInput.pick": string;
@@ -1632,6 +1633,11 @@ interface SaveBarProps {
     dirty: boolean;
     /** The save is on its way — both buttons wait. */
     saving?: boolean;
+    /**
+     * A field holds what is not a valid value (DateInput gives null): Uložiť is greyed and says why, Zrušiť stays active.
+     * DEV-860 — 23.12.2026 NEX Inbox 2.3.1 had Uložiť active under a date field that showed „Taký deň v kalendári nie je.“
+     */
+    invalid?: boolean;
     onSave: () => void;
     /** Zrušiť: drop the changes, the form shows what is saved again — in a dialog, close it. */
     onCancel: () => void;
@@ -1643,7 +1649,7 @@ interface SaveBarProps {
     saveLabel?: ReactNode;
     className?: string;
 }
-declare function SaveBar({ dirty, saving, onSave, onCancel, inDialog, error, saveLabel, className }: SaveBarProps): react.JSX.Element;
+declare function SaveBar({ dirty, saving, invalid, onSave, onCancel, inDialog, error, saveLabel, className, }: SaveBarProps): react.JSX.Element;
 
 /** How long the notice stays. */
 declare const SAVED_NOTICE_MS = 3000;

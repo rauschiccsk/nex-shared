@@ -18,6 +18,19 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.55.0
+- `[API]` `[oprava]` **`DateInput` dá aplikácii `null`, kým pole drží to, čo nie je dátum** (DEV-860). V UAT NEX Inbox
+  2.3.1 (23.12.2026) pole po zadaní 31.02.2026 povedalo „Taký deň v kalendári nie je.“, ale „Zrušiť“ ostalo sivé.
+  Po platnej zmene na 02.12.2026 a potom 31.02.2026 bolo „Uložiť“ aktívne a uložilo by 02.12.2026. Pole 0.54.0
+  nesprávny text nechalo len pre seba a formuláre aplikácií pod `SaveBar` nemajú `<form>`, ktorý by ich zastavil.
+  Teraz `onChange` dostane `null`, kým pole drží napoly zadaný dátum, neexistujúci deň alebo dátum mimo `min`/`max`,
+  a `value` prijme `null` späť; prázdne pole je ďalej `""`. **Úprava v aplikácii:** hodnota poľa má typ
+  `string | null` a `null` sa nikdy neuloží ani nepoužije ako filter; pod formulárom `SaveBar` s
+  `invalid={hodnota === null}`; „Zrušiť“ vráti uloženú hodnotu do `value` a pole ju znova ukáže.
+- `[nové]` **`SaveBar` — `invalid`**: „Uložiť“ zašedne a pri nabehnutí myšou povie „Najprv opravte pole s chybou.“,
+  „Zrušiť“ ostáva aktívne. Skúška `test/date-input-in-a-form.test.mjs` píše do poľa a kliká v dokumente prehliadača
+  (jsdom) presne vo formulári, aký majú aplikácie.
+
 ## v0.54.0
 - `[nové]` **`DateInput` — pole dátumu v tvare dd.mm.rrrr s kalendárom** (DEV-860). Aplikácie zadávali dátum poľom
   prehliadača (`type="date"`), ktorého tvar určuje jazyk prehliadača: po slovensky „07. 12. 2026“, po anglicky

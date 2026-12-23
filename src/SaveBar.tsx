@@ -12,6 +12,11 @@ export interface SaveBarProps {
   dirty: boolean;
   /** The save is on its way — both buttons wait. */
   saving?: boolean;
+  /**
+   * A field holds what is not a valid value (DateInput gives null): Uložiť is greyed and says why, Zrušiť stays active.
+   * DEV-860 — 23.12.2026 NEX Inbox 2.3.1 had Uložiť active under a date field that showed „Taký deň v kalendári nie je.“
+   */
+  invalid?: boolean;
   onSave: () => void;
   /** Zrušiť: drop the changes, the form shows what is saved again — in a dialog, close it. */
   onCancel: () => void;
@@ -24,7 +29,17 @@ export interface SaveBarProps {
   className?: string;
 }
 
-export function SaveBar({ dirty, saving = false, onSave, onCancel, inDialog = false, error, saveLabel, className = "" }: SaveBarProps) {
+export function SaveBar({
+  dirty,
+  saving = false,
+  invalid = false,
+  onSave,
+  onCancel,
+  inDialog = false,
+  error,
+  saveLabel,
+  className = "",
+}: SaveBarProps) {
   const t = useT();
   return (
     <div className={`mt-4 flex flex-wrap items-center justify-end gap-3 ${className}`.trim()}>
@@ -32,7 +47,7 @@ export function SaveBar({ dirty, saving = false, onSave, onCancel, inDialog = fa
       <Button variant="secondary" onClick={onCancel} disabled={saving || (!dirty && !inDialog)}>
         {t("common.cancel")}
       </Button>
-      <Button onClick={onSave} disabled={saving || !dirty}>
+      <Button onClick={onSave} disabled={saving || !dirty || invalid} title={invalid ? t("saveBar.invalid") : undefined}>
         {saving ? t("common.saving") : (saveLabel ?? t("common.save"))}
       </Button>
     </div>

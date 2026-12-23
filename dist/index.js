@@ -52,6 +52,7 @@ var en = {
   "common.save": "Save",
   "common.saved": "Saved",
   "common.saving": "Saving\u2026",
+  "saveBar.invalid": "First correct the field with the error.",
   "common.yes": "Yes",
   "dateInput.placeholder": "dd.mm.yyyy",
   "dateInput.pick": "Pick the date from the calendar",
@@ -229,6 +230,7 @@ var hu = {
   "common.save": "Ment\xE9s",
   "common.saved": "Mentve",
   "common.saving": "Ment\xE9s\u2026",
+  "saveBar.invalid": "El\u0151bb jav\xEDtsa ki a hib\xE1s mez\u0151t.",
   "common.yes": "Igen",
   "dateInput.placeholder": "nn.hh.\xE9\xE9\xE9\xE9",
   "dateInput.pick": "D\xE1tum kiv\xE1laszt\xE1sa a napt\xE1rb\xF3l",
@@ -400,6 +402,7 @@ var sk = {
   "common.save": "Ulo\u017Ei\u0165",
   "common.saved": "Ulo\u017Een\xE9",
   "common.saving": "Uklad\xE1m\u2026",
+  "saveBar.invalid": "Najprv opravte pole s chybou.",
   "common.yes": "\xC1no",
   "dateInput.placeholder": "dd.mm.rrrr",
   "dateInput.pick": "Vybra\u0165 d\xE1tum z kalend\xE1ra",
@@ -1447,10 +1450,8 @@ function DateInput({
   const type = (next) => {
     setText(next);
     const read = parseDateInput(next, min, max);
-    if (read.problem === null) {
-      setProblem(null);
-      if (read.iso !== value) onChange(read.iso);
-    }
+    if (read.problem === null) setProblem(null);
+    if (read.iso !== value) onChange(read.iso);
   };
   const leave = (event) => {
     const read = parseDateInput(text, min, max);
@@ -1504,7 +1505,7 @@ function DateInput({
           type: "date",
           tabIndex: -1,
           "aria-hidden": "true",
-          value,
+          value: value ?? "",
           min,
           max,
           disabled,
@@ -3460,12 +3461,22 @@ import { useEffect as useEffect9, useState as useState16 } from "react";
 
 // src/SaveBar.tsx
 import { jsx as jsx38, jsxs as jsxs23 } from "react/jsx-runtime";
-function SaveBar({ dirty, saving = false, onSave, onCancel, inDialog = false, error, saveLabel, className = "" }) {
+function SaveBar({
+  dirty,
+  saving = false,
+  invalid = false,
+  onSave,
+  onCancel,
+  inDialog = false,
+  error,
+  saveLabel,
+  className = ""
+}) {
   const t = useT();
   return /* @__PURE__ */ jsxs23("div", { className: `mt-4 flex flex-wrap items-center justify-end gap-3 ${className}`.trim(), children: [
     error ? /* @__PURE__ */ jsx38("div", { className: "text-sm text-[var(--color-state-error-fg)]", children: error }) : null,
     /* @__PURE__ */ jsx38(Button, { variant: "secondary", onClick: onCancel, disabled: saving || !dirty && !inDialog, children: t("common.cancel") }),
-    /* @__PURE__ */ jsx38(Button, { onClick: onSave, disabled: saving || !dirty, children: saving ? t("common.saving") : saveLabel ?? t("common.save") })
+    /* @__PURE__ */ jsx38(Button, { onClick: onSave, disabled: saving || !dirty || invalid, title: invalid ? t("saveBar.invalid") : void 0, children: saving ? t("common.saving") : saveLabel ?? t("common.save") })
   ] });
 }
 

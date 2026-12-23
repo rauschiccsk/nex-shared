@@ -14,6 +14,7 @@ export const hu: Record<MessageKey, Message> = {
   "common.save": "Mentés",
   "common.saved": "Mentve",
   "common.saving": "Mentés…",
+  "saveBar.invalid": "Előbb javítsa ki a hibás mezőt.",
   "common.yes": "Igen",
 
   "dateInput.placeholder": "nn.hh.éééé",

@@ -6,8 +6,12 @@
  * field stood under a sentence that wrote „07.12.2026“. This field is the library's text field: it shows and takes
  * dd.mm.yyyy in every language, and the button at its end opens the browser's calendar to pick a day.
  *
- * The app gets the date as yyyy-mm-dd, as from the browser's field — and only a real date: a text that is not one is
- * kept in the field with the reason under it, and a form around the field does not submit while it stands there.
+ * The app gets the date as yyyy-mm-dd, as from the browser's field, "" for an emptied field — and null while the field
+ * holds what is not a date (half typed, no such day, before `min`, after `max`). The text stays in the field with the
+ * reason under it; the app must not save null — SaveBar's `invalid` greys Uložiť with the reason, and Zrušiť (the
+ * saved value back in `value`) puts the saved date back into the field. A form around the field does not submit either.
+ * 23.12.2026, the UAT of NEX Inbox 2.3.1: the field of 0.54.0 kept what is not a date to itself, so Zrušiť stayed grey
+ * and Uložiť would have saved the date typed before.
  */
 
 import { useEffect, useId, useRef, useState, type FocusEvent } from "react";
@@ -23,10 +27,10 @@ export type DateRead = { iso: string; problem: null } | { iso: null; problem: Da
 
 export interface DateInputProps
   extends Omit<InputProps, "type" | "value" | "defaultValue" | "onChange" | "min" | "max" | "width"> {
-  /** The date as yyyy-mm-dd; "" for none. */
-  value: string;
-  /** A real date as yyyy-mm-dd, or "" when the field is emptied — never what is not a date. */
-  onChange: (value: string) => void;
+  /** The date as yyyy-mm-dd; "" for none; null while the field holds what is not a date (what `onChange` gave). */
+  value: string | null;
+  /** A real date as yyyy-mm-dd, "" when the field is emptied, null while it holds what is not a date — never the text. */
+  onChange: (value: string | null) => void;
   /** The earliest and the latest date the field takes, as yyyy-mm-dd. */
   min?: string;
   max?: string;
@@ -102,10 +106,9 @@ export function DateInput({
   const type = (next: string) => {
     setText(next);
     const read = parseDateInput(next, min, max);
-    if (read.problem === null) {
-      setProblem(null);
-      if (read.iso !== value) onChange(read.iso);
-    }
+    if (read.problem === null) setProblem(null);
+    // What is not a date reaches the app as null — it greys Uložiť and lets Zrušiť put the saved date back.
+    if (read.iso !== value) onChange(read.iso);
   };
 
   const leave = (event: FocusEvent<HTMLInputElement>) => {
@@ -158,7 +161,7 @@ export function DateInput({
           type="date"
           tabIndex={-1}
           aria-hidden="true"
-          value={value}
+          value={value ?? ""}
           min={min}
           max={max}
           disabled={disabled}
