@@ -1,4 +1,6 @@
 export { Button } from "./Button";
+export { ConfirmInline } from "./ConfirmInline";
+export type { ConfirmInlineProps } from "./ConfirmInline";
 export type { ButtonProps, ButtonVariant, ButtonSize } from "./Button";
 
 export { AppShell } from "./AppShell";

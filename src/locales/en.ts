@@ -14,7 +14,9 @@ export const en: Record<MessageKey, Message> = {
   "common.save": "Save",
   "common.saved": "Saved",
   "common.saving": "Saving…",
+  "common.working": "Working…",
   "saveBar.invalid": "First correct the field with the error.",
+  "saveBar.unchanged": "You have not changed anything yet.",
   "common.yes": "Yes",
 
   "dateInput.placeholder": "dd.mm.yyyy",

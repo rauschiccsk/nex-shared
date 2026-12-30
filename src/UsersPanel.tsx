@@ -14,6 +14,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { personLanguage, UserForm, type UserFormData } from "./UserForm";
 import type { UserFieldSchema, UserRead } from "./settings-types";
 import { LANGUAGES, useT, type Language } from "./i18n";
+import { ConfirmInline } from "./ConfirmInline";
 import { RowDeleteButton, RowEditButton } from "./RowActions";
 import { announceSaved } from "./savedNotice";
 
@@ -282,25 +283,14 @@ export function UsersPanel({
                         <span className="text-xs text-[var(--color-text-muted)]">—</span>
                       )
                     ) : confirmingDeleteId === u.id ? (
-                      <div className="flex items-center justify-end gap-2 text-xs">
-                        <span className="text-[var(--color-text-secondary)]">{t("users.confirmDelete")}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleConfirmDelete(u.id)}
-                          disabled={deleting}
-                          className="px-2 py-0.5 text-[var(--color-status-error)] border border-[var(--color-state-error-bg)] rounded hover:bg-[var(--color-state-error-bg)] disabled:opacity-40"
-                        >
-                          {t("common.yes")}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmingDeleteId(null)}
-                          disabled={deleting}
-                          className="px-2 py-0.5 text-[var(--color-text-secondary)] border border-[var(--color-border-default)] rounded hover:bg-[var(--color-surface-hover)]"
-                        >
-                          {t("common.no")}
-                        </button>
-                      </div>
+                      <ConfirmInline
+                        question={t("users.confirmDelete")}
+                        confirmLabel={t("common.delete")}
+                        cancelLabel={t("common.cancel")}
+                        onConfirm={() => handleConfirmDelete(u.id)}
+                        onCancel={() => setConfirmingDeleteId(null)}
+                        busy={deleting}
+                      />
                     ) : (
                       <div className="flex items-center justify-end gap-3">
                         {ownActions}

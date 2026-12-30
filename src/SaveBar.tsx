@@ -44,10 +44,19 @@ export function SaveBar({
   return (
     <div className={`mt-4 flex flex-wrap items-center justify-end gap-3 ${className}`.trim()}>
       {error ? <div className="text-sm text-[var(--color-state-error-fg)]">{error}</div> : null}
-      <Button variant="secondary" onClick={onCancel} disabled={saving || (!dirty && !inDialog)}>
+      <Button
+        variant="secondary"
+        onClick={onCancel}
+        disabled={saving || (!dirty && !inDialog)}
+        title={saving ? t("common.saving") : !dirty && !inDialog ? t("saveBar.unchanged") : undefined}
+      >
         {t("common.cancel")}
       </Button>
-      <Button onClick={onSave} disabled={saving || !dirty || invalid} title={invalid ? t("saveBar.invalid") : undefined}>
+      <Button
+        onClick={onSave}
+        disabled={saving || !dirty || invalid}
+        title={saving ? undefined : !dirty ? t("saveBar.unchanged") : invalid ? t("saveBar.invalid") : undefined}
+      >
         {saving ? t("common.saving") : (saveLabel ?? t("common.save"))}
       </Button>
     </div>

@@ -11,6 +11,7 @@
 
 import { useMemo, useState } from "react";
 import type { UserSessionRead } from "./settings-types";
+import { ConfirmInline } from "./ConfirmInline";
 import { formatDateTime, useLanguage, useT } from "./i18n";
 
 export interface SessionsPanelProps {
@@ -138,25 +139,14 @@ export function SessionsPanel({
                     {!canRevoke ? (
                       <span className="text-xs text-[var(--color-text-muted)]">—</span>
                     ) : confirmingId === s.id ? (
-                      <div className="flex items-center justify-end gap-2 text-xs">
-                        <span className="text-[var(--color-text-secondary)]">{t("sessions.confirmRevoke")}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleRevoke(s.id)}
-                          disabled={revoking}
-                          className="px-2 py-0.5 text-[var(--color-status-error)] border border-[var(--color-state-error-bg)] rounded hover:bg-[var(--color-state-error-bg)] disabled:opacity-40"
-                        >
-                          {t("common.yes")}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmingId(null)}
-                          disabled={revoking}
-                          className="px-2 py-0.5 text-[var(--color-text-secondary)] border border-[var(--color-border-default)] rounded hover:bg-[var(--color-surface-hover)]"
-                        >
-                          {t("common.no")}
-                        </button>
-                      </div>
+                      <ConfirmInline
+                        question={t("sessions.confirmRevoke")}
+                        confirmLabel={t("common.yes")}
+                        cancelLabel={t("common.no")}
+                        onConfirm={() => handleRevoke(s.id)}
+                        onCancel={() => setConfirmingId(null)}
+                        busy={revoking}
+                      />
                     ) : (
                       <button
                         type="button"

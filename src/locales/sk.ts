@@ -12,7 +12,9 @@ export const sk = {
   "common.save": "Uložiť",
   "common.saved": "Uložené",
   "common.saving": "Ukladám…",
+  "common.working": "Pracujem…",
   "saveBar.invalid": "Najprv opravte pole s chybou.",
+  "saveBar.unchanged": "Zatiaľ ste nič nezmenili.",
   "common.yes": "Áno",
 
   "dateInput.placeholder": "dd.mm.rrrr",

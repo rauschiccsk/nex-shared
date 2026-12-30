@@ -269,7 +269,8 @@ export function SystemSettingsPanel({
                                   type="button"
                                   onClick={() => setDrafts((prev) => ({ ...prev, [s.key]: savedNow[s.key] ?? s.value }))}
                                   disabled={saving || !dirty}
-                                  className="shrink-0 px-3 py-1.5 text-xs font-medium rounded border border-[var(--color-border-default)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface)] disabled:opacity-40 disabled:cursor-not-allowed"
+                                  title={saving ? t("common.saving") : !dirty ? t("saveBar.unchanged") : undefined}
+                                  className="shrink-0 px-3 py-1.5 text-xs font-medium rounded border border-[var(--color-border-default)] text-[var(--color-text-primary)] enabled:hover:bg-[var(--color-surface)] disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                   {t("common.cancel")}
                                 </button>
@@ -277,7 +278,16 @@ export function SystemSettingsPanel({
                                   type="button"
                                   onClick={() => handleSaveSetting(s.key, draft)}
                                   disabled={saving || !dirty || s.choices?.length === 0}
-                                  className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
+                                  title={
+                                    saving
+                                      ? undefined
+                                      : s.choices?.length === 0
+                                        ? t("system.choicesUnavailable")
+                                        : !dirty
+                                          ? t("saveBar.unchanged")
+                                          : undefined
+                                  }
+                                  className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 enabled:hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
                                 >
                                   {saving ? t("common.saving") : t("common.save")}
                                 </button>

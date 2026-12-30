@@ -18,6 +18,18 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.57.0
+- `[vzhľad]` **Potvrdenie vymazania v Používateľoch a zrušenia relácie má tlačidlá knižnice** (DEV-1280). Potvrdzujúce
+  tlačidlo je červené podľa témy ako každé iné vymazanie v aplikácii, druhé je bežné tlačidlo: v Používateľoch
+  „Naozaj vymazať?“ — „Vymazať“ a „Zrušiť“, v Reláciách „Zrušiť reláciu?“ — „Áno“ a „Nie“. Doteraz si ich panely
+  kreslili samy, malé a priehľadné, a v NEX Manageri vyzerali inak ako okno vymazania modulu. Kým odpoveď servera
+  nepríde, obe tlačidlá čakajú a povedia „Pracujem…“.
+- `[nové]` **`ConfirmInline`** — potvrdenie v riadku tabuľky (otázka, červené potvrdenie, druhé tlačidlo) pre aplikácie,
+  ktoré potrebujú to isté vo vlastnej tabuľke.
+- `[oprava]` **Zašednuté „Uložiť“ a „Zrušiť“ povedia prečo** (DEV-861). Pod formulárom (`SaveBar`) a pri nastavení
+  v Systéme povedia pri nabehnutí myšou „Zatiaľ ste nič nezmenili.“, počas ukladania „Ukladám…“; nastavenie, ktorého
+  ponuka sa nedá načítať, povie to. Zašednuté tlačidlo nastavenia v Systéme už nemení farbu pod myšou.
+
 ## v0.56.0
 - `[vzhľad]` **Na dotykovej obrazovke je ovládací prvok najmenej 24 px, nie 44 px** (DEV-1102). Riadky ľavého panela,
   zbalené karty a riadky zoznamov boli na PC také nízke, ako treba, ale na mobile ich pravidlo pre dotyk naťahovalo na
