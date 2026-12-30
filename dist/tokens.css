@@ -509,10 +509,11 @@ html.dark[data-theme="ostre"] {
     cursor: pointer;
   }
 
-  /* v0.20.0: on a touch screen every control is at least 44 px — the smallest target a finger hits reliably
-     (Apple HIG, WCAG 2.5.5). Only where the primary pointer is coarse: with a mouse nothing changes. In the base
-     layer on purpose, so an app's own utility class (e.g. `min-h-0` on a deliberate exception) still wins. A link
-     inside running text keeps the height of its line and is not listed here. */
+  /* v0.20.0, v0.56.0: on a touch screen every control is at least 24 px — the minimum target of WCAG 2.2 AA (2.5.8
+     Target Size Minimum); a row is as low on a phone as on a computer (DEV-1102: 44 px, Apple's recommendation,
+     stretched every row of a dense list on a phone). Only where the primary pointer is coarse: with a mouse nothing
+     changes. In the base layer on purpose, so an app's own utility class (e.g. `min-h-0` on a deliberate exception)
+     still wins. A link inside running text keeps the height of its line and is not listed here. */
   @media (pointer: coarse) {
     button,
     [role="button"],
@@ -521,18 +522,18 @@ html.dark[data-theme="ostre"] {
     textarea,
     summary,
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
-      min-height: 44px;
+      min-height: 24px;
     }
 
     button,
     [role="button"],
     [role="tab"] {
-      min-width: 44px;
+      min-width: 24px;
     }
 
     /* A checkbox or radio is touched through its label — the whole row is the target. */
     label:has(input[type="checkbox"], input[type="radio"]) {
-      min-height: 44px;
+      min-height: 24px;
     }
   }
 }

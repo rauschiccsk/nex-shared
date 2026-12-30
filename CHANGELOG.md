@@ -18,6 +18,14 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.56.0
+- `[vzhľad]` **Na dotykovej obrazovke je ovládací prvok najmenej 24 px, nie 44 px** (DEV-1102). Riadky ľavého panela,
+  zbalené karty a riadky zoznamov boli na PC také nízke, ako treba, ale na mobile ich pravidlo pre dotyk naťahovalo na
+  44 px (odporúčanie Apple). Najmenšia výška aj šírka tlačidla, záložky, výberu, poľa a `summary` na dotykovej
+  obrazovke je teraz 24 px — minimum, ktoré žiada WCAG 2.2 na úrovni AA (2.5.8) —, takže riadok je na mobile rovnako
+  nízky ako na PC. S myšou sa nemení nič. Po povýšení treba v aplikácii pozrieť obrazovky na mobile; výslovné
+  `pointer-coarse:min-h-11` v aplikácii držia 44 px ďalej.
+
 ## v0.55.1
 - `[oprava]` **Nastavenia → Systém: vymazané pole sa uloží, alebo povie, prečo nesmie byť prázdne** (DEV-1095). V UAT
   NEX Finance 0.7.0 (29.12.2026) sa pole „Server pošty (SMTP)“, ktoré smie byť prázdne, nedalo vymazať: po „Uložiť“
