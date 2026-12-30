@@ -2635,9 +2635,7 @@ function SystemSettingsPanel({
     putTabInAddress(id);
   }
   const labelOf = (cat) => cat.id === OTHER_CATEGORY.id ? t("system.otherCategory") : cat.label;
-  async function handleSaveSetting(key) {
-    const draft = (drafts[key] ?? "").toString();
-    if (!draft.trim() && draft !== "0" && draft.toLowerCase() !== "false") return;
+  async function handleSaveSetting(key, draft) {
     setSavingKey(key);
     setSaveErrors((prev) => ({ ...prev, [key]: "" }));
     try {
@@ -2734,7 +2732,7 @@ function SystemSettingsPanel({
                     "button",
                     {
                       type: "button",
-                      onClick: () => handleSaveSetting(s.key),
+                      onClick: () => handleSaveSetting(s.key, draft),
                       disabled: saving || !dirty || s.choices?.length === 0,
                       className: "shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors",
                       children: saving ? t("common.saving") : t("common.save")

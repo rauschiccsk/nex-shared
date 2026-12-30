@@ -153,10 +153,9 @@ export function SystemSettingsPanel({
   }
   const labelOf = (cat: SettingsCategory) => (cat.id === OTHER_CATEGORY.id ? t("system.otherCategory") : cat.label);
 
-  async function handleSaveSetting(key: string) {
-    const draft = (drafts[key] ?? "").toString();
-    // Block saving an empty value (but allow the literals "0" / "false").
-    if (!draft.trim() && draft !== "0" && draft.toLowerCase() !== "false") return;
+  // DEV-1095 — the value the row shows goes to the server as it is, an empty one too: the server decides whether the
+  // setting may be empty (stores it) or not (refuses it with a sentence the row shows).
+  async function handleSaveSetting(key: string, draft: string) {
     setSavingKey(key);
     setSaveErrors((prev) => ({ ...prev, [key]: "" }));
     try {
@@ -276,7 +275,7 @@ export function SystemSettingsPanel({
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => handleSaveSetting(s.key)}
+                                  onClick={() => handleSaveSetting(s.key, draft)}
                                   disabled={saving || !dirty || s.choices?.length === 0}
                                   className="shrink-0 px-3 py-1.5 text-xs font-medium text-white bg-primary-600 hover:bg-primary-500 disabled:opacity-40 disabled:cursor-not-allowed rounded transition-colors"
                                 >

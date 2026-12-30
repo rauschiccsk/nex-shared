@@ -18,6 +18,13 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.55.1
+- `[oprava]` **Nastavenia → Systém: vymazané pole sa uloží, alebo povie, prečo nesmie byť prázdne** (DEV-1095). V UAT
+  NEX Finance 0.7.0 (29.12.2026) sa pole „Server pošty (SMTP)“, ktoré smie byť prázdne, nedalo vymazať: po „Uložiť“
+  ostalo „neuložené“, žiadna hláška a po obnovení stránky bol späť starý server. Panel prázdnu hodnotu na server vôbec
+  neposlal. Teraz ju pošle ako každú inú a rozhodne server šablóny: nastavenie s `allow_empty` uloží prázdne, inému
+  odmietne vetou, ktorú riadok ukáže. Úprava v aplikácii nie je potrebná.
+
 ## v0.55.0
 - `[API]` `[oprava]` **`DateInput` dá aplikácii `null`, kým pole drží to, čo nie je dátum** (DEV-860). V UAT NEX Inbox
   2.3.1 (23.12.2026) pole po zadaní 31.02.2026 povedalo „Taký deň v kalendári nie je.“, ale „Zrušiť“ ostalo sivé.
