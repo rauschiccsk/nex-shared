@@ -74,3 +74,28 @@ test("the greyed buttons of a setting in Systém say nothing changed", () => {
     { text: "Uložiť", greyed: true, why: UNCHANGED },
   ]);
 });
+
+// DEV-1296 — the app knows why Uložiť cannot be used („Vyplňte meno.“) and gives it to the bar; the library's own
+// sentence on the button covered the reason NEX HelpDesk 1.2.1 put around the bar (31.12.2026).
+const NAME = "Vyplňte meno.";
+
+test("the app's reason is what the greyed Uložiť says, before nothing changed and before a wrong field", () => {
+  assert.deepEqual(saveBar({ inDialog: true, blockedReason: NAME })[1], { text: "Uložiť", greyed: true, why: NAME });
+  assert.deepEqual(saveBar({ dirty: true, invalid: true, blockedReason: NAME })[1], {
+    text: "Uložiť",
+    greyed: true,
+    why: NAME,
+  });
+});
+
+test("the app's reason does not touch a usable Uložiť, a save on its way, nor Zrušiť", () => {
+  assert.deepEqual(saveBar({ dirty: true, blockedReason: NAME }), [
+    { text: "Zrušiť", greyed: false, why: null },
+    { text: "Uložiť", greyed: false, why: null },
+  ]);
+  assert.deepEqual(saveBar({ dirty: true, saving: true, blockedReason: NAME }), [
+    { text: "Zrušiť", greyed: true, why: "Ukladám…" },
+    { text: "Ukladám…", greyed: true, why: null },
+  ]);
+  assert.deepEqual(saveBar({ blockedReason: NAME })[0], { text: "Zrušiť", greyed: true, why: UNCHANGED });
+});

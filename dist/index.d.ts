@@ -1663,9 +1663,15 @@ interface SaveBarProps {
     error?: ReactNode;
     /** Another label for the primary button, e.g. „Vytvoriť“. */
     saveLabel?: ReactNode;
+    /**
+     * Why Uložiť cannot be used now, in the app's words („Vyplňte meno.“) — the greyed Uložiť says it on hover instead of
+     * the library's own sentence. DEV-1296 — 31.12.2026 NEX HelpDesk 1.2.1 gave the reason around the bar and the
+     * library's „Zatiaľ ste nič nezmenili.“ on the button covered it.
+     */
+    blockedReason?: string;
     className?: string;
 }
-declare function SaveBar({ dirty, saving, invalid, onSave, onCancel, inDialog, error, saveLabel, className, }: SaveBarProps): react.JSX.Element;
+declare function SaveBar({ dirty, saving, invalid, onSave, onCancel, inDialog, error, saveLabel, blockedReason, className, }: SaveBarProps): react.JSX.Element;
 
 /** How long the notice stays. */
 declare const SAVED_NOTICE_MS = 3000;

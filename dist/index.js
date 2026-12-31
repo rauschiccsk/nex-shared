@@ -3474,9 +3474,15 @@ function SaveBar({
   inDialog = false,
   error,
   saveLabel,
+  blockedReason,
   className = ""
 }) {
   const t = useT();
+  const saveReason = () => {
+    if (saving || dirty && !invalid) return void 0;
+    if (blockedReason) return blockedReason;
+    return !dirty ? t("saveBar.unchanged") : t("saveBar.invalid");
+  };
   return /* @__PURE__ */ jsxs24("div", { className: `mt-4 flex flex-wrap items-center justify-end gap-3 ${className}`.trim(), children: [
     error ? /* @__PURE__ */ jsx39("div", { className: "text-sm text-[var(--color-state-error-fg)]", children: error }) : null,
     /* @__PURE__ */ jsx39(
@@ -3494,7 +3500,7 @@ function SaveBar({
       {
         onClick: onSave,
         disabled: saving || !dirty || invalid,
-        title: saving ? void 0 : !dirty ? t("saveBar.unchanged") : invalid ? t("saveBar.invalid") : void 0,
+        title: saveReason(),
         children: saving ? t("common.saving") : saveLabel ?? t("common.save")
       }
     )

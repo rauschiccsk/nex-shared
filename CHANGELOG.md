@@ -18,6 +18,13 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 
 ---
 
+## v0.58.0
+- `[nové]` **Sivé „Uložiť“ povie dôvod, ktorý dá aplikácia** (DEV-1296). `SaveBar` má vlastnosť `blockedReason`:
+  aplikácia ňou povie, prečo sa zatiaľ nedá uložiť („Vyplňte meno.“), a sivé Uložiť to pri nabehnutí myšou povie namiesto
+  vety knižnice „Zatiaľ ste nič nezmenili.“ alebo „Najprv opravte pole s chybou.“. Bez nej sa nič nemení. Doteraz veta
+  knižnice na tlačidle prebila dôvod, ktorý aplikácia dávala okolo neho — NEX HelpDesk mal v okne nového klienta
+  s prázdnym menom pri Uložiť „Zatiaľ ste nič nezmenili.“, hoci nad tlačidlami stálo „Vyplňte meno.“.
+
 ## v0.57.0
 - `[vzhľad]` **Potvrdenie vymazania v Používateľoch a zrušenia relácie má tlačidlá knižnice** (DEV-1280). Potvrdzujúce
   tlačidlo je červené podľa témy ako každé iné vymazanie v aplikácii, druhé je bežné tlačidlo: v Používateľoch

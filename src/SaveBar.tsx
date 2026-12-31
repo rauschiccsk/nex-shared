@@ -26,6 +26,12 @@ export interface SaveBarProps {
   error?: ReactNode;
   /** Another label for the primary button, e.g. „Vytvoriť“. */
   saveLabel?: ReactNode;
+  /**
+   * Why Uložiť cannot be used now, in the app's words („Vyplňte meno.“) — the greyed Uložiť says it on hover instead of
+   * the library's own sentence. DEV-1296 — 31.12.2026 NEX HelpDesk 1.2.1 gave the reason around the bar and the
+   * library's „Zatiaľ ste nič nezmenili.“ on the button covered it.
+   */
+  blockedReason?: string;
   className?: string;
 }
 
@@ -38,9 +44,16 @@ export function SaveBar({
   inDialog = false,
   error,
   saveLabel,
+  blockedReason,
   className = "",
 }: SaveBarProps) {
   const t = useT();
+  /** Why the greyed Uložiť cannot be used — the app's reason first (DEV-1296), else the library's; none when usable. */
+  const saveReason = () => {
+    if (saving || (dirty && !invalid)) return undefined;
+    if (blockedReason) return blockedReason;
+    return !dirty ? t("saveBar.unchanged") : t("saveBar.invalid");
+  };
   return (
     <div className={`mt-4 flex flex-wrap items-center justify-end gap-3 ${className}`.trim()}>
       {error ? <div className="text-sm text-[var(--color-state-error-fg)]">{error}</div> : null}
@@ -55,7 +68,7 @@ export function SaveBar({
       <Button
         onClick={onSave}
         disabled={saving || !dirty || invalid}
-        title={saving ? undefined : !dirty ? t("saveBar.unchanged") : invalid ? t("saveBar.invalid") : undefined}
+        title={saveReason()}
       >
         {saving ? t("common.saving") : (saveLabel ?? t("common.save"))}
       </Button>
