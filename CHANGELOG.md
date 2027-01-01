@@ -2,14 +2,14 @@
 
 Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá jednému git tagu
 (`vX.Y.Z`). Aplikácie si nex-shared pripínajú na konkrétnu verziu a povyšujú sa opt-in
-(NEX Studio auto-notify pri založení novej verzie appky).
+(NEX Studio auto-notify pri založení novej verzie aplikácie).
 
 **Značky pri zmenách** — číta ich aj auto-notify prompt v NEX Studiu a vykresľuje ako odznaky:
 
 | Značka | Význam |
 |---|---|
 | `[vzhľad]` | Mení vzhľad aplikácie → po povýšení treba **vizuálny re-check** (uvidíš ho v náhľade Vizuál). |
-| `[API]` | **Nekompatibilná** zmena komponentu/propu → povýšenie môže vyžadovať úpravu v appke. |
+| `[API]` | **Nekompatibilná** zmena komponentu/propu → povýšenie môže vyžadovať úpravu v aplikácii. |
 | `[nové]` | Nový komponent alebo voliteľná schopnosť (aditívne, nič nerozbije). |
 | `[oprava]` | Oprava chyby. |
 
@@ -673,35 +673,35 @@ Aplikácia doplní: rozbalený obsah vlastného ľavého panela v ponuke na mobi
   v0.18.0 opravila pri Interi, len o písmo nižšie. Každá plocha s kódom (terminál agenta, bloky kódu
   v Špecifikácii a Znalostnej báze, identifikátory požiadaviek, čipy verzií) sa preto vykresľovala
   tým, čo mal kto na počítači — na každom stroji inak. Knižnica teraz nesie JetBrains Mono ako
-  variabilné woff2 (`latin` + `latin-ext`, ~76 kB), hosťované u nás. Appka nemusí spraviť nič.
+  variabilné woff2 (`latin` + `latin-ext`, ~76 kB), hosťované u nás. Aplikácia nemusí spraviť nič.
   SIL Open Font License.
 
 ## v0.18.1
-- `[oprava]` **Brand: názov appky sa už nezalomí.** Bol písaný veľkosťou `text-sm`, čiže rástol spolu
-  so základnou veľkosťou textu appky. Keď NEX Studio Visual zdvihlo `text-sm` zo 14 na 15 px,
+- `[oprava]` **Brand: názov aplikácie sa už nezalomí.** Bol písaný veľkosťou `text-sm`, čiže rástol spolu
+  so základnou veľkosťou textu aplikácie. Keď NEX Studio Visual zdvihlo `text-sm` zo 14 na 15 px,
   „NEX Studio Visual" prestal sadnúť na jeden riadok bočného panela, zalomil sa na dva a **posunul
   celú ponuku o ~15 px nadol** — až sa jej koniec schoval za rolovaciu lištu. Značka je pevná časť
   rámu a nemá sledovať veľkosť obsahového textu; je pripnutá na 14 px.
 
 ## v0.18.0
 - `[oprava]` **Písmo Inter sa konečne aj dodáva.** `--font-sans` si Inter pýtal od prvého vydania
-  tokenov, ale v postavenom CSS nebolo **ani jedno** pravidlo `@font-face` a žiadny súbor — appky
+  tokenov, ale v postavenom CSS nebolo **ani jedno** pravidlo `@font-face` a žiadny súbor — aplikácie
   teda ticho padali na systémové písmo prehliadača. Na Linuxe to býva tenká UI fontina, ktorá pri
   malých veľkostiach a slovenskej diakritike vyzerá zle. Knižnica teraz nesie Inter ako variabilné
   woff2 (podmnožiny `latin` + `latin-ext`, spolu ~132 kB, sťahuje sa len to, čo text potrebuje),
-  hosťované u nás — nie z CDN. Appka nemusí spraviť nič, príde to cez `@import
+  hosťované u nás — nie z CDN. Aplikácia nemusí spraviť nič, príde to cez `@import
   "nex-shared/tokens.css"`. SIL Open Font License.
 - `[vzhľad]` **Potlačený text vo svetlom režime opravený na `#64748b`.** Doterajšia hodnota
   `#94a3b8` má na svetlom plátne kontrast **2,45 : 1** — pod normou AA pre bežný text. **Všetkých
   päť appiek** si ju nezávisle prepisovalo lokálnym `:root:not(.dark)` na presne tú istú hodnotu, čiže
-  knižnica posielala chybu a každá appka za ňu platila. Opravené pri zdroji (4,55 : 1), appky môžu
+  knižnica posielala chybu a každá aplikácia za ňu platila. Opravené pri zdroji (4,55 : 1), aplikácie môžu
   svoj lokálny prepis odstrániť.
 
 ## v0.17.0
 - `[oprava]` **Zlúčené dve rozbehnuté vetvy.** Knižnica sa po v0.15.0 rozdvojila a nikdy nespojila:
   jedna vetva priniesla `MyAccountPanel` + tab `konto` (v0.15.1) a tlačidlo „Poslať test" pre
   Telegram (v0.15.2), druhá changelog a novú paletu (v0.16.0). Ani jedna nemala to druhé, takže
-  appka na v0.15.x by povýšením na v0.16.0 **stratila „Moje konto"** — hoci changelog v0.16.0
+  aplikácia na v0.15.x by povýšením na v0.16.0 **stratila „Moje konto"** — hoci changelog v0.16.0
   uvádza „bez zmeny API" (voči vlastnej línii pravdivo, voči v0.15.x nie). Táto verzia obsahuje
   obe línie naraz; povýšenie z ktorejkoľvek strany už nič neuberá.
 - `[vzhľad]` **NavItem: pevná výška riadku 35 px.** Rozostup sa dovtedy nastavoval odsadením a
@@ -717,13 +717,13 @@ Aplikácia doplní: rozbalený obsah vlastného ľavého panela v ponuke na mobi
 - `[vzhľad]` **AgentsPanel**: úrovne uvažovania sa zobrazujú po slovensky (Nízka / Stredná / Vysoká / Veľmi vysoká / Maximálna) namiesto surových hodnôt, panel prepísaný do ľudskej reči namiesto CLI žargónu (`--model`/`--effort`). Spätne kompatibilné — prop `efforts` bez zmeny, neznáme hodnoty ostávajú tak, ako sú.
 
 ## v0.14.0
-- `[nové]` **UserForm**: pole Email je voliteľné cez `fieldSchema.email?` — chýbajúce/`true` = pôvodné správanie (zobrazené + povinné, byte-identické), `false` = skryté + nepovinné. Spätne kompatibilné (default nezmenený). Rieši appky, kde používatelia nemajú email (prihlásenie menom), bez mŕtveho DB stĺpca.
+- `[nové]` **UserForm**: pole Email je voliteľné cez `fieldSchema.email?` — chýbajúce/`true` = pôvodné správanie (zobrazené + povinné, byte-identické), `false` = skryté + nepovinné. Spätne kompatibilné (default nezmenený). Rieši aplikácie, kde používatelia nemajú email (prihlásenie menom), bez mŕtveho DB stĺpca.
 
 ## v0.13.0
 - `[vzhľad]` **SystemSettingsPanel**: zobrazuje ľudský `label` ako názov nastavenia + `unit` ako pasívnu príponu za editorom, surový `key` sa zmenší na malý info riadok. Voliteľné `label?`/`unit?` — nastavenie bez nich sa renderuje presne ako predtým. Spätne kompatibilné. Umožňuje plne slovenské, ľudské obrazovky nastavení.
 
 ## v0.12.0
-- `[nové]` Nové komponenty pre jednotné ICC admin obrazovky: **DataTable**, **StatusBadge**, **IconButton**, **FormGrid**, **FormField**. Čisto aditívne — appka ich začne používať, keď chce.
+- `[nové]` Nové komponenty pre jednotné ICC admin obrazovky: **DataTable**, **StatusBadge**, **IconButton**, **FormGrid**, **FormField**. Čisto aditívne — aplikácia ich začne používať, keď chce.
 
 ---
 
