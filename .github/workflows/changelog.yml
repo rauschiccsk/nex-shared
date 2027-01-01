@@ -30,3 +30,10 @@ jobs:
             echo "::error::CHANGELOG.md has no '## v$VERSION' section. Add the entry (with [vzhľad]/[API]/[nové]/[oprava] tags) before bumping the version."
             exit 1
           fi
+      # DEV-1330: the prompt shows the Manažér the block "Pre Manažéra / Mení správanie / Aplikácia doplní" instead of
+      # the technical entry — a release without it, or with a name from the code in it, fails.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Release version tells the Manažér what it changes
+        run: node scripts/check-changelog-manager-notes.mjs

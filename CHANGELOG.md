@@ -16,9 +16,28 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
 > **Pravidlo:** žiadna nová verzia (bump `package.json` + tag) bez záznamu v tomto súbore.
 > Vynucuje to CI (`.github/workflows/changelog.yml`) — chýbajúca sekcia pre aktuálnu verziu = FAIL.
 
+**Odsek pre Manažéra** (DEV-1330) — záznam verzie začína hneď pod nadpisom `## vX.Y.Z` tromi riadkami, ktoré NEX Studio
+ukáže Manažérovi pri ponuke povýšenia namiesto technického záznamu:
+
+```
+Pre Manažéra: 1–3 vety po slovensky — čo si po povýšení všimnú ľudia, ktorí aplikáciu používajú
+Mení správanie: áno | nie
+Aplikácia doplní: čo musí aplikácia sama pridať či zmeniť | nič
+```
+
+`áno`, keď ľudia uvidia či zažijú niečo iné (nová funkcia, iná obrazovka, iný text, iné správanie; pri pochybnosti
+`áno`); `nie` pri vnútornej oprave, skúškach, stavbe či možnosti, ktorá bez aplikácie nič nezmení. Každý údaj na jednom
+riadku, bez mien z kódu — bez spätných úvodzoviek, značiek `[…]`, ciest s lomkou, mien s podčiarkovníkom či veľkým
+písmenom vnútri slova; technický záznam so značkami nasleduje po prázdnom riadku. Stráži to
+`scripts/check-changelog-manager-notes.mjs` v CI pre verziu v `package.json` a každú verziu novšiu ako v0.19.0.
+
 ---
 
 ## v0.58.0
+Pre Manažéra: Aplikácia môže pri sivom tlačidle Uložiť povedať vlastný dôvod, prečo sa ešte nedá uložiť, napríklad „Vyplňte meno.“ Bez toho sa nič nemení.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Sivé „Uložiť“ povie dôvod, ktorý dá aplikácia** (DEV-1296). `SaveBar` má vlastnosť `blockedReason`:
   aplikácia ňou povie, prečo sa zatiaľ nedá uložiť („Vyplňte meno.“), a sivé Uložiť to pri nabehnutí myšou povie namiesto
   vety knižnice „Zatiaľ ste nič nezmenili.“ alebo „Najprv opravte pole s chybou.“. Bez nej sa nič nemení. Doteraz veta
@@ -26,6 +45,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   s prázdnym menom pri Uložiť „Zatiaľ ste nič nezmenili.“, hoci nad tlačidlami stálo „Vyplňte meno.“.
 
 ## v0.57.0
+Pre Manažéra: Potvrdenie vymazania používateľa a zrušenia relácie má červené tlačidlo ako každé iné vymazanie v aplikácii a kým server neodpovie, tlačidlá povedia „Pracujem…“. Zašednuté Uložiť a Zrušiť povedia pri nabehnutí myšou, prečo sa nedajú použiť.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[vzhľad]` **Potvrdenie vymazania v Používateľoch a zrušenia relácie má tlačidlá knižnice** (DEV-1280). Potvrdzujúce
   tlačidlo je červené podľa témy ako každé iné vymazanie v aplikácii, druhé je bežné tlačidlo: v Používateľoch
   „Naozaj vymazať?“ — „Vymazať“ a „Zrušiť“, v Reláciách „Zrušiť reláciu?“ — „Áno“ a „Nie“. Doteraz si ich panely
@@ -38,6 +61,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   ponuka sa nedá načítať, povie to. Zašednuté tlačidlo nastavenia v Systéme už nemení farbu pod myšou.
 
 ## v0.56.0
+Pre Manažéra: Na mobile a tablete sú riadky ponuky, zoznamov a tlačidlá rovnako nízke ako na počítači, takže sa na obrazovku zmestí viac. S myšou sa nemení nič.
+Mení správanie: áno
+Aplikácia doplní: kontrolu vzhľadu obrazoviek na mobile
+
 - `[vzhľad]` **Na dotykovej obrazovke je ovládací prvok najmenej 24 px, nie 44 px** (DEV-1102). Riadky ľavého panela,
   zbalené karty a riadky zoznamov boli na PC také nízke, ako treba, ale na mobile ich pravidlo pre dotyk naťahovalo na
   44 px (odporúčanie Apple). Najmenšia výška aj šírka tlačidla, záložky, výberu, poľa a `summary` na dotykovej
@@ -46,6 +73,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   `pointer-coarse:min-h-11` v aplikácii držia 44 px ďalej.
 
 ## v0.55.1
+Pre Manažéra: V Nastaveniach na záložke Systém sa pole, ktoré smie byť prázdne, dá vymazať a uložiť; pole, ktoré prázdne byť nesmie, povie prečo. Doteraz vymazanie ostalo neuložené bez slova.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` **Nastavenia → Systém: vymazané pole sa uloží, alebo povie, prečo nesmie byť prázdne** (DEV-1095). V UAT
   NEX Finance 0.7.0 (29.12.2026) sa pole „Server pošty (SMTP)“, ktoré smie byť prázdne, nedalo vymazať: po „Uložiť“
   ostalo „neuložené“, žiadna hláška a po obnovení stránky bol späť starý server. Panel prázdnu hodnotu na server vôbec
@@ -53,6 +84,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   odmietne vetou, ktorú riadok ukáže. Úprava v aplikácii nie je potrebná.
 
 ## v0.55.0
+Pre Manažéra: Kým pole dátumu drží nesprávny alebo neexistujúci dátum, formulár sa nedá uložiť a sivé Uložiť povie „Najprv opravte pole s chybou.“ Doteraz sa mohol uložiť predošlý platný dátum.
+Mení správanie: áno
+Aplikácia doplní: úpravu formulárov s novým poľom dátumu, aby nesprávny dátum nikdy neuložili
+
 - `[API]` `[oprava]` **`DateInput` dá aplikácii `null`, kým pole drží to, čo nie je dátum** (DEV-860). V UAT NEX Inbox
   2.3.1 (23.12.2026) pole po zadaní 31.02.2026 povedalo „Taký deň v kalendári nie je.“, ale „Zrušiť“ ostalo sivé.
   Po platnej zmene na 02.12.2026 a potom 31.02.2026 bolo „Uložiť“ aktívne a uložilo by 02.12.2026. Pole 0.54.0
@@ -66,6 +101,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   (jsdom) presne vo formulári, aký majú aplikácie.
 
 ## v0.54.0
+Pre Manažéra: Knižnica má nové pole dátumu: dátum ukazuje a prijíma v tvare 07.12.2026 v každom jazyku, má kalendár a nesprávny dátum neprijme. Obrazovky ho dostanú, až keď ho aplikácia použije namiesto doterajšieho poľa.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **`DateInput` — pole dátumu v tvare dd.mm.rrrr s kalendárom** (DEV-860). Aplikácie zadávali dátum poľom
   prehliadača (`type="date"`), ktorého tvar určuje jazyk prehliadača: po slovensky „07. 12. 2026“, po anglicky
   „12/07/2026“ — v NEX Inboxe 2.3.0 pod vetou, ktorá písala „07.12.2026“ (takých polí je 53 v deviatich aplikáciách).
@@ -77,6 +116,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   `<Input type="date" value={v} onChange={(e) => set(e.target.value)} />` → `<DateInput value={v} onChange={set} />`.
 
 ## v0.53.1
+Pre Manažéra: Zašednuté tlačidlo povie pri nabehnutí myšou, prečo sa nedá použiť, a kurzor ukáže, že naň kliknúť nejde.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` `[vzhľad]` **Zašednuté tlačidlo povie pri nabehnutí myšou, prečo sa nedá použiť** (DEV-858). `Button`,
   `IconButton` a triedy `.btn`, `.btn-primary`, `.btn-secondary` po zašednutí vypínali myš
   (`disabled:pointer-events-none`), takže prehliadač dôvod z `title` neukázal v žiadnej aplikácii — v NEX Inboxe 2.3.0
@@ -86,6 +129,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   `test/disabled-reason.test.mjs`.
 
 ## v0.53.0
+Pre Manažéra: V Nastaveniach na záložke Systém je zmenené nastavenie označené zelenou farbou namiesto farby témy. Knižnica má aj zelený pruh priebehu s percentami, ktorý môže aplikácia použiť.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[vzhľad]` **Zmenené nastavenie je zelené** (DEV-726): v `SystemSettingsPanel` má stav „zmenené“ pruh vľavo a štítok
   v zelenej farbe témy (`--color-state-success-fg`, podklad `--color-state-success-bg`) a rovnako počet zmenených
   v hlavičke kategórie — doteraz farba akcentu (v NEX Inboxe fialová). Director pri skúške NEX Inbox 2.1.0: „…všetko
@@ -97,6 +144,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   ako už máme vo viacerých miestach“.
 
 ## v0.52.0
+Pre Manažéra: Správa človeka v rozhovore s agentom má vlastnú jemnú farbu a nepletie sa s tlačidlom; správa agenta má tiež svoju. Farby sú dobre čitateľné v každej téme.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Farby správ rozhovoru** (DEV-700): `--color-chat-own-bg`, `-fg`, `-border` (správa človeka) a
   `--color-chat-agent-bg`, `-fg`, `-border` (správa agenta) v každej téme a režime. Director pri NEX Finance: „Prompt
   ktorý som zadal má takú istú farbu ako tlačidlo, je to mätúce.“ Plná farba akcentu patrí tlačidlám; správa človeka je
@@ -105,6 +156,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   nex-app-kit v0.33.0 (`ChatMessage`).
 
 ## v0.51.0
+Pre Manažéra: Farebná téma Tlmené zaniká, ostávajú Šedé a Ostré; kto mal Tlmené, uvidí Šedé. Pribudla šiesta farba na rozlíšenie položiek, modrá.
+Mení správanie: áno
+Aplikácia doplní: odstránenie vlastných farieb pre tému Tlmené, ak ich aplikácia má
+
 - `[vzhľad]` `[API]` **Téma Tlmené zaniká — ostávajú Šedé a Ostré** (DEV-686). Director: „Nastavenie Tlmené je zle
   čitateľné, prosím vyhodiť nevidím v tom zmysel. Zostane Šedé a Ostré“. `THEMES` má `sede` a `ostre`, `ThemeId` už
   nepozná `tlmene`; farby Tlmeného a jeho meno v katalógoch zmizli. Kto mal Tlmené (aj staré slovo `ziva` či
@@ -114,12 +169,20 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   témach; v kokpite farba Poradcu („Poradca z modrej farby sa stal zelený prosím dať tam modrú farbu.“).
 
 ## v0.50.1
+Pre Manažéra: Tlačidlo vymazania, pole s chybou a chyba pri prihlásení majú červenú farbu podľa zvolenej témy.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` `[vzhľad]` **Aj súčasti knižnice berú farby z témy** (DEV-683). Tlačidlo nebezpečnej akcie (`Button`,
   `IconButton` variant `danger`) má `--color-danger-solid`, pole s chybou (`Input`, `Select`) okraj
   `--color-status-error` a chyba prihlásenia (`LoginForm`) farby chybového stavu. Po v0.50.0 tu ostala červená palety
   Tailwind, ktorú žiadna téma nemení. Skúška: v zdrojoch knižnice sa farba palety Tailwind neobjaví.
 
 ## v0.50.0
+Pre Manažéra: Farebné témy Tlmené a Ostré menia celý vzhľad aplikácie — plochy, text, tlačidlá aj farby stavov — vo svetlom aj tmavom režime; téma Šedé ostáva bez zmeny. Tlačidlá aplikácie už nie sú vo všetkých témach fialové.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[vzhľad]` `[nové]` **Každá téma je celá paleta** (DEV-683). Tlmené a Ostré už nemenia len pár slov: každá určuje
   plochy, okraje, text, akcent (tlačidlá, vybraná položka, zameranie), stavy aj roly, vo svetlej aj tmavej forme.
   Tlmené má jemne indigové plochy, levanduľový text a mäkký indigový akcent; Ostré čiernu a bielu so sýtym modrým
@@ -137,6 +200,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   svetlom informácia `#007079` — kvôli kontrastu na plochách.
 
 ## v0.49.0
+Pre Manažéra: Nastavenia na záložke Systém sú rozdelené do kariet podľa kategórie a každé nastavenie farbou aj slovom povie, či je predvolené, zmenené, neuložené alebo s chybou. Odkaz otvorí priamo vybranú kartu.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[vzhľad]` `[nové]` **Systémové nastavenia v kartách a so stavom farbou** (DEV-678, DEV-679). Kategórie sú karty
   (keď nastavenia má viac ako jedna) s počtom nastavení a znakom pri neuloženej úprave či chybe; vybraná karta je
   v adrese (`?kategoria=`), takže odkaz otvorí tú správnu. Hlavička kategórie nesie farbu akcentu témy a počet
@@ -144,6 +211,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   témy (aj Ostré). Typ hodnoty (STRING, INT…) sa neukazuje, kľúč len raz a drobne. Zrušiť a Uložiť ostávajú podľa DEV-520.
 
 ## v0.48.1
+Pre Manažéra: V téme Ostré sa farby už nepletú: chyba je čisto červená a nič okrem úspechu nie je zelené. Témy Šedé a Tlmené sa nemenia.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` `[vzhľad]` **Ostré nemýli farbou** (DEV-657). Nezávislá previerka všetkých obrazoviek kokpitu v Ostrých
   našla zelenú cestu (commit pod „Zlyhalo“) čítanú ako úspech a purpurovú verziu vedľa koralovej chyby čítanú ako jedno.
   Kód je teraz výrazná neutrálna farba, chyba čisto červená; tmavé pásy stavov sú sýtejšie a varovanie vo svetlej
@@ -151,6 +222,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   aspoň 55° od chyby. Šedé a Tlmené sa nemenia.
 
 ## v0.48.0
+Pre Manažéra: Farebné témy sa volajú Šedé a Tlmené, doteraz Základná a Živá, a pribudla téma Ostré so sýtymi farbami. Nikto o svoju voľbu nepríde.
+Mení správanie: áno
+Aplikácia doplní: premenovanie starých mien tém, ak ich aplikácia niekde používa
+
 - `[vzhľad]` `[API]` **Témy sa volajú Šedé, Tlmené a Ostré** (DEV-656). „Základná“ je „Šedé“ a „Živá“ je „Tlmené“ —
   ich farby sa nemenia (anglicky Grey a Muted, maďarsky Szürke a Visszafogott). Slová tém sú `sede`, `tlmene`, `ostre`;
   slová `zakladna` a `ziva`, ktoré aplikácie uložili pred premenovaním, `themeOf` číta ako Šedé a Tlmené, takže nikto
@@ -162,6 +237,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   než v Tlmených — strážia to skúšky. Anglicky Vivid, maďarsky Élénk.
 
 ## v0.47.1
+Pre Manažéra: V téme Živá sa farby už nepletú — názov, verzia a odkaz majú každý odlišný odtieň, ktorý sa nemýli s chybou ani s varovaním. Téma Základná sa nemení.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` `[vzhľad]` **Živá nemýli farbou** (DEV-643). Nezávislá previerka všetkých obrazoviek kokpitu našla tri
   dvojice, ktoré sa čítali ako jedno: oranžový dátum nad žltým varovaním, ružová verzia vedľa červenej chyby a fialový
   názov vedľa fialového odkazu. Vlastný odtieň má teraz len názov (modrá), verzia (fialovo-ružová) a odkaz (fialová
@@ -170,6 +249,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   Základná sa nemení.
 
 ## v0.47.0
+Pre Manažéra: Aplikácia môže ľuďom ponúknuť popri svetlom a tmavom režime aj farebnú tému — Základnú s doterajšími farbami alebo Živú s výraznejšími farbami textu a stavov. Prepínač vpravo hore už hovorí o režime, nie o téme.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Téma farieb popri svetlom a tmavom režime.** `THEMES`, `themeOf`, `applyTheme` (téma ide na stránku ako
   `data-theme` na `<html>`) a `ThemePicker` — výber v hornej lište vedľa `ThemeToggle` (`compact`) aj v „Moje konto“
   (`MyAccountPanel` dostal `theme` a `onThemeChange`). Prvé dve témy: **Základná** (doterajšie farby, predvolená — kto nič
@@ -184,6 +267,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   režim“ (aj po anglicky a maďarsky); slovo téma patrí výberu farieb.
 
 ## v0.46.0
+Pre Manažéra: Knižnica má hotové tlačidlá na úpravu a vymazanie v riadku tabuľky — ceruzku a kôš, ktorý pri nabehnutí myšou sčervenie; Používatelia ich už používajú a čítačka obrazovky ich pomenuje.
+Mení správanie: áno
+Aplikácia doplní: rovnaké tlačidlá úpravy a vymazania vo vlastných tabuľkách
+
 - `[nové]` **Úprava a mazanie v riadku tabuľky sú hotové tlačidlá.** `RowEditButton` (ceruzka) a `RowDeleteButton`
   (kôš, pri nabehnutí myšou červený) vyzerajú presne ako v Používateľoch, ktoré ich odteraz používajú tiež. Popis pri
   nabehnutí myšou aj meno pre čítačku obrazovky je „Upraviť“ / „Vymazať“ v jazyku aplikácie; `label` ho môže spresniť
@@ -192,42 +279,70 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   pre čítačku obrazovky — DEV-641.
 
 ## v0.45.1
+Pre Manažéra: Na telefóne sú polia formulárov v Mojom konte, pri úprave používateľa a v nastaveniach agentov pod sebou, nie vedľa seba, a oko pri hesle už nezakryje pole.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` `[vzhľad]` **Formulár kitu stojí na telefóne v jednom stĺpci.** Polia hesla v „Moje konto“ boli na
   telefóne tri vedľa seba a „oko“ hesla zakrylo stred úzkeho poľa; rovnako meno a priezvisko vo formulári
   používateľa, v „Moje konto“ a dvojice polí v nastaveniach agentov. Vedľa seba sú až od väčšej obrazovky (`sm:`);
   stráž v skúškach nepustí stĺpce bez základu pre telefón — DEV-563.
 
 ## v0.45.0
+Pre Manažéra: Položka ponuky môže pri nabehnutí myšou jednou vetou povedať, na čo slúži; vetu dodá aplikácia. Bez nej sa nič nemení.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Položka ponuky povie, na čo slúži.** `NavItem` prijíma `hint` — jednu vetu o účele položky. Pri
   nabehnutí myšou sa ukáže za jej názvom („Projektant — Navrhne s tebou nový projekt…“), na celom riadku aj na názve,
   a aj v zúženej ponuke. Zašednutá položka ďalej hovorí, prečo je zašednutá (`disabledTitle`). Bez `hint` sa nič
   nemení — DEV-563.
 
 ## v0.44.1
+Pre Manažéra: Vnútorná oprava pamäte polohy okna pri spustení z NEX Managera: okno sa nepresunie dvakrát, ani keď pamäť zapne šablóna aj aplikácia. Ľudia nič nové neuvidia.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[oprava]` **Pamäť okna sa zapne raz, aj keď ju zapnú dvaja.** `rememberLaunchWindow` v tom istom okne
   druhýkrát nič nezapína: vráti to isté zastavenie, okno nepresúva znova a nepočúva dvakrát. Rám šablóny aplikácií
   (nex-app-kit) ju odteraz zapína každej aplikácii spúšťanej z NEX Managera a aplikácia ju môže volať aj sama
   (NEX Inbox) — DEV-341.
 
 ## v0.44.0
+Pre Manažéra: Knižnica pozná záložku Nastavení Sprievodca, v ktorej správca vidí, ako ľuďom pomáha Sprievodca aplikácie. Záložka sa ukáže, až keď ju aplikácia zapne; obsah dodá šablóna aplikácií.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Záložka Nastavení „Sprievodca“** (`SettingsTabId` `guide`): správca v nej vidí, ako funguje Sprievodca
   aplikácie — koľko cieľov ľudia dokončili, kde vedenie prerušili, čo chýba v katalógu krokov, ich hodnotenia a
   nápady. Názov je kitu, v jazyku človeka: „Sprievodca“, „Kalauz“, „Guide“; aplikácia ho môže pomenovať po svojom.
   Obsah záložky dáva šablóna aplikácií nex-app-kit (DEV-535).
 
 ## v0.43.0
+Pre Manažéra: Knižnica pozná záložku Nastavení Kontá webu pre aplikáciu s webom: žiadosti o registráciu, ktoré schvaľuje správca, a vypnuté či zapnuté kontá. Záložka sa ukáže, až keď ju aplikácia zapne; obsah dodá šablóna aplikácií.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Záložka „Kontá webu“ v Nastaveniach.** `SettingsShell` pozná záložku `web` — kontá webu aplikácie
   (žiadosti o registráciu, ktoré schvaľuje správca, a kontá vypnuté či zapnuté). Názov je kitu, v jazyku človeka:
   „Kontá webu“, „Webes fiókok“, „Web accounts“; aplikácia ho môže pomenovať po svojom. Obsah záložky dáva šablóna
   aplikácií nex-app-kit pre aplikáciu s webom (DEV-523).
 
 ## v0.42.1
+Pre Manažéra: Vnútorná oprava: potvrdenie „✓ Uložené“ vpravo hore už neprekáža skúškam aplikácie a čítačka obrazovky ho počuje ďalej. Ľudia nič nové neuvidia.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[oprava]` **Potvrdenie „✓ Uložené“ neberie aplikácii jej „status“.** Miesto pre potvrdenie vpravo hore bolo na
   stránke stále, s rolou „status“, a skúšky aplikácie, ktoré hľadajú svoj jediný „status“ (napríklad pruh skúšobnej
   inštalácie), našli dva — chytili to skúšky šablóny nex-app-kit pri povýšení. Miesto ostáva, aby potvrdenie počula
   čítačka obrazovky, ale už bez roly (DEV-520).
 
 ## v0.42.0
+Pre Manažéra: Formuláre ukladajú všade rovnako: Zrušiť a Uložiť sú aktívne, len keď sa niečo zmenilo, a uloženie ohlási zelené „✓ Uložené“ vpravo hore, ktoré samo zmizne. Tak už ukladajú Systémové nastavenia, Agenti, Moje konto a Používatelia.
+Mení správanie: áno
+Aplikácia doplní: rovnaký spôsob ukladania vo vlastných formulároch namiesto vlastnej lišty a vlastného nápisu Uložené
+
 - `[nové]` **Každý formulár ukladá rovnako: `SaveBar`, `announceSaved`, `hasChanges`.** `SaveBar` je riadok pod
   formulárom: Zrušiť a Uložiť, obe aktívne len vtedy, keď sa vo formulári niečo zmenilo (`hasChanges(uložené,
   rozpísané)`); Zrušiť zahodí zmeny a formulár ukáže, čo je uložené — v okne ho zavrie (`inDialog`, vtedy je aktívne
@@ -242,18 +357,30 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   „Uložené“ `announceSaved()`.
 
 ## v0.41.2
+Pre Manažéra: Výber z ponuky v tabuľke už na telefóne nesiaha za okraj obrazovky.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` **Výber na telefóne nepresahuje obrazovku ani v tabuľke.** Strop podľa miesta z v0.41.1 v bunke tabuľky
   nezaberie — výber sa tam zúži, len keď má šírku v percentách (kontrola rozloženia kokpitu na šírke 375 px,
   26.11.2026: tabuľka s výberom siahala do 497 px). Výber preto na telefóne vyplní svoje miesto ako pred v0.41.0 a od
   šírky tabletu je široký ako jeho možnosti, najviac rozumný stĺpec (DEV-518).
 
 ## v0.41.1
+Pre Manažéra: Výber s dlhými možnosťami už na telefóne nesiaha za okraj obrazovky.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` **Výber na telefóne nepresahuje obrazovku.** Výber je taký široký ako jeho najdlhšia možnosť a pod ňu sa
   nezúži; od v0.41.0 tak výber s dlhými možnosťami siahal na telefóne za okraj obrazovky (kontrola rozloženia kokpitu na
   šírke 375 px, 26.11.2026). Teraz ho na telefóne obmedzí jeho miesto a od šírky tabletu rozumný stĺpec. Šírka, ktorú
   aplikácia dá poľu len pre väčšiu obrazovku (`sm:w-64`), tiež platí a kit vtedy svoju nepridá (DEV-518).
 
 ## v0.41.0
+Pre Manažéra: Polia formulárov majú šírku podľa údaja — čas je úzky, dátum a číslo o niečo širšie, bežné pole najviac rozumnej šírky — a už sa neroztiahnu cez celú obrazovku.
+Mení správanie: áno
+Aplikácia doplní: širšie pole tam, kde sa píše dlhý text, napríklad adresa
+
 - `[vzhľad]` **Pole a výber majú šírku podľa údaja, nie celú obrazovku.** `Input` a `Select` už nemajú v základe
   `w-full`: čas je úzky, dátum, číslo a telefón o niečo širšie, bežné pole vyplní svoj stĺpec najviac do rozumnej šírky
   a výber je taký široký ako jeho možnosti. Vlastnosť `width` (`xs`, `sm`, `md`, `lg`, `full`, `auto`) dá poľu inú
@@ -263,6 +390,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   text, adresa), dostane `width="full"`.
 
 ## v0.40.0
+Pre Manažéra: Prehliadač už sám nevloží uložené heslo do formulára používateľa, takže uloženie zmeny mena nezlyhá na hesle, ktoré nikto nepísal. Nové heslo a jeho zopakovanie v Mojom konte majú oko na ukázanie práve písaného hesla.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **`PasswordInput` — pole hesla, ktoré prehliadač sám nevyplní, voliteľne s okom.** Oko ukáže práve písané
   heslo a znovu ho skryje; uložené heslo sa zobraziť nedá, preto tam, kde sa nič písať nemá, oko nie je (DEV-439).
 - `[oprava]` **Pole hesla vo formulári človeka prehliadač sám nevyplní.** V Orthodox Hermenia správca menil v
@@ -276,12 +407,20 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   sa pýta ako doteraz (kokpit, NEX Manager).
 
 ## v0.39.1
+Pre Manažéra: Správca uloží v Používateľoch aj človeka, ktorý nemá e-mail, napríklad mu zmení jazyk; kto e-mail má, má ho povinný ďalej.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` **Správca uloží človeka, ktorý nemá e-mail.** Človek bez e-mailu (založený skôr, než bol povinný, alebo
   NEX Managerom) mal v Používateľoch „Uložiť“ zašednuté, kým mu správca e-mail nedoplnil — nezmenil mu ani jazyk.
   Pri úprave takého človeka e-mail povinný nie je (pole nemá hviezdičku); kto e-mail má, má ho povinný ďalej, a nový
   človek ho potrebuje ako doteraz. Server šablóny to prijme od nex-app-kit v0.16.3 (DEV-422).
 
 ## v0.39.0
+Pre Manažéra: V aplikácii s viacerými jazykmi môže správca v Používateľoch vidieť a meniť jazyk každého človeka. Aplikácia s jedným jazykom sa nemení.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Správca vidí a mení jazyk každého človeka.** `UsersPanel` s voľbou `languages` (jazyky aplikácie, hlavný prvý)
   ukáže pri každom človeku jeho jazyk menom, akým ho píšu jeho hovoriaci (ako Moje konto), a formulár človeka ponúkne
   jeho zmenu; `defaultLanguage` je jazyk inštalácie pre človeka, ktorý si jazyk nevybral. Formulár hlási `language`
@@ -289,18 +428,30 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   `personLanguage`, `languageToReport`. Aplikácia s jedným jazykom sa nemení (DEV-415).
 
 ## v0.38.0
+Pre Manažéra: Všetky texty knižnice — prihlásenie, ponuka, Nastavenia, Moje konto a ďalšie — majú aj anglický preklad, takže aplikácia môže ponúknuť angličtinu; dátumy v nej píše po európsky. Aplikácia bez angličtiny sa nemení.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Angličtina ako tretí jazyk knižnice.** Každý text knižnice (prihlásenie, ľavý panel, Nastavenia, Moje konto,
   Používatelia, Relácie, Agenti, Aktualizácie) má aj anglický katalóg (`src/locales/en.ts`); `LANGUAGES` ponúka
   slovenčinu, maďarčinu a angličtinu. Dátumy a čísla v angličtine píše knižnica po európsky (`en-GB` — deň pred mesiacom,
   24-hodinový čas). Aplikácia, ktorá angličtinu neponúka, sa nemení (DEV-397).
 
 ## v0.37.0
+Pre Manažéra: Aplikácia povie serveru jazyk človeka pri každej požiadavke, aj pri prihlásení, takže hlášky servera prídu v jeho jazyku.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Server odpovedá v jazyku používateľa.** Klient API (`createApiClient`) pri každej požiadavke povie serveru
   jazyk, ktorý aplikácia povedala knižnici (`Accept-Language`) — aj pri prihlásení, keď server ešte nevie, kto sa pýta.
   Server šablóny podľa neho píše svoje hlášky (DEV-393 → šablóna aplikácií). `currentLanguage()` vráti ten istý jazyk
   kódu mimo Reactu.
 
 ## v0.36.0
+Pre Manažéra: Všetky texty knižnice sú po slovensky aj po maďarsky a človek si v Mojom konte zvolí jazyk, keď mu ho aplikácia ponúkne; dátumy a počty sa píšu podľa jazyka. Neúspešná požiadavka či prihlásenie už nehlási anglickú vetu.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Každý text knižnice v jazyku používateľa — slovenčina a maďarčina.** Texty obrazoviek (Používatelia, Moje
   konto, Relácie, Agenti, Systémové nastavenia, prihlásenie, Aktualizácie, bočný panel a ďalšie) sú v katalógoch jazykov
   (`src/locales`); aplikácia povie knižnici jazyk používateľa cez `<I18nProvider language=…>` a môže do tých istých
@@ -313,11 +464,19 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   vetu v jazyku používateľa.
 
 ## v0.35.0
+Pre Manažéra: Stránka Aktualizácie môže zabrať celú plochu vedľa ponuky, keď o to aplikácia požiada. Bez toho sa nič nemení.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Stránka Aktualizácie môže zabrať celú plochu vedľa menu** (`<ReleaseNotes width="full">`). Kokpit NEX Studio
   Visual využíva na každej stránke aspoň 90 % plochy (DEV-332; Director 09.11.2026: „chcel by som aby obrazovka bola
   využitá aspoň na 90%“). Bez prepínača sa nič nemení — predvolená šírka ostáva úzka na čítanie (DEV-251).
 
 ## v0.34.0
+Pre Manažéra: Aplikácia s mnohými položkami v ľavom paneli môže požiadať o nižšie riadky, aby sa zmestili bez posúvania. Bez toho sa nič nemení.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Nižšie riadky v hustom bočnom paneli, keď o ne aplikácia požiada.** `<Sidebar dense compactRows>` dá
   riadkom ľavého panela 26 px namiesto 28 (`CompactRowsContext`, `useCompactRows`). Kokpit NEX Studio Visual má 22 položiek
   a na obrazovku 1280×800 sa bez posúvania zmestia len s nimi (DEV-318); Director 06.11.2026 k zníženiu riadkov kokpitu
@@ -325,6 +484,9 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   35 px, a na dotykovej obrazovke má riadok stále aspoň 44 px.
 
 ## v0.33.0
+Pre Manažéra: Moje konto ukáže aktuálne údaje aj po zmene na inej obrazovke, napríklad e-mail zmenený v Používateľoch, bez obnovenia stránky. Rovnako sa môžu obnoviť aj ostatné obrazovky aplikácie.
+Mení správanie: áno
+Aplikácia doplní: nič
 
 - `[nové]` **Zmena na jednej obrazovke sa ukáže na všetkých** (`onServerChange(listener)`). Klient po každej úspešnej
   zmene na serveri (POST, PUT, PATCH, DELETE) oznámi jej cestu a metódu; spoločná kópia údajov zo servera (prihlásený
@@ -335,6 +497,9 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   údaje, nie tie, s ktorými sa panel prvý raz zobrazil.
 
 ## v0.32.0
+Pre Manažéra: Keď server odmietne uloženie v Mojom konte alebo zmenu hesla, človek uvidí jeho dôvod, napríklad „Tento e-mail už používa iný používateľ.“, nie všeobecnú vetu o zlyhaní.
+Mení správanie: áno
+Aplikácia doplní: nič
 
 - `[oprava]` **„Moje konto“ povie, prečo server odmietol** (`<MyAccountPanel>`). Keď server uloženie údajov alebo zmenu
   hesla odmietne vlastnou vetou („Tento e-mail už používa iný používateľ.“, „Súčasné heslo je nesprávne.“), panel ju
@@ -344,11 +509,19 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   vetou vnútri objektu), inak `""`. `accountRefusal(err)` a `passwordRefusal(err)` — čo z nej povie panel.
 
 ## v0.31.0
+Pre Manažéra: Formulár hesla už nepíše „min. 1 znakov“, keď aplikácia žiada len neprázdne heslo.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[oprava]` **Heslo bez vymyslenej najmenšej dĺžky** (`<MyAccountPanel>`, `<UserForm>`). Keď aplikácia žiada len
   neprázdne heslo (`passwordMinLength` 1), formulár nepíše „min. 1 znakov“; aplikácia s vlastnou najmenšou dĺžkou ju
   ukazuje ako doteraz. Pravidlo Directora: dĺžku hesla nástroj neobmedzuje, odmietne nanajvýš prázdne heslo (DEV-296).
 
 ## v0.30.0
+Pre Manažéra: Aplikácia môže pridať vlastné tlačidlo do riadku človeka v Používateľoch, napríklad prístupy z NEX Managera, a pri systémovom nastavení ponúknuť výber z ponuky namiesto písania. Bez toho sa nič nemení.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Tlačidlo aplikácie v riadku človeka** (`<UsersPanel rowActions={(user) => …}>`). Aplikácia pridá k človeku
   vlastné tlačidlo — prvé v stĺpci Akcie, aj pre toho, kto ľudí spravovať nesmie (čo mu ukáže, rozhodne aplikácia).
   NEX Manager tak otvorí okno „Prístupy“ (skupiny, aplikácie a história človeka) priamo v Nastaveniach → Používatelia
@@ -360,6 +533,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   načítať — panel to povie a nastavenie sa zatiaľ nedá zmeniť (DEV-257).
 
 ## v0.28.0
+Pre Manažéra: Záložka Relácie začína vetou „Kto je prihlásený a odkedy.“ namiesto odborného textu a zmenené systémové nastavenie povie, kto ho zmenil a kedy.
+Mení správanie: áno
+Aplikácia doplní: vetu, čo u nej znamená zrušenie relácie
+
 - `[nové]` **Relácie povedia, čo znamená zrušenie** (`<SessionsPanel description="…">`). Predvolená veta je „Kto je
   prihlásený a odkedy.“ namiesto „Kotvy životného cyklu JWT…“ — žargón, ktorý navyše nesedel pre aplikácie s reláciou
   v databáze. Aplikácia dopíše, čo zrušenie relácie u nej robí (DEV-252).
@@ -367,11 +544,19 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   (`<SystemSettingsPanel>`) (DEV-252).
 
 ## v0.27.0
+Pre Manažéra: Záložka Relácie neukazuje technický stĺpec s číslom verzie prihlásenia, keď ho aplikácia nemá.
+Mení správanie: áno
+Aplikácia doplní: nič
+
 - `[nové]` **Relácie bez stĺpca „tv“** (`<SessionsPanel>`, `UserSessionRead.token_version` voliteľné). Aplikácie na
   šablóne nex-app-kit držia relácie v databáze a číslo verzie tokenu nemajú; stĺpec sa ukáže, len keď ho relácie
   nesú. Kokpit ho má ďalej (DEV-252).
 
 ## v0.26.1
+Pre Manažéra: Používatelia ukazujú rolu menom, napríklad Správca, a Systémové nastavenia začínajú vetou pre človeka namiesto odborného textu. Stránka Aktualizácie stojí vľavo ako ostatné stránky.
+Mení správanie: áno
+Aplikácia doplní: kontrolu vzhľadu stránky Aktualizácie
+
 - `[oprava]` **Zoznam používateľov ukazuje rolu menom** (`<UsersPanel>`) — „Správca“ podľa `roleOptions`, nie kód „admin“
   strojovým písmom. Rola, ktorú aplikácia nepomenovala, ostáva, ako je (DEV-251).
 - `[oprava]` **Systémové nastavenia začínajú vetou pre človeka** (`<SystemSettingsPanel>`): „Nastavenia, ktoré sa menia
@@ -381,12 +566,20 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   povýšení pozri stránku Aktualizácie (DEV-251).
 
 ## v0.26.0
+Pre Manažéra: Aplikácia, ktorá nič neposiela na Telegram, môže z Môjho konta skryť pole Telegram. Doterajšie aplikácie sa nemenia.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **„Moje konto“ bez poľa Telegram** (`<MyAccountPanel telegram={false}>`). Pre aplikáciu, ktorá na Telegram
   nič neposiela: pole aj tlačidlo testu sa nezobrazia a uloženie profilu vráti uložené chat_id nezmenené. Predvolene
   ostáva pole tak, ako ho má kokpit; doterajšie aplikácie sa nemenia. Používa ho šablóna aplikácií nex-app-kit
   (DEV-251).
 
 ## v0.25.0
+Pre Manažéra: Čísla, dátumy a stavy v tabuľkách sa už nelámu do dvoch riadkov a dlhý názov položky ponuky skončí tromi bodkami, celý sa ukáže v bubline. Aplikácia môže každému človeku zapamätať šírku ľavého panela a stránkam so zoznamom dať celú šírku obrazovky.
+Mení správanie: áno
+Aplikácia doplní: zalomenie stĺpcov s dlhým textom, aby sa tabuľky nerozšírili
+
 - `[vzhľad]` **Čísla, dátumy a stavy sa nelámu do dvoch riadkov** (`<DataTable>`, `<StatusBadge>`, `<Badge>`). Hlavičky
   aj hodnoty tabuľky ostávajú v jednom riadku; zalomiť sa smie len stĺpec s dlhým textom, ktorý aplikácia označí
   `wrap: true` (napríklad názov s popisom). Odznak stavu a odznak sa nelámu nikdy. Po povýšení pozri vo Vizuáli
@@ -404,22 +597,38 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   vlastnú hlavičku stránky si aplikácia už nerobí (DEV-244).
 
 ## v0.24.0
+Pre Manažéra: Text v karte sa už nelepí na jej okraj — karta má vlastný vnútorný odstup.
+Mení správanie: áno
+Aplikácia doplní: kontrolu kariet, ktoré si odstup dávali samy, aby ho nemali dvakrát
+
 - `[vzhľad]` **Karta má vlastný vnútorný odstup** (`<Card>`). Text v karte sa už nelepí na jej okraj: karta bez
   triedy odstupu dostane predvolený odstup `p-5` (ako schválený vzhľad Author Asistenta). Vlastný odstup pri použití
   (`p-4`, `p-[18px]`) predvolený nahradí; karta okolo tabuľky od okraja po okraj dá `p-0`. Po povýšení treba vo
   Vizuáli pozrieť karty, ktoré si odstup doteraz dávali vnútri samy — mohli by mať odstup dvakrát (DEV-240).
 
 ## v0.23.0
+Pre Manažéra: Okno aplikácie spustenej z NEX Managera sa otvorí tam, kde ho človek nechal, v tej istej veľkosti.
+Mení správanie: áno
+Aplikácia doplní: zapnutie pamäte okna pri štarte aplikácie
+
 - `[nové]` **Okno spustené z NEX Managera sa otvorí tam, kde ste ho nechali** (`rememberLaunchWindow()`) — to isté ako
   v0.19.1 (opravná verzia z v0.19.0 pre aplikácie na v0.19.x), aby sa pri povýšení na novšiu verziu nestratilo.
   Aplikácia ju zavolá raz pri štarte (DEV-142).
 
 ## v0.22.0
+Pre Manažéra: Bodka pri položke ponuky môže byť okrem oranžovej aj červená, keď je niečo pokazené. Bez toho ostáva oranžová.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Červená bodka pri záložke** (`<NavItem badge badgeTone="danger">`). Bodka pri záložke môže byť okrem
   oranžovej („niečo čaká na teba“) aj červená, keď je niečo pokazené — napríklad zlyhané kontroly. Bez `badgeTone`
   ostáva oranžová ako doteraz.
 
 ## v0.21.0
+Pre Manažéra: Aplikácia môže mať hustejší ľavý panel s nižšími riadkami a panel, ktorého šírku si človek nastaví potiahnutím okraja. Bez toho sa nič nemení.
+Mení správanie: nie
+Aplikácia doplní: nič
+
 - `[nové]` **Hustý bočný panel** (`<Sidebar dense>`). Záložky majú 28 px namiesto 35 px a blok s logom je nižší:
   menší štvorec, názov a verzia sú v jednom riadku a celé sú v bublinke. Pätička je v jednom riadku a zmestí sa
   tak viac záložiek bez posúvania. Na dotykovej obrazovke ostáva každý riadok aspoň 44 px. Bez `dense` sa nemení nič.
@@ -435,6 +644,10 @@ Zdieľaný FE dizajn-kit + utility pre ICC aplikácie. Každá verzia zodpovedá
   prítomnosti), takže pätička ostane v jednom riadku.
 
 ## v0.20.0
+Pre Manažéra: Aplikácia sa dá používať na mobile a tablete: ľavý panel sa schová za tlačidlo Ponuka a obsah dostane celú šírku, tlačidlá a polia sa dajú trafiť prstom a široké tabuľky sa posúvajú do strany. Na počítači sa nemení nič.
+Mení správanie: áno
+Aplikácia doplní: rozbalený obsah vlastného ľavého panela v ponuke na mobile, ak si ho aplikácia kreslí sama
+
 - `[vzhľad]` **Aplikácia sa dá používať na mobile a tablete.** Pod šírkou 1024 px (mobil, tablet na výšku)
   sa bočný panel schová za tlačidlo „Ponuka“ na začiatku hornej lišty a obsah dostane celú šírku. Panel sa
   vysunie cez obsah. Zavrie sa klávesou Esc, ťuknutím vedľa neho alebo výberom položky v ponuke. Zatvorený je
